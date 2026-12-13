@@ -4,144 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
-  <title>BugPacket — Bug evidence that stays on your machine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111827%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23c4b5fd%27/%3E%3C/svg%3E">
+  <title>BugPacket — Stop sending screenshots. Send evidence.</title>
   <style>
     :root{
       --ink:#111827; --muted:#5b6472; --line:#e5e7eb; --paper:#fff; --wash:#f6f7fb;
-      --violet:#6d28d9; --violet-2:#7c3aed; --red:#dc2626; --green:#15803d; --amber:#b45309;
-      --radius:22px; --shadow:0 24px 70px rgba(17,24,39,.13);
+      --violet:#6d28d9; --red:#dc2626; --green:#15803d;
+      --radius:22px; --shadow:0 24px 70px rgba(17,24,39,.14);
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
     a{color:inherit}
+    img{display:block;max-width:100%;height:auto}
     .wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
-    .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,231,235,.8)}
-    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,231,235,.8)}
+    .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:21px;text-decoration:none}
     .mark{width:36px;height:36px;border-radius:10px;background:var(--ink);position:relative;flex:0 0 auto}
     .mark:before,.mark:after{content:"";position:absolute;width:13px;height:13px;border-color:#fff;border-style:solid}
     .mark:before{left:7px;top:7px;border-width:3px 0 0 3px;border-radius:4px 0 0}
     .mark:after{right:7px;bottom:7px;border-width:0 3px 3px 0;border-radius:0 0 4px}
     .mark i{position:absolute;left:15px;top:15px;width:6px;height:6px;border-radius:50%;background:#c4b5fd}
-    .nav-links{display:flex;align-items:center;gap:28px;font-size:15px;color:#374151}
+    .nav-links{display:flex;align-items:center;gap:26px;font-size:15px;color:#374151}
     .nav-links a{text-decoration:none}
     .nav-links a:hover{color:var(--violet)}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 21px;font-weight:780;text-decoration:none;border:1px solid transparent;transition:.18s ease}
-    .button.primary{background:var(--ink);color:#fff}
-    .button.primary:hover{background:var(--violet);transform:translateY(-1px)}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:14px 24px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:.18s ease;font-size:16px;white-space:nowrap;text-align:center}
+    .button.primary{background:var(--violet);color:#fff;box-shadow:0 12px 28px rgba(109,40,217,.28)}
+    .button.primary:hover{background:#5b21b6;transform:translateY(-1px)}
+    .button.dark{background:var(--ink);color:#fff}
+    .button.dark:hover{background:var(--violet);transform:translateY(-1px)}
     .button.secondary{background:#fff;border-color:#d1d5db;color:var(--ink)}
-    .button.small{padding:10px 16px;font-size:14px}
-    .hero{overflow:hidden;background:radial-gradient(circle at 82% 8%,#ede9fe 0,transparent 34%),linear-gradient(180deg,#fff 0,#f8f7ff 100%);border-bottom:1px solid var(--line)}
-    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding:88px 0 82px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #ddd6fe;background:#f5f3ff;color:#5b21b6;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.02em}
+    .button.secondary:hover{border-color:var(--ink)}
+    .button.small{padding:10px 17px;font-size:14px}
+    .hero{overflow:hidden;background:radial-gradient(circle at 84% 4%,#ede9fe 0,transparent 36%),linear-gradient(180deg,#fff 0,#f8f7ff 100%);border-bottom:1px solid var(--line)}
+    .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;padding:76px 0 84px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #ddd6fe;background:#f5f3ff;color:#5b21b6;border-radius:999px;font-size:13px;font-weight:800}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fee2e2}
-    h1{font-size:clamp(44px,6vw,76px);line-height:.98;letter-spacing:-.065em;margin:24px 0 24px;max-width:720px}
+    h1{font-size:clamp(42px,5.6vw,70px);line-height:1;letter-spacing:-.06em;margin:22px 0 20px}
     h1 .accent{color:var(--violet)}
-    .lede{font-size:clamp(18px,2vw,22px);line-height:1.55;color:#4b5563;max-width:680px;margin:0}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 18px}
+    .lede{font-size:clamp(17px,2vw,20px);color:#4b5563;margin:0;max-width:560px}
+    .lede b{color:var(--ink)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 14px}
     .micro{font-size:14px;color:var(--muted)}
-    .proof-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:#374151;font-size:14px;font-weight:700}
+    .proof-row{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:26px;font-size:14px;font-weight:700;color:#374151}
     .proof-row span:before{content:"✓";color:var(--green);margin-right:7px}
-    .packet{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:28px;box-shadow:var(--shadow);padding:22px;transform:rotate(1deg)}
-    .packet:before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:28px;background:#ede9fe;z-index:-1;transform:rotate(-2deg)}
-    .packet-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
-    .packet-head strong{letter-spacing:-.02em}
-    .local{font-size:12px;font-weight:850;color:var(--green);background:#dcfce7;border-radius:999px;padding:5px 9px}
-    .fake-app{border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;background:#fbfbfd}
-    .fake-bar{height:38px;background:#111827;color:#fff;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:12px}
-    .fake-bar i{width:9px;height:9px;border-radius:50%;background:#4b5563}
-    .fake-body{padding:24px;position:relative;min-height:245px}
-    .fake-body h3{margin:0 0 8px;font-size:24px;letter-spacing:-.04em}
-    .fake-body p{color:var(--muted);margin:0 0 22px}
-    .field{position:relative;height:44px;border:1px solid #d1d5db;border-radius:10px;background:#fff;margin:10px 0;padding:11px 13px;color:#6b7280;font-size:14px}
-    .pay{display:inline-block;background:var(--violet);color:#fff;border-radius:10px;padding:11px 18px;font-weight:800;margin-top:8px}
-    .error{position:relative;margin-top:16px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:12px 14px;font-size:14px}
-    .callout{position:absolute;inset:-1px;border:3px solid var(--red);border-radius:13px;pointer-events:none}
-    .callout:after{content:"1";position:absolute;right:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900}
-    .redacted{position:absolute;left:50px;top:50%;transform:translateY(-50%);width:min(170px,calc(100% - 66px));height:22px;background:repeating-conic-gradient(#111827 0 25%,#6b7280 0 50%) 0 0/14px 14px;border-radius:5px}
-    .packet-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-    .packet-list div{background:var(--wash);border-radius:13px;padding:12px 13px;font-size:13px}
-    .packet-list b{display:block;font-size:14px}
-    section{padding:92px 0}
-    .section-head{max-width:760px;margin-bottom:42px}
+    .hero-shot{position:relative}
+    .hero-shot img{border-radius:24px;border:1px solid #e5e7eb;box-shadow:var(--shadow);width:100%}
+    .chip{position:absolute;background:#111827;color:#fff;border-radius:12px;padding:9px 13px;font-size:13px;font-weight:750;box-shadow:0 14px 34px rgba(17,24,39,.28);white-space:nowrap}
+    .chip small{display:block;color:#a5b4fc;font-weight:650;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+    .chip.c1{left:-14px;bottom:64px}
+    .chip.c2{right:-10px;top:34px}
+    .chip.c3{right:26px;bottom:-16px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .chip.c3 small{color:var(--green)}
+    .pain{background:#111827;color:#fff}
+    .pain-inner{padding:44px 0;display:grid;grid-template-columns:1.1fr repeat(3,.7fr);gap:22px;align-items:center}
+    .pain h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin:0;line-height:1.15}
+    .pain .reply{border:1px solid #374151;border-radius:16px;padding:16px 18px;color:#d1d5db;font-size:15px}
+    .pain .reply b{display:block;color:#fff;margin-bottom:3px}
+    section{padding:88px 0}
+    .section-head{max-width:740px;margin-bottom:44px}
     .kicker{color:var(--violet);font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-    h2{font-size:clamp(34px,4.5vw,54px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 16px}
+    h2{font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.05em;margin:12px 0 14px}
     .section-head p{font-size:18px;color:var(--muted);margin:0}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff}
-    .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ede9fe;color:#5b21b6;font-weight:900;margin-bottom:22px}
-    .card h3{font-size:21px;letter-spacing:-.03em;margin:0 0 10px}
-    .card p{color:var(--muted);margin:0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+    .step .shot{background:var(--wash);border-bottom:1px solid var(--line);height:300px;overflow:hidden}
+    .step .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+    .step .shot img.contain{object-fit:contain;background:#fff}
+    .step .body{padding:22px}
+    .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-weight:900;font-size:15px;margin-bottom:12px}
+    .step h3{font-size:19px;letter-spacing:-.03em;margin:0 0 7px}
+    .step p{color:var(--muted);margin:0;font-size:15px}
+    .step p b{color:var(--ink)}
     .wash{background:var(--wash);border-block:1px solid var(--line)}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .feature{min-height:220px}
-    .icon{font-size:26px;margin-bottom:22px}
-    .feature ul{padding-left:19px;color:var(--muted);margin:14px 0 0}
-    .feature li{margin:7px 0}
-    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
-    .privacy-panel{background:#111827;color:#fff;border-radius:28px;padding:34px;box-shadow:var(--shadow)}
-    .privacy-panel h3{font-size:28px;letter-spacing:-.04em;margin:0 0 18px}
-    .privacy-panel ul{list-style:none;padding:0;margin:0;display:grid;gap:15px}
-    .privacy-panel li{padding-left:30px;position:relative;color:#d1d5db}
-    .privacy-panel li:before{content:"✓";position:absolute;left:0;color:#86efac;font-weight:900}
-    .privacy-panel strong{color:#fff}
-    .never{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-    .never div{border:1px solid var(--line);border-radius:18px;padding:20px}
-    .never b{display:block;margin-bottom:6px}
-    .never span{color:var(--muted);font-size:15px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .split .shot img{border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);width:100%}
+    .checklist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:13px;font-size:16.5px}
+    .checklist li{padding-left:32px;position:relative}
+    .checklist li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:900}
+    .checklist span{color:var(--muted)}
+    .privacy{background:#0b1120;color:#fff}
+    .privacy .kicker{color:#c4b5fd}
+    .privacy p.lead{color:#cbd5e1;font-size:18px;margin:0;max-width:520px}
+    .privacy .checklist li:before{background:#14532d;color:#86efac}
+    .privacy .checklist span{color:#94a3b8}
+    .privacy .shot img{border-color:#1f2937}
+    .never{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .never span{border:1px solid #374151;border-radius:999px;padding:8px 14px;font-size:14px;color:#e5e7eb}
+    .never b{color:#fca5a5}
     .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:#fff}
-    table{width:100%;border-collapse:collapse;min-width:780px}
-    th,td{padding:19px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-    th{font-size:14px;letter-spacing:.02em;background:#fafafa}
-    th:first-child{width:28%}
+    table{width:100%;border-collapse:collapse;min-width:760px}
+    th,td{padding:17px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:14px;background:#fafafa}
     td{color:#4b5563}
     td:first-child{font-weight:800;color:var(--ink)}
     tr:last-child td{border-bottom:0}
     .ours{background:#f5f3ff;color:#4c1d95;font-weight:750}
     .note{font-size:13px;color:var(--muted);margin-top:14px}
-    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px}
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;margin:0 auto}
     .price-card{border:1px solid var(--line);border-radius:28px;padding:34px;background:#fff}
-    .price-card.pro{border:2px solid var(--ink);box-shadow:var(--shadow);position:relative}
-    .badge{position:absolute;right:24px;top:24px;background:#ede9fe;color:#5b21b6;font-size:12px;font-weight:900;border-radius:999px;padding:6px 10px}
+    .price-card.pro{border:2px solid var(--violet);box-shadow:var(--shadow);position:relative}
+    .badge{position:absolute;right:24px;top:24px;background:var(--violet);color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:6px 11px}
     .plan{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--muted)}
-    .price{font-size:56px;line-height:1;letter-spacing:-.06em;font-weight:900;margin:18px 0 8px}
+    .price{font-size:54px;line-height:1;letter-spacing:-.06em;font-weight:900;margin:16px 0 6px}
     .price small{font-size:17px;letter-spacing:0;color:var(--muted);font-weight:650}
-    .price-card p{color:var(--muted)}
-    .price-card ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+    .price-card p{color:var(--muted);margin:0}
+    .price-card ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px}
     .price-card li{padding-left:28px;position:relative}
     .price-card li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
-    .faq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    details{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:#fff}
+    .price-card .button{width:100%}
+    .price-note{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    details{border:1px solid var(--line);border-radius:18px;padding:20px 23px;background:#fff}
     summary{cursor:pointer;font-weight:850;letter-spacing:-.02em}
-    details p{color:var(--muted);margin:14px 0 0}
-    .cta{background:#111827;color:#fff;border-radius:34px;padding:58px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-    .cta h2{margin:0 0 14px}
-    .cta p{color:#cbd5e1;font-size:18px;margin:0}
-    .cta .button{background:#fff;color:#111827;width:100%}
-    .cta .micro{color:#9ca3af;text-align:center;margin-top:12px}
-    footer{padding:42px 0 54px;color:var(--muted);font-size:14px}
-    .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+    details p{color:var(--muted);margin:12px 0 0}
+    .cta{background:#111827;color:#fff;border-radius:34px;padding:60px 56px;text-align:center}
+    .cta h2{margin:0 auto 14px;max-width:680px}
+    .cta p{color:#cbd5e1;font-size:18px;margin:0 auto 30px;max-width:600px}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+    .cta .button.secondary{background:transparent;color:#fff;border-color:#4b5563}
+    .cta .micro{color:#9ca3af;margin-top:16px}
+    footer{padding:40px 0 52px;color:var(--muted);font-size:14px}
+    .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
     .footer-links{display:flex;gap:22px;flex-wrap:wrap}
+    @media(max-width:1020px){.steps{grid-template-columns:1fr 1fr}.pain-inner{grid-template-columns:1fr 1fr}}
     @media(max-width:900px){
       .nav-links a:not(.button){display:none}
-      .hero-grid,.split,.cta{grid-template-columns:1fr}
-      .hero-grid{padding:58px 0 64px;gap:48px}
-      .steps,.feature-grid{grid-template-columns:1fr}
+      .hero-grid,.split{grid-template-columns:1fr}
+      .hero-grid{padding:54px 0 66px;gap:46px}
       .pricing,.faq{grid-template-columns:1fr}
-      section{padding:68px 0}
-      .cta{padding:38px 28px}
+      section{padding:64px 0}
+      .cta{padding:42px 26px}
+      .chip.c1{left:8px}.chip.c2{right:8px}
     }
     @media(max-width:560px){
       .wrap{width:min(100% - 28px,1160px)}
-      .nav-inner{height:64px}
-      .brand{font-size:19px}
-      .packet{padding:16px;transform:none}
-      .packet-list,.never{grid-template-columns:1fr}
-      .callout{display:none}
-      .fake-body{padding:20px}
-      .redacted{left:50px}
-      th,td{padding:16px}
+      .steps,.pain-inner{grid-template-columns:1fr}
+      .step .shot{height:260px}
+      .hero-actions .button{flex:1}
+      .chip{font-size:12px;padding:7px 10px}
+      th,td{padding:15px}
     }
   </style>
 </head>
@@ -154,7 +157,8 @@
         <a href="#privacy">Privacy</a>
         <a href="#compare">Compare</a>
         <a href="#pricing">Pricing</a>
-        <a class="button primary small" href="#install">Install BugPacket</a>
+        <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
+        <a class="button dark small" href="#">Add to Chrome — free</a>
       </nav>
     </div>
   </header>
@@ -164,39 +168,35 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow"><span class="dot"></span> Local-first bug evidence for Chrome</span>
-          <h1>Reproduce the bug. Keep the evidence <span class="accent">on your machine.</span></h1>
-          <p class="lede">BugPacket captures annotated screenshots, console and network logs, and your recorded steps from your real, logged-in Chrome session — then packages them for a tracker or a local AI agent. No BugPacket cloud. No upload.</p>
+          <h1>Stop sending screenshots. <span class="accent">Send evidence.</span></h1>
+          <p class="lede">One click records the <b>screenshot, console &amp; network logs, and your exact steps</b> — from your real, logged-in Chrome. Developers reproduce it first try. <b>Nothing is uploaded.</b></p>
           <div class="hero-actions">
-            <a class="button primary" href="#install">Add to Chrome</a>
-            <a class="button secondary" href="#how">See how it works</a>
+            <a class="button primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
+            <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
+            <a class="button secondary" href="#">Add to Chrome — free</a>
           </div>
-          <div class="micro">Free evidence recording and issue Markdown — 15 reports/month. Pro from $9.9/month.</div>
+          <div class="micro">Free forever: 15 evidence reports/month · No account to capture · Cancel anytime</div>
           <div class="proof-row" aria-label="Product principles">
-            <span>No account required to capture</span>
+            <span>No cloud upload</span>
             <span>No seat pricing</span>
-            <span>Monthly or annual</span>
+            <span>Typed values never recorded</span>
           </div>
         </div>
+        <div class="hero-shot">
+          <img src="images/hero-packet.webp" alt="BugPacket popup over a checkout page, ready to capture evidence for a failed payment" fetchpriority="high" width="1192" height="614">
+          <div class="chip c2"><small>Network</small>POST /pay · 500</div>
+          <div class="chip c1"><small>Console</small>1 error captured</div>
+          <div class="chip c3"><small>Evidence</small>Stays on your machine</div>
+        </div>
+      </div>
+    </div>
 
-        <div class="packet" aria-label="Illustration of a BugPacket evidence bundle">
-          <div class="packet-head"><strong>Checkout payment fails after retry</strong><span class="local">LOCAL ONLY</span></div>
-          <div class="fake-app">
-            <div class="fake-bar"><i></i><i></i><i></i><span>app.example.com/checkout</span></div>
-            <div class="fake-body">
-              <h3>Checkout</h3>
-              <p>Review your order and complete payment.</p>
-              <div class="field">Card •••• 4242<div class="redacted" aria-hidden="true"></div></div>
-              <span class="pay">Pay now</span>
-              <div class="error">Payment could not be completed. Please try again.<div class="callout" aria-hidden="true"></div></div>
-            </div>
-          </div>
-          <div class="packet-list">
-            <div><b>Console</b>1 error captured</div>
-            <div><b>Network</b>POST /pay · 500</div>
-            <div><b>Steps</b>4 recorded actions</div>
-            <div><b>Environment</b>Chrome · macOS · viewport</div>
-          </div>
-        </div>
+    <div class="pain">
+      <div class="wrap pain-inner">
+        <h2>Replies you won't<br>hear again.</h2>
+        <div class="reply"><b>“Can't reproduce.”</b>Steps are recorded, not remembered.</div>
+        <div class="reply"><b>“Any console errors?”</b>Errors and failed requests are attached.</div>
+        <div class="reply"><b>“What browser / account?”</b>Environment is captured automatically.</div>
       </div>
     </div>
 
@@ -204,179 +204,176 @@
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">How it works</div>
-          <h2>From “works on my machine” to a packet anyone can act on.</h2>
-          <p>BugPacket works where the bug actually happens: staging, production, customer accounts, and other signed-in pages that logged-out screenshot services cannot reach.</p>
+          <h2>Four steps. Under a minute.</h2>
+          <p>Works where bugs actually happen — staging, production, customer accounts.</p>
         </div>
         <div class="steps">
-          <article class="card">
-            <div class="num">1</div>
-            <h3>Turn on evidence mode</h3>
-            <p>Start recording before you reproduce the issue. BugPacket buffers console messages, network metadata, clicks, navigation, and form submits from that moment.</p>
+          <article class="step">
+            <div class="shot"><img src="images/step1-evidence.webp" alt="BugPacket popup with Evidence mode recording console, network, and steps" loading="lazy" width="900" height="1355"></div>
+            <div class="body"><span class="num">1</span>
+              <h3>Turn on Evidence</h3>
+              <p>One click before you reproduce. Recording <b>survives reloads</b> — load-time errors included.</p>
+            </div>
           </article>
-          <article class="card">
-            <div class="num">2</div>
-            <h3>Annotate and redact</h3>
-            <p>Add boxes, arrows, labels, and numbered step markers. Pixelate customer data destructively — the original pixels are replaced in the exported PNG.</p>
+          <article class="step">
+            <div class="shot"><img style="object-position:center 84%" src="images/step2-reproduce.webp" alt="Checkout page showing a payment error with a recording indicator" loading="lazy" width="1064" height="1148"></div>
+            <div class="body"><span class="num">2</span>
+              <h3>Reproduce the bug</h3>
+              <p>Click through it like a user. Steps, console, and network are captured. <b>Typed values are never read.</b></p>
+            </div>
           </article>
-          <article class="card">
-            <div class="num">3</div>
-            <h3>Hand it off</h3>
-            <p>Copy issue-ready Markdown free (15 reports/month), or go Pro for a ZIP bundle, prefilled GitHub, Linear, or Jira issue, and local-agent handoff through MCP.</p>
+          <article class="step">
+            <div class="shot"><img class="contain" src="images/step3-annotate.webp" alt="Annotation editor with boxes, arrows, step markers, and a pixelated email field" loading="lazy" width="1280" height="1046"></div>
+            <div class="body"><span class="num">3</span>
+              <h3>Annotate &amp; redact</h3>
+              <p>Box it, arrow it, number the steps. Pixelate customer data — <b>destructively</b>, not a removable layer.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div class="shot"><img src="images/step4-send.webp" alt="BugPacket actions: copy issue Markdown, export bundle, tracker buttons, send to local agent" loading="lazy" width="900" height="1188"></div>
+            <div class="body"><span class="num">4</span>
+              <h3>Send it</h3>
+              <p>Copy issue Markdown free. Pro adds the <b>ZIP bundle, tracker issue, and local-agent handoff</b>.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section class="wash">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Built for the report</div>
-          <h2>Everything a developer asks for next, captured the first time.</h2>
-        </div>
-        <div class="feature-grid">
-          <article class="card feature">
-            <div class="icon">▣</div>
-            <h3>Capture the real page</h3>
-            <p>Visible area, full-page stitching, single-element capture, and clean page text as Markdown.</p>
-            <ul><li>Logged-in sessions</li><li>Retina-aware PNGs</li><li>Clipboard + download</li></ul>
-          </article>
-          <article class="card feature">
-            <div class="icon">◎</div>
-            <h3>Record the context</h3>
-            <p>Console errors, failed requests, recorded steps, browser, OS, time zone, language, viewport, and connection details.</p>
-            <ul><li>No request bodies or headers</li><li>Sensitive query values stripped</li><li>Typed values never read</li></ul>
-          </article>
-          <article class="card feature">
-            <div class="icon">↗</div>
-            <h3>Send it where work happens</h3>
-            <p>Use the evidence in the tools your team already has — including an agent running on your own computer.</p>
-            <ul><li>Issue Markdown included free</li><li>Pro: GitHub, Linear, and Jira handoff</li><li>Pro: ZIP bundle + read-only local MCP bridge</li></ul>
-          </article>
+      <div class="wrap split">
+        <div class="shot"><img src="images/anatomy-report.webp" alt="Evidence report with steps to reproduce, recorded click trail, console errors, and failed requests" loading="lazy" width="1145" height="1172"></div>
+        <div>
+          <div class="kicker">What you get</div>
+          <h2>Everything they ask for next — already attached.</h2>
+          <ul class="checklist">
+            <li><b>Annotated screenshot</b> <span>— the bug, marked, customer data pixelated</span></li>
+            <li><b>Steps to reproduce</b> <span>— yours, plus the recorded click trail</span></li>
+            <li><b>Console errors &amp; warnings</b> <span>— with secrets masked</span></li>
+            <li><b>Failed requests</b> <span>— method, status, timing. No bodies, no headers</span></li>
+            <li><b>Environment</b> <span>— browser, OS, viewport, time zone</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="privacy">
+    <section id="privacy" class="privacy">
       <div class="wrap split">
         <div>
           <div class="kicker">Privacy by architecture</div>
-          <h2>Local-first is not a setting. It is the design.</h2>
-          <p style="color:var(--muted);font-size:18px">BugPacket has no evidence cloud to upload to. Capture, annotation, log buffering, and bundle creation happen in your browser. You decide if a packet goes to your tracker or your local agent.</p>
-          <div class="never">
-            <div><b>Never recorded</b><span>Passwords, typed field values, request/response bodies, and headers.</span></div>
-            <div><b>Only after you start</b><span>Evidence mode records activity after you turn it on — not a background session replay.</span></div>
-            <div><b>Masked before export</b><span>Sensitive-looking URL query values are stripped; screenshots can be destructively pixelated.</span></div>
-            <div><b>Loopback agent bridge</b><span>The optional MCP bridge connects only to 127.0.0.1 after token pairing.</span></div>
-          </div>
-        </div>
-        <aside class="privacy-panel">
-          <h3>What leaves your computer?</h3>
-          <ul>
-            <li><strong>No evidence to BugPacket.</strong> There is no BugPacket evidence account, analytics pipeline, or evidence server. Pro license keys are checked separately through Polar; evidence is never included.</li>
-            <li><strong>Only what you send.</strong> A tracker issue goes to the tracker you choose when you click its button.</li>
-            <li><strong>Local agent means local.</strong> MCP evidence goes to a companion bridge on the same machine.</li>
-            <li><strong>Review before sharing.</strong> Console messages and screenshots can contain whatever the page displayed, so BugPacket gives you redaction tools and keeps you in control.</li>
+          <h2>Local-first is not a setting. It's the design.</h2>
+          <p class="lead">There is no BugPacket cloud to upload to. Capture, logs, and bundles are made in your browser — you choose if a packet ever leaves.</p>
+          <ul class="checklist">
+            <li><b>Nothing uploaded</b> <span>— no evidence account, no analytics pipeline</span></li>
+            <li><b>Only after you start</b> <span>— not a background session replay</span></li>
+            <li><b>Masked before export</b> <span>— sensitive URL values stripped, screenshots pixelated</span></li>
+            <li><b>Agent bridge stays local</b> <span>— token-paired, read-only, 127.0.0.1 only</span></li>
           </ul>
+          <div class="never" aria-label="Never recorded">
+            <span><b>Never</b> passwords</span>
+            <span><b>Never</b> typed values</span>
+            <span><b>Never</b> request bodies</span>
+            <span><b>Never</b> headers</span>
+          </div>
           <p style="margin:26px 0 0"><a href="privacy.html" style="color:#c4b5fd;font-weight:800">Read the privacy policy →</a></p>
-        </aside>
+        </div>
+        <div class="shot"><img src="images/privacy-popup.webp" alt="BugPacket popup recording evidence locally on the current tab" loading="lazy" width="1100" height="1737"></div>
       </div>
     </section>
 
-    <section id="compare" class="wash">
+    <section id="compare">
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">An honest comparison</div>
-          <h2>Choose cloud collaboration — or keep evidence local.</h2>
-          <p>Jam and Marker.io are capable team feedback platforms. BugPacket is for people who need reproducible evidence without sending customer pages and logs to another cloud.</p>
+          <h2>Cloud collaboration — or evidence that stays local.</h2>
+          <p>Jam and Marker.io are capable team platforms. BugPacket is for reproducible evidence without another cloud.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>What matters</th><th>BugPacket</th><th>Jam</th><th>Marker.io</th></tr></thead>
             <tbody>
               <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it</td><td>Jam cloud workspace</td><td>Marker.io cloud / tracker sync</td></tr>
-              <tr><td>Console + network context</td><td class="ours">Free evidence mode, 15 reports/month; unlimited in Pro</td><td>Included, including Free tier limits</td><td>Higher-priced plans</td></tr>
-              <tr><td>Redaction</td><td class="ours">Destructive pixelation in the editor</td><td>Blur options vary by plan/media</td><td>Masking on higher plans</td></tr>
-              <tr><td>Agent handoff</td><td class="ours">Local MCP bridge + tracker issues</td><td>Cloud MCP</td><td>Cloud MCP / integrations</td></tr>
-              <tr><td>Team workspace &amp; guest widget</td><td>Not included — by design</td><td>Team workspace and recording links</td><td>Guest feedback widget and portal</td></tr>
-              <tr><td>Pricing shape</td><td class="ours">$9.9/mo or $99/yr, no seats</td><td>$14/creator/mo, annual Team plan</td><td>$39–$149/mo plans</td></tr>
+              <tr><td>Console + network</td><td class="ours">Free, 15 reports/mo · unlimited in Pro</td><td>Included, Free tier limits apply</td><td>Higher-priced plans</td></tr>
+              <tr><td>Redaction</td><td class="ours">Destructive pixelation, built in</td><td>Varies by plan/media</td><td>Masking on higher plans</td></tr>
+              <tr><td>AI-agent handoff</td><td class="ours">Local MCP bridge + tracker issues</td><td>Cloud MCP</td><td>Cloud MCP / integrations</td></tr>
+              <tr><td>Team workspace &amp; guest widget</td><td>Not included — by design</td><td>Included</td><td>Included</td></tr>
+              <tr><td>Pricing</td><td class="ours">$9.9/mo or $99/yr · no seats</td><td>$14/creator/mo, annual</td><td>$39–$149/mo</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Competitor plan details summarized from public pricing pages reviewed in December 2026. Features and prices can change; check each vendor for current terms.</p>
+        <p class="note">Competitor details from public pricing pages reviewed December 2026; check each vendor for current terms.</p>
       </div>
     </section>
 
-    <section id="pricing">
+    <section id="pricing" class="wash">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" style="margin-inline:auto;text-align:center">
           <div class="kicker">Pricing</div>
           <h2>Pay for evidence, not seats.</h2>
-          <p>Start with the full evidence workflow free. Upgrade for unlimited reports, bundles, tracker handoff, and agent send. No annual-only plan and no per-creator math.</p>
+          <p>Start with the full workflow free. Upgrade when 15 reports a month isn't enough.</p>
         </div>
         <div class="pricing">
           <article class="price-card">
             <div class="plan">Free</div>
             <div class="price">$0</div>
-            <p>For clean captures and complete bug reports from your real Chrome session.</p>
+            <p>Complete bug reports from your real Chrome session.</p>
             <ul>
-              <li>Visible, full-page, and element capture</li>
-              <li>Annotation and destructive redaction</li>
-              <li>Copy page text as Markdown</li>
-              <li>PNG download and clipboard copy</li>
-              <li>Evidence mode: console, network, and recorded steps</li>
-              <li>Issue Markdown with logs — 15 reports/month</li>
-              <li>Report form with automatic environment details</li>
+              <li>Visible, full-page &amp; element capture</li>
+              <li>Annotation + destructive redaction</li>
+              <li>Evidence mode: console, network, steps</li>
+              <li>Issue Markdown with logs — <b>15 reports/month</b></li>
+              <li>Report form + automatic environment</li>
             </ul>
-            <a class="button secondary" href="#install">Install free</a>
+            <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
+            <a class="button secondary" href="#">Add to Chrome — free</a>
           </article>
           <article class="price-card pro">
             <span class="badge">For QA &amp; support</span>
             <div class="plan">Pro</div>
             <div class="price">$9.9 <small>/ month</small></div>
-            <p>Or $99/year. One person, full evidence workflow, cancel anytime. Polar emails your license key — paste it into the extension to unlock Pro (up to 3 devices).</p>
+            <p>Or $99/year. Cancel anytime — no annual lock-in.</p>
             <ul>
-              <li>Unlimited evidence reports</li>
-              <li>Evidence bundle ZIP with logs, steps, and JSON</li>
-              <li>GitHub, Linear, and Jira handoff</li>
-              <li>Send evidence to a local MCP agent</li>
+              <li><b>Unlimited</b> evidence reports</li>
+              <li>Evidence bundle ZIP (logs, steps, JSON)</li>
+              <li>GitHub, Linear &amp; Jira handoff</li>
+              <li>Send to a local MCP agent</li>
+              <li>License key by email · up to 3 devices</li>
             </ul>
             <a class="button primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get BugPacket Pro</a>
           </article>
         </div>
+        <p class="price-note">Checkout by Polar, our merchant of record. Paste the emailed license key into BugPacket to unlock Pro.</p>
       </div>
     </section>
 
-    <section class="wash">
+    <section>
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">FAQ</div>
           <h2>Questions, answered plainly.</h2>
         </div>
         <div class="faq">
-          <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. BugPacket does not operate an evidence cloud. Files are created locally. Data leaves only when you submit it to a tracker, paste it somewhere, or send it to your paired local agent bridge.</p></details>
-          <details><summary>Can it capture staging or customer accounts?</summary><p>Yes. That is the point. BugPacket runs in your signed-in Chrome tab after you invoke it, so it can capture pages that logged-out services cannot access. Review and redact before sharing.</p></details>
-          <details><summary>Does evidence mode record passwords or form values?</summary><p>No. The step recorder stores element descriptors such as tag, role, and accessible name. It does not read typed text, passwords, or field values. Network bodies and headers are not recorded either.</p></details>
-          <details><summary>What does the local MCP bridge do?</summary><p>An optional companion program on your computer receives evidence packages over 127.0.0.1 after token pairing. A local agent can read them through read-only MCP tools. It cannot trigger captures or control your browser.</p></details>
-          <details><summary>Can a cloud agent read my evidence?</summary><p>Not directly from your disk. Create a tracker issue, paste the Markdown, or upload the bundle to the agent. BugPacket deliberately does not provide a public evidence link.</p></details>
-          <details><summary>What counts toward the free 15 reports?</summary><p>Recording evidence and capturing or annotating screenshots are free. A report counts when you copy the issue Markdown with its logs. You get 15 filed reports per calendar month; Pro removes the cap and adds bundle export, tracker handoff, and local-agent send.</p></details>
-          <details><summary>How does Pro payment work?</summary><p>Checkout is handled by Polar, our merchant of record — choose monthly or yearly there. Polar emails you a license key; paste it into BugPacket's upgrade panel to activate Pro on up to 3 devices. BugPacket sends only the license key to Polar to check it's active; screenshots, logs, steps, and reports are never sent for licensing.</p></details>
-          <details><summary>Why no team workspace or guest widget?</summary><p>Those are useful products, but they require accounts, uploads, and collaboration infrastructure. BugPacket focuses on making a trustworthy evidence packet locally and handing it to tools you already use.</p></details>
+          <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. There is no evidence cloud. Files are created locally; data leaves only when you send it to a tracker, paste it, or hand it to your paired local agent.</p></details>
+          <details><summary>Can it capture staging or customer accounts?</summary><p>Yes — that's the point. It runs in your signed-in tab after you invoke it. Review and redact before sharing.</p></details>
+          <details><summary>Does it record passwords or form values?</summary><p>Never. Steps store element descriptors, not typed text. Network bodies and headers aren't recorded either.</p></details>
+          <details><summary>What counts toward the free 15 reports?</summary><p>Recording and annotating are free. A report counts when you copy the issue Markdown with its logs. Pro removes the cap.</p></details>
+          <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). It emails a license key; paste it into BugPacket to activate Pro on up to 3 devices. Only the key is sent to Polar for validation — never evidence.</p></details>
+          <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. BugPacket deliberately has no public evidence links.</p></details>
         </div>
       </div>
     </section>
 
-    <section id="install">
+    <section id="install" style="padding-top:0">
       <div class="wrap">
         <div class="cta">
-          <div>
-            <h2>Make the next bug report impossible to misunderstand.</h2>
-            <p>Capture the page, the logs, and the steps — without uploading customer evidence to another service.</p>
-          </div>
-          <div>
+          <h2>Make the next bug report impossible to misunderstand.</h2>
+          <p>Capture the page, the logs, and the steps — without uploading customer evidence anywhere.</p>
+          <div class="cta-actions">
+            <a class="button primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
             <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
-            <a class="button" href="#" aria-label="Install BugPacket from the Chrome Web Store (link coming at launch)">Add BugPacket to Chrome</a>
-            <div class="micro">Chrome Web Store link coming at launch.</div>
+            <a class="button secondary" href="#">Add to Chrome — free</a>
           </div>
+          <div class="micro">Free: 15 evidence reports/month · Pro: unlimited, cancel anytime</div>
         </div>
       </div>
     </section>

@@ -33,4 +33,5 @@ email and pastes it into the extension to activate Pro (3 devices).
 
 - Install: TODO — Chrome Web Store URL after launch
 - MCP bridge: TODO — npm `bugpacket-mcp` after publish
-- Privacy policy: privacy.html
+- Landing: https://bugpacket.github.io/
+- Privacy policy: https://bugpacket.github.io/privacy.html
