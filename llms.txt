@@ -26,6 +26,8 @@ masked; screenshots can be blurred before sending.
 Pricing: free evidence recording and issue Markdown, 15 reports/month.
 Pro $9.9/month or $99/year adds unlimited reports, ZIP bundles, prefilled
 GitHub/Linear/Jira issues, and local-agent handoff. No per-seat billing.
+Checkout via Polar (https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7); the customer receives a license key by
+email and pastes it into the extension to activate Pro (3 devices).
 
 ## Links
 

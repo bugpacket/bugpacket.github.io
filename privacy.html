@@ -52,7 +52,7 @@
     <p class="updated">Last updated: December 13, 2026</p>
 
     <div class="summary">
-      <strong>Short version:</strong> BugPacket is a local-first Chrome extension. It does not send screenshots, page content, logs, steps, or reports to the developer. It has no analytics, advertising, tracking, or BugPacket evidence cloud. Evidence leaves your computer only when you choose to submit it to a tracker, paste or upload it somewhere, or send it to a paired local agent bridge on the same machine. The optional Send feedback button, once configured for launch, merely opens an external feedback form or your email client; BugPacket does not attach or transmit evidence with feedback. Separately, Pro licensing uses ExtensionPay to check subscription status; evidence is never included in that check.
+      <strong>Short version:</strong> BugPacket is a local-first Chrome extension. It does not send screenshots, page content, logs, steps, or reports to the developer. It has no analytics, advertising, tracking, or BugPacket evidence cloud. Evidence leaves your computer only when you choose to submit it to a tracker, paste or upload it somewhere, or send it to a paired local agent bridge on the same machine. The optional Send feedback button, once configured for launch, merely opens an external feedback form or your email client; BugPacket does not attach or transmit evidence with feedback. Separately, Pro licensing sends only your license key and BugPacket's organization ID to Polar (api.polar.sh) to activate and validate the key; evidence is never included in that check.
     </div>
 
     <h2>1. Who this policy covers</h2>
@@ -98,7 +98,7 @@
           <tr>
             <td>Settings</td>
             <td>When you save tracker or agent-bridge settings.</td>
-            <td>GitHub repository, optional Linear team, Jira base URL/project/issue type, local bridge port, and pairing token. BugPacket stores these in local extension storage on this browser profile. ExtensionPay licensing identifiers and subscription status are described in section 3 and may use Chrome sync storage.</td>
+            <td>GitHub repository, optional Linear team, Jira base URL/project/issue type, local bridge port, and pairing token. BugPacket stores these in local extension storage on this browser profile. Your Polar license key and activation state are described in section 3 and stored only in local extension storage.</td>
           </tr>
         </tbody>
       </table>
@@ -116,9 +116,9 @@
 
     <h2>3. Collection, sale, and advertising</h2>
     <p>The developer does not collect, receive, sell, rent, or share your screenshots, page content, logs, steps, reports, tracker settings, or bridge pairing token. BugPacket contains no analytics SDK, advertising SDK, tracking pixels, fingerprinting, or remote code.</p>
-    <h3>Pro licensing through ExtensionPay and Stripe</h3>
-    <p>BugPacket Pro checkout, purchase restoration, and subscription management are handled by ExtensionPay and Stripe under their own privacy policies. In a configured paid build, the ExtensionPay library creates and stores a licensing API key and install date, checks subscription status with ExtensionPay, and stores the returned licensing state. ExtensionPay data may be kept in Chrome sync storage, which can sync through your Chrome profile; BugPacket’s own offline license cache is local and stores paid status, subscription status, plan nickname, and check time, but not your email address.</p>
-    <p>ExtensionPay and Stripe may process account, contact, transaction, and payment information needed to complete and manage a purchase, and the developer may be able to view subscription/customer records in those providers’ dashboards. BugPacket does not receive or store your full payment-card details. Screenshots, page content, logs, steps, and reports are never sent to ExtensionPay or Stripe for licensing.</p>
+    <h3>Pro licensing through Polar</h3>
+    <p>BugPacket Pro checkout and subscription management are handled by Polar, the merchant of record, under its own privacy policy. After checkout, Polar emails you a license key. When you paste that key into BugPacket, the extension sends the key and BugPacket's organization ID to <code>api.polar.sh</code> to activate this device (up to 3 devices), and re-sends the key, organization ID, and activation ID to validate it on popup open and before Pro actions. Deactivating in the popup sends the same identifiers to free the activation slot. That is the only data in licensing requests — no screenshots, page content, logs, steps, or reports.</p>
+    <p>The license key, activation ID, and last-validated time are stored in local extension storage on this browser profile only; they are never synced. A previously validated license keeps working offline for 7 days. Polar may process account, contact, transaction, and payment information needed to complete and manage a purchase, and the developer may be able to view subscription/customer records in Polar's dashboard. BugPacket does not receive or store your full payment-card details.</p>
 
     <h2>4. When data can leave your computer</h2>
     <p>BugPacket is designed so that sharing is an explicit user action:</p>
@@ -134,7 +134,7 @@
     <ul>
       <li>Evidence-mode console, network, and step buffers are capped at the most recent 200 console entries, 200 network entries, and 100 steps. While a session is active they are kept in Chrome session storage so recording can survive reloads and navigations in that tab; turning evidence mode off discards them. If a cross-origin navigation revokes tab access, recording pauses until you invoke BugPacket on that tab again.</li>
       <li>Per-tab report drafts, evidence-session state, and the editor screenshot handoff use Chrome session storage and are cleared with the browser session.</li>
-      <li>Tracker and bridge settings, the free-report monthly counter, and the feedback-prompt timestamp use local extension storage until you change them, clear extension data, or uninstall BugPacket. ExtensionPay licensing identifiers/state may remain in Chrome sync storage until cleared through Chrome or the providers’ account controls; BugPacket’s local license cache is removed with extension data.</li>
+      <li>Tracker and bridge settings, the free-report monthly counter, and the feedback-prompt timestamp use local extension storage until you change them, clear extension data, or uninstall BugPacket. The Polar license key and activation state use local extension storage and are removed when you deactivate the license, clear extension data, or uninstall BugPacket.</li>
       <li>Downloaded PNGs and ZIP bundles remain where you saved them until you delete them.</li>
       <li>The optional local bridge keeps the last 10 evidence packages on your computer and deletes older packages as new ones arrive. You can delete its data directory at any time.</li>
     </ul>
@@ -145,18 +145,19 @@
         <thead><tr><th>Permission</th><th>Why BugPacket needs it</th></tr></thead>
         <tbody>
           <tr><td><code>activeTab</code></td><td>Access the current tab only after you click the BugPacket toolbar button, so BugPacket can capture that tab without broad access to every website.</td></tr>
-          <tr><td><code>scripting</code></td><td>Inject capture, element-picker, text-extraction, and evidence-mode recording code into the active tab on demand. While an evidence session is active, BugPacket dynamically registers its evidence hook at <code>document_start</code> so load-time errors after reloads are captured; without host permissions this injects only into the tab/origin you granted through <code>activeTab</code>, and the registration is removed when the last session ends. BugPacket does not declare statically always-on content scripts or broad host permissions.</td></tr>
+          <tr><td><code>scripting</code></td><td>Inject capture, element-picker, text-extraction, and evidence-mode recording code into the active tab on demand. While an evidence session is active, BugPacket dynamically registers its evidence hook at <code>document_start</code> so load-time errors after reloads are captured; this injects only into the tab/origin you granted through <code>activeTab</code> (the sole host permission below covers only api.polar.sh, not websites), and the registration is removed when the last session ends. BugPacket does not declare statically always-on content scripts or broad website host permissions.</td></tr>
           <tr><td><code>downloads</code></td><td>Save screenshot PNGs and evidence bundle ZIP files to your Downloads folder.</td></tr>
           <tr><td><code>clipboardWrite</code></td><td>Copy captured images, page text, and issue Markdown to your clipboard when you request it.</td></tr>
-          <tr><td><code>storage</code></td><td>Keep per-tab report drafts and evidence-session buffers/state for the browser session; store tracker/bridge settings, the free-report monthly counter, and the feedback-prompt timestamp locally; and store Pro licensing state/API key through the ExtensionPay library.</td></tr>
+          <tr><td><code>storage</code></td><td>Keep per-tab report drafts and evidence-session buffers/state for the browser session; store tracker/bridge settings, the free-report monthly counter, the feedback-prompt timestamp, and the Polar license key/activation state locally.</td></tr>
+          <tr><td><code>host_permissions: https://api.polar.sh/*</code></td><td>The only host permission. Lets the background worker call Polar's license-key API to activate, validate, and deactivate your Pro license key. Requests contain only the license key and BugPacket's organization ID — never evidence data. It grants no access to websites you visit.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>BugPacket does not request broad host permissions, the <code>debugger</code> permission, browsing-history access, cookies access, or tab-capture/video permissions.</p>
+    <p>BugPacket does not request broad website host permissions, the <code>debugger</code> permission, browsing-history access, cookies access, or tab-capture/video permissions.</p>
 
     <h2>7. Chrome Web Store Limited Use</h2>
     <div class="callout">
-      <p>BugPacket’s use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data accessed through Chrome APIs is used only to provide or improve BugPacket’s single-purpose, user-facing bug-evidence capture features. BugPacket does not sell user data, use it for advertising, use it to determine creditworthiness or for lending, or allow humans to read it. Because BugPacket does not transmit evidence to the developer, there is no developer-side database of your captures or logs. Licensing status checks with ExtensionPay are separate and contain no evidence.</p>
+      <p>BugPacket’s use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data accessed through Chrome APIs is used only to provide or improve BugPacket’s single-purpose, user-facing bug-evidence capture features. BugPacket does not sell user data, use it for advertising, use it to determine creditworthiness or for lending, or allow humans to read it. Because BugPacket does not transmit evidence to the developer, there is no developer-side database of your captures or logs. License-key checks with Polar are separate and contain no evidence.</p>
     </div>
 
     <h2>8. Security</h2>
