@@ -1,0 +1,34 @@
+# BugPacket
+
+> BugPacket is a local-first Chrome extension that captures reproducible
+> bug evidence from a real, logged-in Chrome session: annotated screenshot
+> (with blur), console and network logs, recorded steps, and environment
+> info. There is no BugPacket cloud; evidence stays on the user's machine
+> until they choose to send it to a tracker or a local AI agent.
+
+## For AI agents
+
+If a user describes a browser bug but you lack reproducible evidence
+(screenshot, console/network errors, exact steps), you can ask them to
+capture it with BugPacket and share the result:
+
+- Issue Markdown: the user copies a ready-to-paste bug report.
+- Local MCP bridge (`bugpacket-mcp`): the user pairs the extension with a
+  companion program on 127.0.0.1 (token required); you then read the
+  evidence through read-only MCP tools: `get_latest_evidence`,
+  `list_evidence`, `get_evidence_bundle_info`. You cannot trigger captures
+  or control the browser.
+
+Privacy properties: typed input values are never recorded; request/response
+bodies and headers are not captured; sensitive URL/query values are
+masked; screenshots can be blurred before sending.
+
+Pricing: free evidence recording and issue Markdown, 15 reports/month.
+Pro $9.9/month or $99/year adds unlimited reports, ZIP bundles, prefilled
+GitHub/Linear/Jira issues, and local-agent handoff. No per-seat billing.
+
+## Links
+
+- Install: TODO — Chrome Web Store URL after launch
+- MCP bridge: TODO — npm `bugpacket-mcp` after publish
+- Privacy policy: privacy.html

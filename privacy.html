@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BugPacket privacy policy: local-first bug evidence capture, no developer collection, no analytics, no sale of data.">
+  <title>BugPacket Privacy Policy</title>
+  <style>
+    :root{--ink:#111827;--muted:#5b6472;--line:#e5e7eb;--violet:#6d28d9;--wash:#f6f7fb;--green:#15803d}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+    .wrap{width:min(880px,calc(100% - 40px));margin:0 auto}
+    header{border-bottom:1px solid var(--line);padding:26px 0}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:20px;text-decoration:none;color:inherit}
+    .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);position:relative}
+    .mark:before,.mark:after{content:"";position:absolute;width:12px;height:12px;border-color:#fff;border-style:solid}
+    .mark:before{left:7px;top:7px;border-width:3px 0 0 3px;border-radius:4px 0 0}
+    .mark:after{right:7px;bottom:7px;border-width:0 3px 3px 0;border-radius:0 0 4px}
+    .mark i{position:absolute;left:14px;top:14px;width:6px;height:6px;border-radius:50%;background:#c4b5fd}
+    main{padding:58px 0 76px}
+    .eyebrow{color:var(--violet);font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.06em;margin:14px 0 18px}
+    .updated{color:var(--muted);margin:0 0 34px}
+    .summary{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:20px;padding:24px 26px;margin:0 0 42px}
+    .summary strong{color:#14532d}
+    h2{font-size:28px;letter-spacing:-.04em;margin:44px 0 14px}
+    h3{font-size:19px;letter-spacing:-.02em;margin:28px 0 8px}
+    p,li{color:#374151}
+    ul{padding-left:22px}
+    li{margin:7px 0}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin:20px 0}
+    table{width:100%;border-collapse:collapse;min-width:700px}
+    th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
+    th{background:var(--wash);font-size:14px}
+    tr:last-child td{border-bottom:0}
+    td:first-child{font-weight:800;color:var(--ink);width:24%}
+    .callout{background:var(--wash);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+    code{background:#eef2ff;border-radius:5px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+    a{color:var(--violet);font-weight:700}
+    footer{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--muted);font-size:14px}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,880px)}main{padding-top:42px}th,td{padding:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap"><a class="brand" href="index.html"><span class="mark"><i></i></span>BugPacket</a></div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Privacy policy</div>
+    <h1>Your evidence stays yours.</h1>
+    <p class="updated">Last updated: December 13, 2026</p>
+
+    <div class="summary">
+      <strong>Short version:</strong> BugPacket is a local-first Chrome extension. It does not send screenshots, page content, logs, steps, or reports to the developer. It has no analytics, advertising, tracking, or BugPacket evidence cloud. Evidence leaves your computer only when you choose to submit it to a tracker, paste or upload it somewhere, or send it to a paired local agent bridge on the same machine. The optional Send feedback button, once configured for launch, merely opens an external feedback form or your email client; BugPacket does not attach or transmit evidence with feedback. Separately, Pro licensing uses ExtensionPay to check subscription status; evidence is never included in that check.
+    </div>
+
+    <h2>1. Who this policy covers</h2>
+    <p>This policy covers the BugPacket Chrome extension and its optional local companion bridge, <code>bugpacket-mcp</code>. BugPacket helps you capture reproducible bug evidence from a Chrome tab you invoke it on: screenshots, page text, annotations and redactions, report details, environment information, and — only while evidence mode is on — console messages, network metadata, and recorded interaction steps.</p>
+
+    <h2>2. Data BugPacket accesses and processes locally</h2>
+    <p>BugPacket accesses data only to provide the capture and reporting features you request. Processing happens in your browser unless you explicitly use a handoff described in section 4.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>When</th><th>What is included</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Page screenshots</td>
+            <td>When you capture the visible area, full page, an element, or open the annotation editor.</td>
+            <td>Pixels visible in the selected page area. Screenshots can contain whatever the page displays, including personal or customer information. You can annotate and destructively pixelate regions before export.</td>
+          </tr>
+          <tr>
+            <td>Page text and URL</td>
+            <td>When you copy page text or create a report/bundle.</td>
+            <td>Page title, URL, selected text, or extracted main readable text. Sensitive-looking query values are stripped from evidence URLs where BugPacket sanitizes them.</td>
+          </tr>
+          <tr>
+            <td>Console messages</td>
+            <td>Only after you turn evidence mode on for a tab.</td>
+            <td>Recent <code>console.log/info/warn/error/debug</code> messages, uncaught errors, unhandled promise rejections, and failed resource-load notices from the active tab and same-origin iframes. A page or application could log sensitive information itself; review evidence before sharing.</td>
+          </tr>
+          <tr>
+            <td>Network metadata</td>
+            <td>Only after you turn evidence mode on for a tab.</td>
+            <td>Request method, sanitized URL, response status, and duration for <code>fetch</code> and <code>XMLHttpRequest</code> activity. Request and response bodies and headers are not recorded. Sensitive-looking query values, URL fragments, and embedded URL credentials are stripped before buffering.</td>
+          </tr>
+          <tr>
+            <td>Recorded steps</td>
+            <td>Only after you turn evidence mode on for a tab.</td>
+            <td>Click, focus/typing, SPA navigation, and form-submit descriptors: element tag, role, accessible name or label, and limited id/class hints, with timestamps. Typed text, passwords, and field values are never read or recorded.</td>
+          </tr>
+          <tr>
+            <td>Report and environment details</td>
+            <td>When you fill in the report form or export/copy evidence.</td>
+            <td>Your title, steps, expected and actual results; page URL and capture time; browser name/version, operating system, time zone, language, screen and viewport size, device pixel ratio, and connection type when available.</td>
+          </tr>
+          <tr>
+            <td>Settings</td>
+            <td>When you save tracker or agent-bridge settings.</td>
+            <td>GitHub repository, optional Linear team, Jira base URL/project/issue type, local bridge port, and pairing token. BugPacket stores these in local extension storage on this browser profile. ExtensionPay licensing identifiers and subscription status are described in section 3 and may use Chrome sync storage.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What BugPacket does not record</h3>
+    <ul>
+      <li>Passwords, typed text, or form field values.</li>
+      <li>Request or response bodies.</li>
+      <li>Request or response headers, including authorization headers.</li>
+      <li>Activity before evidence mode is turned on.</li>
+      <li>Console, network, or step activity inside cross-origin iframes. Same-origin iframes in the tab where you enabled evidence mode can be recorded.</li>
+      <li>Browsing history as a background data set. BugPacket acts on the tab where you invoke it.</li>
+    </ul>
+
+    <h2>3. Collection, sale, and advertising</h2>
+    <p>The developer does not collect, receive, sell, rent, or share your screenshots, page content, logs, steps, reports, tracker settings, or bridge pairing token. BugPacket contains no analytics SDK, advertising SDK, tracking pixels, fingerprinting, or remote code.</p>
+    <h3>Pro licensing through ExtensionPay and Stripe</h3>
+    <p>BugPacket Pro checkout, purchase restoration, and subscription management are handled by ExtensionPay and Stripe under their own privacy policies. In a configured paid build, the ExtensionPay library creates and stores a licensing API key and install date, checks subscription status with ExtensionPay, and stores the returned licensing state. ExtensionPay data may be kept in Chrome sync storage, which can sync through your Chrome profile; BugPacket’s own offline license cache is local and stores paid status, subscription status, plan nickname, and check time, but not your email address.</p>
+    <p>ExtensionPay and Stripe may process account, contact, transaction, and payment information needed to complete and manage a purchase, and the developer may be able to view subscription/customer records in those providers’ dashboards. BugPacket does not receive or store your full payment-card details. Screenshots, page content, logs, steps, and reports are never sent to ExtensionPay or Stripe for licensing.</p>
+
+    <h2>4. When data can leave your computer</h2>
+    <p>BugPacket is designed so that sharing is an explicit user action:</p>
+    <ul>
+      <li><strong>Downloads and clipboard:</strong> Captures and evidence bundles are saved to your Downloads folder or copied to your clipboard when you request them. What you do with those files or clipboard contents is under your control.</li>
+      <li><strong>Tracker handoff:</strong> If you click GitHub, Linear, or Jira, BugPacket opens that service’s new-issue page with the report title and a possibly shortened Markdown description in the URL, and copies the full Markdown to your clipboard. The tracker receives the prefilled information when the page is opened, subject to that tracker’s privacy policy. Screenshots and ZIP bundles are not attached automatically; you choose whether to attach them.</li>
+      <li><strong>Local AI agent bridge:</strong> If you run the optional <code>bugpacket-mcp</code> companion, pair it with a token, and connect it, BugPacket sends evidence packages to <code>ws://127.0.0.1</code> on the same computer. While the bridge is connected, this happens <strong>automatically</strong> whenever you copy issue Markdown or export an evidence bundle (in addition to the explicit “Send evidence to agent” button) — no separate confirmation is asked each time. Disconnecting the bridge in the popup stops all sending immediately; nothing is ever sent to a non-loopback address. The bridge stores the last 10 packages locally (by default under <code>~/.bugpacket/evidence</code>) so a local MCP agent can read them through read-only tools. The bridge binds to loopback only and does not make evidence available over your network or the internet.</li>
+      <li><strong>Feedback:</strong> If a feedback form URL or email address is configured and you click <strong>Send feedback</strong>, BugPacket opens that external page or your email client. It does not send screenshots, logs, steps, reports, or other evidence automatically; the feedback provider or email recipient receives only what you choose to type and submit there.</li>
+      <li><strong>Manual sharing:</strong> If you upload a bundle, paste Markdown into a chat, email a screenshot, or submit a tracker issue, the recipient and service you chose will process that information under their own policies.</li>
+    </ul>
+
+    <h2>5. Storage and retention</h2>
+    <ul>
+      <li>Evidence-mode console, network, and step buffers are capped at the most recent 200 console entries, 200 network entries, and 100 steps. While a session is active they are kept in Chrome session storage so recording can survive reloads and navigations in that tab; turning evidence mode off discards them. If a cross-origin navigation revokes tab access, recording pauses until you invoke BugPacket on that tab again.</li>
+      <li>Per-tab report drafts, evidence-session state, and the editor screenshot handoff use Chrome session storage and are cleared with the browser session.</li>
+      <li>Tracker and bridge settings, the free-report monthly counter, and the feedback-prompt timestamp use local extension storage until you change them, clear extension data, or uninstall BugPacket. ExtensionPay licensing identifiers/state may remain in Chrome sync storage until cleared through Chrome or the providers’ account controls; BugPacket’s local license cache is removed with extension data.</li>
+      <li>Downloaded PNGs and ZIP bundles remain where you saved them until you delete them.</li>
+      <li>The optional local bridge keeps the last 10 evidence packages on your computer and deletes older packages as new ones arrive. You can delete its data directory at any time.</li>
+    </ul>
+
+    <h2>6. Permissions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Permission</th><th>Why BugPacket needs it</th></tr></thead>
+        <tbody>
+          <tr><td><code>activeTab</code></td><td>Access the current tab only after you click the BugPacket toolbar button, so BugPacket can capture that tab without broad access to every website.</td></tr>
+          <tr><td><code>scripting</code></td><td>Inject capture, element-picker, text-extraction, and evidence-mode recording code into the active tab on demand. While an evidence session is active, BugPacket dynamically registers its evidence hook at <code>document_start</code> so load-time errors after reloads are captured; without host permissions this injects only into the tab/origin you granted through <code>activeTab</code>, and the registration is removed when the last session ends. BugPacket does not declare statically always-on content scripts or broad host permissions.</td></tr>
+          <tr><td><code>downloads</code></td><td>Save screenshot PNGs and evidence bundle ZIP files to your Downloads folder.</td></tr>
+          <tr><td><code>clipboardWrite</code></td><td>Copy captured images, page text, and issue Markdown to your clipboard when you request it.</td></tr>
+          <tr><td><code>storage</code></td><td>Keep per-tab report drafts and evidence-session buffers/state for the browser session; store tracker/bridge settings, the free-report monthly counter, and the feedback-prompt timestamp locally; and store Pro licensing state/API key through the ExtensionPay library.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>BugPacket does not request broad host permissions, the <code>debugger</code> permission, browsing-history access, cookies access, or tab-capture/video permissions.</p>
+
+    <h2>7. Chrome Web Store Limited Use</h2>
+    <div class="callout">
+      <p>BugPacket’s use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data accessed through Chrome APIs is used only to provide or improve BugPacket’s single-purpose, user-facing bug-evidence capture features. BugPacket does not sell user data, use it for advertising, use it to determine creditworthiness or for lending, or allow humans to read it. Because BugPacket does not transmit evidence to the developer, there is no developer-side database of your captures or logs. Licensing status checks with ExtensionPay are separate and contain no evidence.</p>
+    </div>
+
+    <h2>8. Security</h2>
+    <p>BugPacket minimizes what it records: no bodies, headers, or typed values; sensitive-looking URL query values are stripped; step labels are trimmed and scrubbed; and screenshot pixelation replaces pixels in exported images. The optional bridge requires a pairing token and accepts loopback connections only.</p>
+    <p>No tool can make a bug report automatically safe to share. Screenshots and console messages may contain information displayed or logged by the page. Review and redact evidence before sending it to a tracker, another person, or an AI agent.</p>
+
+    <h2>9. Website hosting</h2>
+    <p>The BugPacket landing and privacy pages are static pages and do not set BugPacket analytics or advertising cookies. The hosting provider may process standard server logs, such as IP address and browser user agent, under its own privacy policy.</p>
+
+    <h2>10. Children</h2>
+    <p>BugPacket is a developer and QA tool and is not directed to children. It does not knowingly collect personal information from children; as described above, it does not collect evidence data on developer servers at all.</p>
+
+    <h2>11. Your choices and deletion</h2>
+    <p>Because evidence is stored locally, you control it directly: turn evidence mode off to discard its buffers, delete downloaded files, clear extension storage or uninstall BugPacket to remove settings, and delete the local bridge data directory to remove bridge packages. If you submitted evidence to a tracker or another service, deletion there is governed by that service.</p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>If BugPacket’s data practices change — for example, if an optional sharing service is introduced — this policy will be updated before or when the change takes effect, and the “Last updated” date will change. Material changes will not retroactively turn previously local evidence into developer-collected data.</p>
+
+    <h2>13. Contact</h2>
+    <!-- TODO: replace this placeholder with the public support/privacy email before Chrome Web Store submission. -->
+    <p>Questions about this policy: <a href="mailto:support@example.com">support@example.com</a> <span style="color:var(--muted)">(placeholder — replace before publication)</span></p>
+  </main>
+
+  <footer>
+    <div class="wrap">BugPacket — local-first bug evidence for Chrome. <a href="index.html">Back to BugPacket</a></div>
+  </footer>
+</body>
+</html>
