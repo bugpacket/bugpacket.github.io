@@ -35,3 +35,4 @@ email and pastes it into the extension to activate Pro (3 devices).
 - MCP bridge: TODO — npm `bugpacket-mcp` after publish
 - Landing: https://bugpacket.github.io/
 - Privacy policy: https://bugpacket.github.io/privacy.html
+- Feedback: https://tally.so/r/BEG6lN
