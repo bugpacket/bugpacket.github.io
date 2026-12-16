@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23111827%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23c4b5fd%27/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="images/bugpacket-icon.png">
   <title>BugPacket — Stop sending screenshots. Send evidence.</title>
   <style>
     :root{
@@ -21,11 +21,7 @@
     .nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,231,235,.8)}
     .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:21px;text-decoration:none}
-    .mark{width:36px;height:36px;border-radius:10px;background:var(--ink);position:relative;flex:0 0 auto}
-    .mark:before,.mark:after{content:"";position:absolute;width:13px;height:13px;border-color:#fff;border-style:solid}
-    .mark:before{left:7px;top:7px;border-width:3px 0 0 3px;border-radius:4px 0 0}
-    .mark:after{right:7px;bottom:7px;border-width:0 3px 3px 0;border-radius:0 0 4px}
-    .mark i{position:absolute;left:15px;top:15px;width:6px;height:6px;border-radius:50%;background:#c4b5fd}
+    .mark{width:36px;height:36px;flex:0 0 auto}
     .nav-links{display:flex;align-items:center;gap:26px;font-size:15px;color:#374151}
     .nav-links a{text-decoration:none}
     .nav-links a:hover{color:var(--violet)}
@@ -151,7 +147,7 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="BugPacket home"><span class="mark"><i></i></span>BugPacket</a>
+      <a class="brand" href="#top" aria-label="BugPacket home"><img class="mark" src="images/bugpacket-icon.png" alt="" width="36" height="36">BugPacket</a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
@@ -366,6 +362,7 @@
     <section id="install" style="padding-top:0">
       <div class="wrap">
         <div class="cta">
+          <img src="images/bugpacket-icon-inverted.png" alt="" width="56" height="56" style="margin:0 auto 20px">
           <h2>Make the next bug report impossible to misunderstand.</h2>
           <p>Capture the page, the logs, and the steps — without uploading customer evidence anywhere.</p>
           <div class="cta-actions">
@@ -381,7 +378,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div><strong style="color:var(--ink)">BugPacket</strong><br>Local-first bug evidence for Chrome.</div>
+      <div><span style="display:flex;align-items:center;gap:9px"><img src="images/bugpacket-icon.png" alt="" width="28" height="28"><strong style="color:var(--ink)">BugPacket</strong></span>Local-first bug evidence for Chrome.</div>
       <nav class="footer-links" aria-label="Footer">
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
