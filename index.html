@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ondalume — Software that illuminates the flow of work</title>
 <meta name="description" content="Ondalume builds focused tools that help people and AI agents find the evidence they need inside complex workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0b1220;          /* deep navy ink */
@@ -35,7 +38,7 @@
     border-bottom:1px solid var(--line);
   }
   .header-in{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.02em}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Poppins",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
   .brand svg{display:block}
   nav{display:flex;gap:28px;font-size:14.5px;color:var(--ink-2)}
   nav a:hover{color:var(--violet)}
@@ -139,7 +142,7 @@
   /* ---------- footer ---------- */
   footer{background:var(--ink);color:#cbd5e1;padding:56px 0 40px}
   .foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
-  .foot-brand{color:#fff;font-weight:650;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+  .foot-brand{color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
   .foot-tag{margin-top:12px;font-size:14px;color:#94a3b8;max-width:34ch}
   .foot-col h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:14px;font-weight:600}
   .foot-col a{display:block;font-size:14.5px;margin-bottom:9px;color:#cbd5e1}
@@ -150,6 +153,35 @@
     font-size:13px;color:#64748b;
   }
   body{padding-top:64px}
+
+  /* ---------- responsive text and spacing refinement ---------- */
+  html,body{overflow-x:clip}
+  h1,h2,h3,summary{text-wrap:balance}
+  p,li,td,.lede,.sec-sub,.hero-note{text-wrap:pretty}
+  .eyebrow{max-width:100%;line-height:1.35}
+  .eyebrow i{flex:0 0 auto}
+  .btn{max-width:100%;white-space:normal}
+  .badge{max-width:100%}
+  @media(max-width:760px){
+    .wrap{padding-inline:22px}
+    section{padding-block:60px}
+    .card{padding:26px 24px}
+    .card-top{gap:12px;flex-wrap:wrap}
+    .hero-note{margin-left:0}
+  }
+  @media(max-width:560px){
+    .wrap{padding-inline:20px}
+    h1{font-size:clamp(36px,11vw,44px);line-height:1.06}
+    .lede{font-size:17px;line-height:1.65}
+    .eyebrow{font-size:11px;letter-spacing:.1em;padding:6px 12px;border-radius:18px}
+    .hero-actions{gap:12px}
+    .hero-actions .btn{flex:1 1 100%;width:100%}
+    .card{padding:24px 22px}
+    .principle{gap:14px}
+    .foot-grid{gap:28px}
+  }
+
+  .hero-title-line{display:block}
 </style>
 <!-- data-seo-geo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -198,17 +230,10 @@
 <header>
   <div class="wrap header-in">
     <a class="brand" href="/" aria-label="Ondalume home">
-      <!-- Logo mark: a flowing wave (onda) converging into a point of light (lume) -->
-      <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="lg-head" x1="0" y1="12" x2="34" y2="12" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#4338ca"/>
-            <stop offset="1" stop-color="#7c3aed"/>
-          </linearGradient>
-        </defs>
-        <path d="M1 15 C6 6, 10 6, 14 12 C17.5 17.5, 21 17, 25.5 11.5" stroke="url(#lg-head)" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="29.5" cy="8.5" r="3.4" fill="#5b21b6"/>
-        <circle cx="29.5" cy="8.5" r="6" fill="#5b21b6" opacity="0.14"/>
+      <!-- Ondalume logo mark 7-C1-R: ring with the light circle on its right edge -->
+      <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+        <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+        <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
       </svg>
       Ondalume
     </a>
@@ -246,7 +271,7 @@
 
     <div class="wrap">
       <span class="eyebrow"><i></i>Ondalume</span>
-      <h1>Software that illuminates the <span class="flow">flow</span> of work.</h1>
+      <h1><span class="hero-title-line">Software that</span><span class="hero-title-line">illuminates the</span><span class="hero-title-line"><span class="flow">flow</span> of work.</span></h1>
       <p class="lede">
         Modern work moves through browsers, tools, and AI agents — and the evidence
         that matters gets lost in the current. Ondalume builds focused tools that
@@ -275,11 +300,7 @@
         <article class="card featured">
           <div class="card-top">
             <div class="prod-mark">
-              <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-                <rect width="30" height="30" rx="7" fill="#0b1220"/>
-                <path d="M8 8h6M8 8v6M22 22h-6M22 22v-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="19.5" cy="10.5" r="2.6" fill="#c4b5fd"/>
-              </svg>
+              <img src="bugpacket/assets/bugpacket-icon.png" alt="" width="30" height="30">
               BugPacket
             </div>
             <span class="badge badge-live">Available</span>
@@ -302,9 +323,9 @@
         <article class="card soon">
           <div class="card-top">
             <div class="prod-mark">
-              <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
-                <path d="M1 15 C6 6, 10 6, 14 12 C17.5 17.5, 21 17, 25.5 11.5" stroke="#d1d5db" stroke-width="2.6" stroke-linecap="round"/>
-                <circle cx="29.5" cy="8.5" r="3.4" fill="#e5e7eb"/>
+              <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+                <circle cx="21" cy="20" r="15" stroke="#d1d5db" stroke-width="5" fill="none"/>
+                <circle cx="36" cy="20" r="7.5" fill="#d1d5db" stroke="#fbfaf8" stroke-width="2"/>
               </svg>
               Next product
             </div>
@@ -370,10 +391,9 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
-            <path d="M1 15 C6 6, 10 6, 14 12 C17.5 17.5, 21 17, 25.5 11.5" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="29.5" cy="8.5" r="3.4" fill="#c4b5fd"/>
-            <circle cx="29.5" cy="8.5" r="6" fill="#c4b5fd" opacity="0.18"/>
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
           </svg>
           Ondalume
         </div>

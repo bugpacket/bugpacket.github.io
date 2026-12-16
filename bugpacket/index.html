@@ -8,6 +8,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
   <title>BugPacket by Ondalume — Stop sending screenshots. Send evidence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
   <style>
     /* ===== Ondalume design tokens (shared with the company main page) ===== */
     :root{
@@ -42,7 +45,7 @@
     }
     .header-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
     .brand-lockup{display:flex;align-items:center;gap:14px;min-width:0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.02em}
+    .brand{display:flex;align-items:center;gap:10px;font-family:"Poppins",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em}
     .brand svg{display:block}
     .brand-divider{width:1px;height:26px;background:var(--line)}
     .sub-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.02em}
@@ -229,7 +232,7 @@
     /* ---------- footer (Ondalume master footer) ---------- */
     footer{background:var(--ink);color:#cbd5e1;padding:56px 0 40px}
     .foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap}
-    .foot-brand{color:#fff;font-weight:650;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+    .foot-brand{color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
     .foot-tag{margin-top:12px;font-size:14px;color:#94a3b8;max-width:34ch}
     .foot-col h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:14px;font-weight:600}
     .foot-col a{display:block;font-size:14.5px;margin-bottom:9px;color:#cbd5e1}
@@ -257,6 +260,56 @@
       th,td{padding:15px}
     }
     body{padding-top:64px}
+
+  /* ---------- responsive text and spacing refinement ---------- */
+  html,body{overflow-x:clip}
+  h1,h2,h3,summary{text-wrap:balance}
+  p,li,td,.lede,.sec-sub,.hero-note{text-wrap:pretty}
+  .eyebrow{max-width:100%;line-height:1.35}
+  .eyebrow i{flex:0 0 auto}
+  .btn{max-width:100%;white-space:normal}
+  .badge{max-width:100%}
+  @media(max-width:760px){
+    .wrap{padding-inline:22px}
+    section{padding-block:60px}
+    .card{padding:26px 24px}
+    .card-top{gap:12px;flex-wrap:wrap}
+    .hero-note{margin-left:0}
+  }
+  @media(max-width:560px){
+    .wrap{padding-inline:20px}
+    h1{font-size:clamp(36px,11vw,44px);line-height:1.06}
+    .lede{font-size:17px;line-height:1.65}
+    .eyebrow{font-size:11px;letter-spacing:.1em;padding:6px 12px;border-radius:18px}
+    .hero-actions{gap:12px}
+    .hero-actions .btn{flex:1 1 100%;width:100%}
+    .card{padding:24px 22px}
+    .principle{gap:14px}
+    .foot-grid{gap:28px}
+  }
+
+  .hero-title-line{display:block}
+  .table-wrap{max-width:100%}
+  @media(max-width:900px){
+    .chip{max-width:calc(100% - 16px);white-space:normal}
+  }
+  @media(max-width:760px){
+    .price-card{padding:28px 24px}
+    details{padding:19px 21px}
+    .step .body{padding:21px}
+    .pain-inner{gap:16px}
+    .cta{padding:44px 24px}
+  }
+  @media(max-width:560px){
+    .hero-grid{padding-block:54px 68px;gap:42px}
+    .proof-row{gap:9px 18px}
+    .price-card{padding:26px 22px}
+    details{padding:18px 20px}
+    .cta{padding:40px 22px;border-radius:20px}
+    .cta-actions .btn{flex:1 1 100%;width:100%}
+    table{min-width:640px}
+    th,td{padding:14px 16px}
+  }
 </style>
 <!-- data-seo-geo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -375,28 +428,17 @@
   <div class="wrap header-in">
     <div class="brand-lockup">
       <a class="brand" href="/" aria-label="Ondalume home">
-        <!-- Ondalume logo mark: a flowing wave (onda) converging into a point of light (lume) -->
-        <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg-head" x1="0" y1="12" x2="34" y2="12" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#4338ca"/>
-              <stop offset="1" stop-color="#7c3aed"/>
-            </linearGradient>
-          </defs>
-          <path d="M1 15 C6 6, 10 6, 14 12 C17.5 17.5, 21 17, 25.5 11.5" stroke="url(#lg-head)" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="29.5" cy="8.5" r="3.4" fill="#5b21b6"/>
-          <circle cx="29.5" cy="8.5" r="6" fill="#5b21b6" opacity="0.14"/>
+        <!-- Ondalume logo mark 7-C1-R: ring with the light circle on its right edge -->
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
         </svg>
         Ondalume
       </a>
       <span class="brand-divider" aria-hidden="true"></span>
       <a class="sub-brand" href="#top" aria-label="BugPacket home">
         <!-- BugPacket icon, unchanged: black rounded square, white corner frame, light-purple dot -->
-        <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">
-          <rect width="30" height="30" rx="7" fill="#0b1220"/>
-          <path d="M8 8h6M8 8v6M22 22h-6M22 22v-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="19.5" cy="10.5" r="2.6" fill="#c4b5fd"/>
-        </svg>
+        <img src="assets/bugpacket-icon.png" alt="" width="28" height="28">
         <span>BugPacket</span>
       </a>
     </div>
@@ -436,7 +478,7 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><i></i>Local-first bug evidence for Chrome</span>
-        <h1>Stop sending screenshots. Send <span class="flow">evidence.</span></h1>
+        <h1><span class="hero-title-line">Stop sending</span><span class="hero-title-line">screenshots.</span><span class="hero-title-line">Send <span class="flow">evidence.</span></span></h1>
         <p class="lede">One click records the <b>screenshot, console &amp; network logs, and your exact steps</b> — from your real, logged-in Chrome. Developers reproduce it first try. <b>Nothing is uploaded.</b></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
@@ -647,11 +689,7 @@
           <path d="M-40 160 C 280 80, 500 185, 740 125 C 960 70, 1160 160, 1490 95" stroke="#7c3aed" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>
         </svg>
         <!-- BugPacket icon, inverted for dark sections -->
-        <svg width="56" height="56" viewBox="0 0 30 30" aria-hidden="true" style="margin:0 auto">
-          <rect width="30" height="30" rx="7" fill="#ffffff"/>
-          <path d="M8 8h6M8 8v6M22 22h-6M22 22v-6" stroke="#0b1220" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="19.5" cy="10.5" r="2.6" fill="#5b21b6"/>
-        </svg>
+        <img src="assets/bugpacket-icon-inverted.png" alt="" width="56" height="56" style="margin:0 auto;display:block">
         <h2>Make the next bug report impossible to misunderstand.</h2>
         <p>Capture the page, the logs, and the steps — without uploading customer evidence anywhere.</p>
         <div class="cta-actions">
@@ -670,10 +708,9 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
-            <path d="M1 15 C6 6, 10 6, 14 12 C17.5 17.5, 21 17, 25.5 11.5" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="29.5" cy="8.5" r="3.4" fill="#c4b5fd"/>
-            <circle cx="29.5" cy="8.5" r="6" fill="#c4b5fd" opacity="0.18"/>
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
           </svg>
           Ondalume
         </div>
