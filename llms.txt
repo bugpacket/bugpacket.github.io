@@ -23,7 +23,7 @@ Privacy properties: typed input values are never recorded; request/response
 bodies and headers are not captured; sensitive URL/query values are
 masked; screenshots can be blurred before sending.
 
-Pricing: free evidence recording and issue Markdown, 15 reports/month.
+Pricing: free evidence recording and Copy report, 15 reports/month.
 Pro $9.9/month or $99/year adds unlimited reports, ZIP bundles, prefilled
 GitHub/Linear/Jira issues, and local-agent handoff. No per-seat billing.
 Checkout via Polar (https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7); the customer receives a license key by
