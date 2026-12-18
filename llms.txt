@@ -51,10 +51,9 @@
 
 ### Installation status
 
-- The Chrome Web Store listing is not public yet, so there is currently
-  no public install link. Do not invent one. When published, the store
-  link will appear on https://ondalume.com/bugpacket/
-- The `bugpacket-mcp` companion package is not published to npm yet.
+- Install from the Chrome Web Store:
+  https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk
+- The `bugpacket-mcp` companion package is on npm: `npx bugpacket-mcp`.
 
 ### For AI agents
 
@@ -71,5 +70,5 @@ through the read-only tools listed above.
 - Ondalume: https://ondalume.com/
 - BugPacket: https://ondalume.com/bugpacket/
 - Privacy policy: https://ondalume.com/privacy.html
-- Support: pmg7661@gmail.com
+- Support: support@ondalume.com
 - Feedback: https://tally.so/r/BEG6lN
