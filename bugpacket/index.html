@@ -346,14 +346,14 @@
       "name": "Free",
       "price": "0",
       "priceCurrency": "USD",
-      "description": "Evidence recording and Copy report, 15 reports per month."
+      "description": "Evidence recording, Copy report, and local MCP agent handoff, 15 reports per month."
     },
     {
       "@type": "Offer",
       "name": "Pro Monthly",
       "price": "9.9",
       "priceCurrency": "USD",
-      "description": "Unlimited evidence reports, ZIP bundles, prefilled GitHub/Linear/Jira issues, and local AI-agent handoff. Billed monthly, cancel anytime."
+      "description": "Unlimited evidence reports (including agent handoff), ZIP bundles, and prefilled GitHub/Linear/Jira issues. Billed monthly, cancel anytime."
     },
     {
       "@type": "Offer",
@@ -399,7 +399,7 @@
       "name": "What counts toward the free 15 reports?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Recording and annotating are free. A report counts when you copy the report with its logs. Pro removes the cap."
+        "text": "Recording and annotating are free. A report counts when you copy it with its logs or send it to your local AI agent. Pro removes the cap."
       }
     },
     {
@@ -485,7 +485,7 @@
           <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
         </div>
-        <p class="hero-note">Free forever: 15 evidence reports/month · No account to capture · Cancel anytime</p>
+        <p class="hero-note">Free forever: 15 evidence reports/month, agent handoff included · No account to capture · Cancel anytime</p>
         <div class="proof-row" aria-label="Product principles">
           <span>No cloud upload</span>
           <span>No seat pricing</span>
@@ -545,7 +545,7 @@
           <div class="shot"><img src="assets/step4-send.webp" alt="BugPacket actions: copy report, save as .zip, open a tracker issue, send to your AI agent" loading="lazy" width="900" height="1188"></div>
           <div class="body"><span class="num">04</span>
             <h3>Send it</h3>
-            <p>Copy report free. Pro adds <b>Save as .zip, tracker issues, and Send to AI agent</b>.</p>
+            <p>Copy report and <b>Send to AI agent free</b> (15/month). Pro adds unlimited reports, <b>Save as .zip, and tracker issues</b>.</p>
           </div>
         </article>
       </div>
@@ -638,6 +638,7 @@
             <li>Annotation + destructive redaction</li>
             <li>“Record this bug”: console, network, steps</li>
             <li>Copy report with logs — <b>15 reports/month</b></li>
+            <li>Send to AI agent via local MCP bridge — within the 15</li>
             <li>Report form + automatic environment</li>
           </ul>
           <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
@@ -649,10 +650,9 @@
           <div class="price">$9.9 <small>/ month</small></div>
           <p>Or $99/year. Cancel anytime — no annual lock-in.</p>
           <ul>
-            <li><b>Unlimited</b> evidence reports</li>
+            <li><b>Unlimited</b> evidence reports, including agent handoff</li>
             <li>Evidence bundle ZIP (logs, steps, JSON)</li>
             <li>GitHub, Linear &amp; Jira handoff</li>
-            <li>Send to a local MCP agent</li>
             <li>License key by email · up to 3 devices</li>
           </ul>
           <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get BugPacket Pro</a>
@@ -673,7 +673,7 @@
         <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. There is no evidence cloud. Files are created locally; data leaves only when you send it to a tracker, paste it, or hand it to your paired local agent.</p></details>
         <details><summary>Can it capture staging or customer accounts?</summary><p>Yes — that's the point. It runs in your signed-in tab after you invoke it. Review and redact before sharing.</p></details>
         <details><summary>Does it record passwords or form values?</summary><p>Never. Steps store element descriptors, not typed text. Network bodies and headers aren't recorded either.</p></details>
-        <details><summary>What counts toward the free 15 reports?</summary><p>Recording and annotating are free. A report counts when you copy the report with its logs. Pro removes the cap.</p></details>
+        <details><summary>What counts toward the free 15 reports?</summary><p>Recording and annotating are free. A report counts when you copy it with its logs or send it to your local AI agent. Pro removes the cap.</p></details>
         <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). It emails a license key; paste it into BugPacket to activate Pro on up to 3 devices. Only the key is sent to Polar for validation — never evidence.</p></details>
         <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. BugPacket deliberately has no public evidence links.</p></details>
       </div>

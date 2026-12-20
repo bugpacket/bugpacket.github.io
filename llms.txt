@@ -20,9 +20,8 @@
   screenshot (visible area, full page, or element), annotation and blur
   editor, console errors, failed network requests, and a step trail.
 - Produces a ready-to-paste Markdown bug report ("Copy report").
-- Pro adds: unlimited evidence reports, ZIP evidence bundles, prefilled
-  GitHub / Linear / Jira issue handoff, and "Send to agent" through a
-  local MCP bridge on 127.0.0.1 (token required, read-only tools:
+- "Send to agent" through a local MCP bridge on 127.0.0.1 is included
+  free within the 15 reports/month (token required, read-only tools:
   `get_latest_evidence`, `list_evidence`, `get_evidence_bundle_info`).
   Agents cannot trigger captures or control the browser.
 
@@ -39,10 +38,11 @@
 
 ### Pricing
 
-- Free: evidence recording, annotation, and Copy report — 15 evidence
-  reports per month. No account needed to capture.
-- Pro: $9.9/month or $99/year. Unlimited reports, ZIP bundles, tracker
-  handoff, and local-agent handoff. No per-seat billing; cancel anytime.
+- Free: evidence recording, annotation, Copy report, and local MCP
+  agent handoff — 15 evidence reports per month. No account needed.
+- Pro: $9.9/month or $99/year. Unlimited reports (including agent
+  handoff), ZIP bundles, and tracker handoff. No per-seat billing;
+  cancel anytime.
 - Checkout is handled by Polar:
   https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7
   The customer receives a license key by email and pastes it into the
