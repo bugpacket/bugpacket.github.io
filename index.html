@@ -119,6 +119,8 @@
   .card-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .price{font-size:14.5px;color:var(--muted)}
   .price b{color:var(--ink);font-size:17px}
+  .card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .btn-sm{padding:9px 18px;font-size:14px}
   .card-link{font-weight:600;font-size:15px;color:var(--violet)}
   .card-link:hover{text-decoration:underline}
   .card.soon{background:transparent;border-style:dashed;justify-content:center}
@@ -315,7 +317,10 @@
           </ul>
           <div class="card-foot">
             <span class="price">Free to start · Pro <b>$9.9</b>/month</span>
-            <a class="card-link" href="/bugpacket">Visit BugPacket →</a>
+            <span class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+              <a class="card-link" href="/bugpacket">Visit BugPacket →</a>
+            </span>
           </div>
         </article>
 
