@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BugPacket App — Local evidence app</title>
+<link rel="icon" href="../assets/bugpacket-icon.png">
+<style>
+:root{
+  --ink:#22243a;--muted:#52637a;--paper:#f7f7fa;--surface:#fff;--line:#e9eaf0;
+  --violet:#7565d9;--violet-soft:#ede9fe;--soft:#f5f3ff;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#92400e;
+  --pre-bg:#0b1220;--pre-ink:#e2e8f0;--shadow:0 18px 45px rgba(11,18,32,.12);--pad:22px;
+}
+html[data-theme="dark"]{
+  --ink:#f1f5f9;--muted:#a8b3c5;--paper:#0b1220;--surface:#111a2e;--line:#26324a;
+  --violet:#c4b5fd;--violet-soft:#2e1065;--soft:#1b2440;--warn-bg:#3a2a08;--warn-line:#92600a;--warn-ink:#fde68a;
+  --pre-bg:#060b16;--pre-ink:#e2e8f0;--shadow:0 18px 45px rgba(0,0,0,.45);
+}
+body.compact{--pad:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--violet)}
+button,.btn{min-height:44px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:11px 18px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block;font:inherit;font-size:14px}
+html[data-theme="dark"] button,html[data-theme="dark"] .btn{background:#ede9fe;color:#0b1220}
+button.secondary,.btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+button:hover,.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(10px)}
+.header-in{max-width:1280px;margin:auto;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 24px}
+.brand{font-weight:750;display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand img{width:28px;height:28px}.brand small{color:var(--muted);font-weight:650}
+.menu-toggle{display:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:9px 14px}
+.menu-toggle span{display:block;width:18px;height:2px;background:currentColor;margin:3px 0;border-radius:2px}
+nav.main-menu{display:flex;align-items:center;gap:4px}
+nav.main-menu a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:650;padding:9px 11px;border-radius:999px;white-space:nowrap}
+nav.main-menu a:hover{color:var(--ink);background:var(--soft)}
+nav.main-menu a.active{color:var(--violet);background:var(--violet-soft)}
+nav.main-menu a.nav-cta{color:var(--paper);background:var(--ink);padding:10px 16px;margin-left:6px}
+html[data-theme="dark"] nav.main-menu a.nav-cta{color:#0b1220;background:#ede9fe}
+.shell{max-width:1280px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;padding:28px 24px 64px;align-items:start}
+.sidebar{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sidebar h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 10px}
+.side-nav{display:grid;gap:3px}
+.side-nav button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;text-align:left;background:transparent;color:var(--muted);border-radius:12px;padding:10px 12px}
+.side-nav button:hover{background:var(--soft);color:var(--ink);filter:none}
+.side-nav button.active{background:var(--violet-soft);color:var(--violet)}
+.side-nav .count{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.side-note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding:14px 10px 4px}
+.sidebar-toggle{display:none;width:100%;margin-bottom:14px}
+main{min-width:0}
+.view[hidden]{display:none}
+.badge{display:inline-block;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:750}
+h1{font-size:36px;letter-spacing:-.03em;margin:10px 0 8px}
+h2{letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:760px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--pad)}
+.card h2,.card h3{margin:0 0 8px}
+.card p,.card li{color:var(--muted);font-size:14px;line-height:1.6}
+.card ol,.card ul{padding-left:20px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat strong{display:block;font-size:28px;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:13px}.stat strong.name{font-size:18px;line-height:1.35;word-break:break-word;min-height:49px;display:flex;align-items:center}
+label.btn:focus-within{outline:3px solid #a78bfa;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;max-width:min(92vw,560px);background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:650;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.drop{border:2px dashed #a78bfa;background:var(--soft);border-radius:16px;padding:36px;text-align:center}
+.drop.drag{background:var(--violet-soft)}
+#list{display:grid;gap:12px;margin-top:18px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.meta{color:var(--muted);font-size:13px;line-height:1.5}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--pre-bg);color:var(--pre-ink);border-radius:14px;padding:18px;max-height:460px;overflow:auto}
+.warn{color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
+.field{display:grid;gap:7px;margin:16px 0}
+.field label{font-weight:700;font-size:14px}
+.field small{color:var(--muted);line-height:1.5}
+input[type="text"],input[type="password"],select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:var(--ink)}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--violet)}
+.check small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
+.status{min-height:22px;color:var(--violet);font-size:14px;font-weight:650}
+.plan{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr;padding:20px 16px 48px}
+  .sidebar{position:static;padding:10px}
+  .sidebar-toggle{display:block}
+  .side-panel{display:none}
+  .side-panel.open{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .header-in{padding:0 16px}.brand small{display:none}.menu-toggle{display:block}
+  nav.main-menu{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+  nav.main-menu.open{display:flex}nav.main-menu a{padding:12px 14px}
+  nav.main-menu a.nav-cta{margin:6px 0 0;text-align:center}
+  h1{font-size:30px}.drop{padding:28px 16px}
+}
+@media(max-width:720px){.grid,.grid.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.item{align-items:flex-start;flex-direction:column}.actions .btn,.actions button{flex:1 1 100%;text-align:center}}
+button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:80;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:12px}
+.text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:650}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="header-in">
+    <a class="brand" href="../" aria-label="BugPacket product page"><img src="../assets/bugpacket-icon.png" alt=""><span>BugPacket</span><small>App</small></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-menu" id="main-menu" aria-label="Main navigation">
+      <a href="../">Product</a>
+      <a class="active" href="./" aria-current="page">Dashboard</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../../privacy.html">Privacy</a>
+      <a href="mailto:support@ondalume.com">Support</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="App">
+    <button class="sidebar-toggle secondary" id="sidebar-toggle" type="button" aria-controls="side-panel" aria-expanded="false">App menu</button>
+    <div class="side-panel" id="side-panel">
+      <h2>Main</h2>
+      <nav class="side-nav" id="side-nav" aria-label="Main">
+        <button type="button" data-view="dashboard" class="active" aria-current="page">Dashboard <span class="count" id="nav-packet-count">0</span></button>
+      </nav>
+      <h2>Inspections</h2>
+      <nav class="side-nav" aria-label="Inspections">
+        <button type="button" data-view="capture">Capture</button>
+        <button type="button" data-view="accessibility">Accessibility</button>
+        <button type="button" data-view="visual-diff">Visual Diff</button>
+        <button type="button" data-view="performance">Performance</button>
+        <button type="button" data-view="seo">SEO</button>
+        <button type="button" data-view="broken-links">Broken Links</button>
+      </nav>
+      <h2>Deliver</h2>
+      <nav class="side-nav" aria-label="Deliver">
+        <button type="button" data-view="share">Share</button>
+      </nav>
+      <h2>Preferences</h2>
+      <nav class="side-nav" aria-label="Preferences">
+        <button type="button" data-view="settings">Settings</button>
+        <button type="button" data-view="profile">Profile</button>
+        <button type="button" data-view="plan-license">Plan &amp; License</button>
+      </nav>
+      <p class="side-note">Local-first app. Packets, settings and profile details stay in this browser unless you choose to copy or share them.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- Dashboard -->
+    <section class="view" id="view-dashboard" data-view-panel="dashboard" aria-labelledby="dashboard-title">
+      <span class="badge">Local-first app · nothing uploaded</span>
+      <h1 id="dashboard-title" tabindex="-1">Capture Bugs. Inspect Everything.</h1>
+      <p class="sub">Your BugPacket home — open, organize and share reports, and manage profile, settings and plan here. The Chrome extension is the companion that captures and inspects in your logged-in tab. Nothing is uploaded unless you share it.</p>
+
+
+      <div class="actions">
+        <label class="btn">Open a Report<input id="files" type="file" multiple accept=".md,.txt,.json" hidden></label>
+        <button class="secondary" type="button" data-go-view="capture">Get Started</button>
+        <button id="copy" class="secondary" type="button" disabled>Copy combined report</button>
+        <button id="download-html-dash" class="secondary" type="button" data-download-html disabled>Download HTML report</button>
+        <a class="text-link" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add the Chrome companion — free</a>
+      </div>
+      <p class="status" id="copy-status" role="status">Open a report to copy or download it.</p>
+
+      <div id="drop" class="drop">
+        <strong>Drop packet files here</strong>
+        <p class="meta">Markdown, text or JSON · read only in this browser</p>
+        <label class="btn">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
+      </div>
+      <div id="list" aria-live="polite"></div>
+      <section class="card" id="empty-state" style="margin-top:18px">
+        <h2>No report open yet.</h2>
+        <p>Capture a bug or run <strong>Check everything</strong> in the Chrome companion, then drop the report file above. Inspections run in the extension; this app opens, organizes and shares the result — locally.</p>
+      </section>
+
+      <div class="stats" aria-label="This browser session">
+        <div class="stat"><strong id="stat-packets">0</strong><span>report files opened in this session</span></div>
+        <div class="stat"><strong id="stat-sections">0</strong><span>check sections detected</span></div>
+        <div class="stat"><strong id="stat-size">0 KB</strong><span>opened locally</span></div>
+        <div class="stat"><strong class="name" id="stat-recent">—</strong><span>most recent report file</span></div>
+      </div>
+
+      <div class="grid">
+        <section class="card"><h2>1. Capture with the companion</h2><p>Use the Chrome extension in your logged-in tab: screenshot, console &amp; network logs, steps, and one-click page checks.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
+        <section class="card"><h2>2. Open a packet here</h2><p>Drop evidence, accessibility, visual-diff, page-check or JSON files in the drop area above. They are read locally in this browser.</p></section>
+        <section class="card"><h2>3. Send it onward</h2><p>Copy the combined Markdown for GitHub, Linear, Jira, Slack, GitLab, or your local AI agent via the MCP bridge — or download one self-contained HTML file that opens offline.</p><button class="secondary" type="button" data-go-view="share">Share guide</button></section>
+      </div>
+
+      <h2>Combined preview</h2>
+      <pre id="preview">No report has been opened yet.</pre>
+    </section>
+
+    <!-- Feature views are filled from the same honest pattern: what it checks,
+         how to run it in the extension, and what to open here. -->
+    <section class="view" id="view-capture" data-view-panel="capture" aria-labelledby="capture-title" hidden>
+      <span class="badge">Extension feature</span>
+      <h1 id="capture-title" tabindex="-1">Capture Every Detail</h1>
+      <p class="sub">Turn a bug you can reproduce into evidence a developer can act on: annotated screenshot, destructive blur, console and network logs, reproduction steps, and page context from your real logged-in Chrome tab.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page where the bug happens and sign in as usual.</li><li>Open BugPacket and start evidence capture.</li><li>Reproduce the bug, annotate the screenshot, and blur anything private. Known secret patterns in logs and URLs are redacted automatically, but always check before sharing.</li><li>Copy the report, download the evidence bundle, or send it to your tracker or AI agent.</li></ol><a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-accessibility" data-view-panel="accessibility" aria-labelledby="accessibility-title" hidden>
+      <span class="badge">Page check</span>
+      <h1 id="accessibility-title" tabindex="-1">Make Your Website More Accessible</h1>
+      <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and choose <strong>Accessibility → Check this page</strong>, or use <strong>Check everything</strong>.</li><li>Review the highlighted issues and suggested fixes.</li><li>Copy the accessibility report or include it in the evidence packet.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>accessibility.md</strong> or <strong>accessibility.json</strong> on the Dashboard to combine it with capture evidence, then copy or share the combined report.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-visual-diff" data-view-panel="visual-diff" aria-labelledby="visual-diff-title" hidden>
+      <span class="badge">Page check</span>
+      <h1 id="visual-diff-title" tabindex="-1">See What Changed</h1>
+      <p class="sub">Compare a saved baseline screenshot with the page now, locally in Chrome. Changed areas are highlighted so layout shifts, missing banners and styling regressions are easy to spot.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and choose <strong>Visual diff → Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Choose <strong>Compare now</strong> and review the changed percentage and regions.</li><li>Download the diff image or copy the visual-diff report.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>visual-diff.md</strong> or <strong>visual-diff.json</strong> on the Dashboard. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-performance" data-view-panel="performance" aria-labelledby="performance-title" hidden>
+      <span class="badge">Page check</span>
+      <h1 id="performance-title" tabindex="-1">Understand Page Performance</h1>
+      <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the packet for your developer or AI agent.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine performance results with the rest of the evidence.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-seo" data-view-panel="seo" aria-labelledby="seo-title" hidden>
+      <span class="badge">Page check</span>
+      <h1 id="seo-title" tabindex="-1">Check Your SEO Basics</h1>
+      <p class="sub">Check the page metadata search engines and social previews rely on: title, description, canonical URL, robots directives, headings, image alt coverage, Open Graph and structured data.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → SEO meta</strong>, or use <strong>Check everything</strong>.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Copy the result or attach it to the evidence packet.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard, then copy the combined report for whoever maintains the page.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+      </div>
+    </section>
+
+    <section class="view" id="view-broken-links" data-view-panel="broken-links" aria-labelledby="broken-links-title" hidden>
+      <span class="badge">Page check</span>
+      <h1 id="broken-links-title" tabindex="-1">Find Broken Links</h1>
+      <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
+      <div class="grid two">
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the packet.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine link results with capture and other checks.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section class="view" id="view-share" data-view-panel="share" aria-labelledby="share-title" hidden>
+      <span class="badge">Share</span>
+      <h1 id="share-title" tabindex="-1">Share Reports Your Way</h1>
+      <p class="sub">Create a share link from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
+
+      <section id="shared" class="card" hidden aria-live="polite">
+        <span class="badge">Shared report · opened locally</span>
+        <h2 id="shared-title">Shared BugPacket report</h2>
+        <p class="meta" id="shared-meta"></p>
+        <p class="warn" id="shared-warn">Anyone with the full link can open this report. It was carried in the link itself and was not uploaded to or stored by Ondalume. Screenshots are not included — ask the sender for the evidence .zip if you need images.</p>
+        <div id="shared-password" hidden>
+          <p>This link is password-protected. Enter the password the sender gave you separately.</p>
+          <div class="field">
+            <label for="shared-password-input">Share-link password</label>
+            <input id="shared-password-input" type="password" autocomplete="current-password" placeholder="Share-link password">
+          </div>
+          <button id="shared-unlock" type="button">Open report</button>
+          <p class="meta" id="shared-error" role="alert"></p>
+        </div>
+        <pre id="shared-preview" hidden></pre>
+        <div class="actions"><button id="shared-copy" class="secondary" type="button" hidden>Copy report Markdown</button><button id="shared-download-html" class="secondary" type="button" hidden>Download HTML report</button></div>
+      </section>
+
+      <section class="card" style="margin:24px 0">
+        <h2>Before you share</h2>
+        <p id="share-included">Open a report to choose how you want to share it.</p>
+        <ul>
+          <li>Check screenshots and logs for customer names, emails, tokens or production data.</li>
+          <li>Use destructive blur in the extension for anything private. Known secret patterns in logs, URLs and accessibility snippets are redacted automatically — that helps, but it is not a substitute for checking.</li>
+          <li>Text report only in a share link — screenshots and binary evidence stay in the Evidence ZIP.</li>
+          <li>Send a share-link password through a separate channel.</li>
+        </ul>
+      </section>
+      <div class="grid">
+        <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined>Copy Markdown</button></section>
+        <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup; Pro includes the bundle.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
+        <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the packet to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">How delivery works</button></section>
+      </div>
+      <div class="grid">
+        <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html>Download HTML report</button></section>
+        <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full packet matters.</p><button class="secondary" type="button" data-copy-combined>Copy for Slack / GitLab</button></section>
+        <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Open packet files</button></section>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settings-title" hidden>
+      <span class="badge">Stored only in this browser</span>
+      <h1 id="settings-title" tabindex="-1">Customize Your Experience</h1>
+      <p class="sub">Your preferences are saved locally in this browser. They are not synced to a BugPacket account.</p>
+      <section class="card">
+        <div class="field">
+          <label for="setting-theme">Theme</label>
+          <select id="setting-theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <small>Applies to this app immediately.</small>
+        </div>
+        <div class="field">
+          <label for="setting-density">Density</label>
+          <select id="setting-density">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+          </select>
+          <small>Compact reduces card padding for smaller screens.</small>
+        </div>
+        <label class="check"><input type="checkbox" id="setting-profile-header"><span>Include my profile header when copying reports<small>Adds the name, company and role from Profile to copied Markdown. Turn it off to copy the report only.</small></span></label>
+        <label class="check"><input type="checkbox" id="setting-show-source"><span>Show source URL on shared reports<small>When off, the shared-report header hides the page URL. The report body itself is unchanged.</small></span></label>
+        <label class="check"><input type="checkbox" id="setting-remember-view"><span>Remember the last app section<small>Reopens this app where you left it, in this browser only.</small></span></label>
+        <div class="actions">
+          <button id="settings-reset" class="secondary" type="button">Reset to Defaults</button>
+          <button id="settings-clear-local" class="secondary" type="button">Clear Local Data</button>
+        </div>
+        <p class="meta">Clear Local Data removes this app's settings, local profile and last-section memory from this browser. It does not reset the free advanced-report count. It does not delete your original report files or anything in the Chrome extension.</p>
+        <p class="status" id="settings-status" role="status"></p>
+      </section>
+    </section>
+
+    <!-- Profile -->
+    <section class="view" id="view-profile" data-view-panel="profile" aria-labelledby="profile-title" hidden>
+      <span class="badge">Stored only in this browser</span>
+      <h1 id="profile-title" tabindex="-1">Your Local Profile</h1>
+      <p class="sub">Manage the author information included in your reports. This profile is stored locally and is not a server account.</p>
+      <section class="card">
+        <div class="field"><label for="profile-name">Name</label><input id="profile-name" type="text" autocomplete="name" placeholder="e.g. Minki Park"></div>
+        <div class="field"><label for="profile-company">Company</label><input id="profile-company" type="text" autocomplete="organization" placeholder="e.g. Ondalume"></div>
+        <div class="field"><label for="profile-role">Role</label><input id="profile-role" type="text" placeholder="e.g. QA, support, founder"></div>
+        <div class="field"><label for="profile-email">Email <small>(optional)</small></label><input id="profile-email" type="text" autocomplete="email" placeholder="Only included if you turn on the report header"></div>
+        <label class="check"><input type="checkbox" id="profile-include"><span>Include this header when copying reports<small>Same switch as Settings. You can turn it off any time before copying.</small></span></label>
+        <h2>Header preview</h2>
+        <pre id="profile-preview">No profile header yet.</pre>
+        <div class="actions">
+          <button id="profile-save" type="button">Save Profile</button>
+          <button id="profile-clear" class="secondary" type="button">Clear Profile</button>
+        </div>
+        <p class="status" id="profile-status" role="status"></p>
+      </section>
+    </section>
+
+    <!-- Plan & License -->
+    <section class="view" id="view-plan-license" data-view-panel="plan-license" aria-labelledby="plan-license-title" hidden>
+      <span class="badge">Plan &amp; account · no signup to start</span>
+      <h1 id="plan-license-title" tabindex="-1">Your BugPacket Plan</h1>
+      <p class="sub">Start capturing with no signup. Today your plan is a personal license activated in the Chrome extension; this app cannot read your extension usage or license state, so it will not guess your current plan — the extension popup shows both.</p>
+      <div class="grid two">
+        <section class="card">
+          <p class="kicker">Free</p>
+          <p class="plan">$0</p>
+          <p>Free unlimited captures and basic reports. Advanced QA checks and sharing included up to 15 reports/month.</p>
+          <a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+        </section>
+        <section class="card">
+          <p class="kicker">Pro</p>
+          <p class="plan">$9.9<span style="font-size:16px;color:var(--muted)">/month or $99/year</span></p>
+          <p>Unlimited advanced checks and sharing — ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. Polar emails your license key; paste it in the extension popup (up to 3 devices).</p>
+          <div class="actions">
+            <a class="btn" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Upgrade to Pro</a>
+            <a class="btn secondary" href="../#pricing">See pricing</a>
+          </div>
+        </section>
+      </div>
+      <section class="card">
+        <h2>Account, when it earns its place</h2>
+        <p>There is no BugPacket login today, and capture will not be put behind one. An optional account is planned only for jobs a local app cannot do alone: syncing settings and profile across devices, recovering your license without hunting for the checkout email, and keeping saved reports you choose to store. Until that exists, nothing here pretends otherwise — profile and settings stay in this browser, and Pro is activated with your license key.</p>
+      </section>
+      <section class="card">
+        <h2>Need help with a license?</h2>
+        <p>Check the email Polar sent after checkout for your license key, then activate it in the BugPacket extension popup. If you still need help, contact support — never send evidence packets or screenshots unless you choose to.</p>
+        <div class="actions">
+          <a class="btn secondary" href="mailto:support@ondalume.com">Email support</a>
+          <a class="btn secondary" href="../../privacy.html">Privacy policy</a>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="share-lib.js"></script>
+<script>
+(function(){
+'use strict';
+var SETTINGS_KEY='bugpacket.app.settings.v1';
+var PROFILE_KEY='bugpacket.app.profile.v1';
+var VIEW_KEY='bugpacket.app.view.v1';
+var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','settings','profile','plan-license'];
+var parts=[];
+var sharedMarkdown='';
+var sharedPayload=null;
+
+function $(id){return document.getElementById(id);}
+var toastTimer=null;
+function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},3600);}
+function loadJSON(key,fallback){
+  try{var raw=localStorage.getItem(key);return raw?Object.assign({},fallback,JSON.parse(raw)):Object.assign({},fallback);}
+  catch(e){return Object.assign({},fallback);}
+}
+function saveJSON(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}
+}
+
+var settings=loadJSON(SETTINGS_KEY,{theme:'system',density:'comfortable',includeProfileHeader:false,showSourceUrl:true,rememberView:true});
+if(['system','light','dark'].indexOf(settings.theme)<0)settings.theme='system';
+if(['comfortable','compact'].indexOf(settings.density)<0)settings.density='comfortable';
+settings.includeProfileHeader=settings.includeProfileHeader===true;
+settings.showSourceUrl=settings.showSourceUrl!==false;
+settings.rememberView=settings.rememberView!==false;
+var profile=loadJSON(PROFILE_KEY,{name:'',company:'',role:'',email:''});
+['name','company','role','email'].forEach(function(k){profile[k]=typeof profile[k]==='string'?profile[k]:'';});
+
+/* ---------- top menu ---------- */
+var toggle=$('menu-toggle'),menu=$('main-menu');
+function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');}
+toggle.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
+document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!e.target.closest('header'))closeMenu();});
+
+/* ---------- sidebar / views ---------- */
+var sideToggle=$('sidebar-toggle'),sidePanel=$('side-panel');
+function closeSidebar(){
+  if(window.innerWidth<=980){sidePanel.classList.remove('open');sideToggle.setAttribute('aria-expanded','false');}
+}
+function syncSidebar(){
+  if(window.innerWidth>980){sidePanel.classList.add('open');sideToggle.setAttribute('aria-expanded','true');}
+  else if(!sidePanel.classList.contains('open'))sideToggle.setAttribute('aria-expanded','false');
+}
+window.addEventListener('resize',syncSidebar);
+sideToggle.addEventListener('click',function(){
+  var open=sidePanel.classList.toggle('open');
+  sideToggle.setAttribute('aria-expanded',String(open));
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeSidebar();}});
+
+function isShareHash(){return /#share=/.test(location.hash||'');}
+function showView(name,focus){
+  if(name==='account')name='plan-license';
+  if(VIEWS.indexOf(name)<0)name='dashboard';
+  VIEWS.forEach(function(view){
+    var panel=document.querySelector('[data-view-panel="'+view+'"]');
+    if(panel)panel.hidden=view!==name;
+  });
+  document.querySelectorAll('#side-nav [data-view], .side-nav [data-view]').forEach(function(btn){
+    var active=btn.getAttribute('data-view')===name;
+    btn.classList.toggle('active',active);
+    if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+  });
+  if(settings.rememberView){try{localStorage.setItem(VIEW_KEY,name);}catch(e){}}
+  if(!isShareHash()){
+    try{history.replaceState(null,'','#view='+name);}catch(e){}
+  }
+  closeSidebar();
+  if(focus){
+    var title=document.querySelector('[data-view-panel="'+name+'"] h1');
+    if(title)title.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+document.querySelectorAll('[data-view]').forEach(function(btn){
+  btn.addEventListener('click',function(){showView(btn.getAttribute('data-view'),true);});
+});
+document.querySelectorAll('[data-go-view]').forEach(function(btn){
+  btn.addEventListener('click',function(){showView(btn.getAttribute('data-go-view'),true);});
+});
+
+/* ---------- settings + profile ---------- */
+function applySettings(){
+  var dark=settings.theme==='dark'||(settings.theme==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.body.classList.toggle('compact',settings.density==='compact');
+  $('setting-theme').value=settings.theme;
+  $('setting-density').value=settings.density;
+  $('setting-profile-header').checked=!!settings.includeProfileHeader;
+  $('profile-include').checked=!!settings.includeProfileHeader;
+  $('setting-show-source').checked=settings.showSourceUrl!==false;
+  $('setting-remember-view').checked=settings.rememberView!==false;
+  renderPreview();
+  if(sharedPayload)renderSharedMeta();
+}
+function persistSettings(message){
+  var ok=saveJSON(SETTINGS_KEY,settings);
+  $('settings-status').textContent=ok?(message||'Saved in this browser.'):'This browser would not save settings.';
+  applySettings();
+}
+$('setting-theme').addEventListener('change',function(e){settings.theme=e.target.value;persistSettings();});
+$('setting-density').addEventListener('change',function(e){settings.density=e.target.value;persistSettings();});
+$('setting-profile-header').addEventListener('change',function(e){settings.includeProfileHeader=e.target.checked;persistSettings();});
+$('profile-include').addEventListener('change',function(e){settings.includeProfileHeader=e.target.checked;persistSettings();});
+$('setting-show-source').addEventListener('change',function(e){settings.showSourceUrl=e.target.checked;persistSettings();});
+$('setting-remember-view').addEventListener('change',function(e){
+  settings.rememberView=e.target.checked;
+  if(!settings.rememberView){try{localStorage.removeItem(VIEW_KEY);}catch(err){}}
+  persistSettings();
+});
+$('settings-reset').addEventListener('click',function(){
+  settings={theme:'system',density:'comfortable',includeProfileHeader:false,showSourceUrl:true,rememberView:true};
+  persistSettings('Settings reset in this browser.');
+});
+$('settings-clear-local').addEventListener('click',function(){
+  if(!window.confirm('Clear this app\'s settings, local profile and last-section memory from this browser? Your original report files and the Chrome extension are not changed.'))return;
+  settings={theme:'system',density:'comfortable',includeProfileHeader:false,showSourceUrl:true,rememberView:true};
+  profile={name:'',company:'',role:'',email:''};
+  try{localStorage.removeItem(SETTINGS_KEY);localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(VIEW_KEY);}catch(e){}
+  applySettings();renderProfile();
+  $('settings-status').textContent='Local app data cleared from this browser.';
+  $('profile-status').textContent='Profile cleared from this browser.';
+  toast('Local app data cleared from this browser.');
+});
+if(window.matchMedia){
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener)mq.addEventListener('change',function(){if(settings.theme==='system')applySettings();});
+}
+
+function profileHeader(){
+  var bits=[profile.name,profile.role,profile.company,profile.email].map(function(v){return String(v||'').trim();}).filter(Boolean);
+  return bits.length?'Reported by '+bits.join(' · '):'';
+}
+function renderProfile(){
+  $('profile-name').value=profile.name||'';
+  $('profile-company').value=profile.company||'';
+  $('profile-role').value=profile.role||'';
+  $('profile-email').value=profile.email||'';
+  var header=profileHeader();
+  $('profile-preview').textContent=header?header+'\n\n# BugPacket report\n…':'No profile header yet.';
+  renderPreview();
+}
+['profile-name','profile-company','profile-role','profile-email'].forEach(function(id){
+  $(id).addEventListener('input',function(){
+    profile={name:$('profile-name').value,company:$('profile-company').value,role:$('profile-role').value,email:$('profile-email').value};
+    var header=profileHeader();
+    $('profile-preview').textContent=header?header+'\n\n# BugPacket report\n…':'No profile header yet.';
+    if(saveJSON(PROFILE_KEY,profile))$('profile-status').textContent='Saved only in this browser.';
+    renderPreview();
+  });
+});
+$('profile-save').addEventListener('click',function(){
+  profile={name:$('profile-name').value.trim(),company:$('profile-company').value.trim(),role:$('profile-role').value.trim(),email:$('profile-email').value.trim()};
+  var ok=saveJSON(PROFILE_KEY,profile);
+  $('profile-status').textContent=ok?'Saved only in this browser.':'This browser would not save the profile.';
+  renderProfile();
+});
+$('profile-clear').addEventListener('click',function(){
+  profile={name:'',company:'',role:'',email:''};
+  try{localStorage.removeItem(PROFILE_KEY);}catch(e){}
+  $('profile-status').textContent='Profile cleared from this browser.';
+  renderProfile();
+});
+
+/* ---------- packets ---------- */
+function classify(part){
+  var hay=(part.name+'\n'+part.text.slice(0,4000)).toLowerCase();
+  if(/accessibility|wcag|axe/.test(hay))return'Accessibility';
+  if(/visual[- ]diff|baseline/.test(hay))return'Visual Diff';
+  if(/broken links?|link check/.test(hay))return'Broken Links';
+  if(/\bseo\b|canonical|open graph|meta description/.test(hay))return'SEO';
+  if(/performance|lcp|cls|ttfb|long task/.test(hay))return'Performance';
+  if(/console|network|reproduction|evidence|screenshot/.test(hay))return'Capture';
+  return'Packet';
+}
+function combinedMarkdown(){
+  if(!parts.length)return'';
+  var body=parts.map(function(p){return'# '+p.name+'\n\n'+p.text;}).join('\n\n---\n\n');
+  var header=settings.includeProfileHeader?profileHeader():'';
+  return header?header+'\n\n'+body:body;
+}
+function renderPreview(){
+  var preview=$('preview');
+  if(!preview)return;
+  preview.textContent=parts.length?combinedMarkdown():'No report has been opened yet.';
+}
+function render(){
+  var list=$('list');
+  list.textContent='';
+  var sections={};
+  var total=0;
+  parts.forEach(function(part,i){
+    total+=part.size;
+    sections[classify(part)]=true;
+    var item=document.createElement('div');item.className='item';
+    var left=document.createElement('div');
+    var name=document.createElement('strong');name.textContent=part.name;
+    var meta=document.createElement('div');meta.className='meta';
+    meta.textContent=classify(part)+' · '+part.size+' bytes · local only';
+    left.append(name,meta);
+    var remove=document.createElement('button');remove.className='secondary';remove.type='button';remove.textContent='Remove';
+    remove.addEventListener('click',function(){parts.splice(i,1);render();});
+    item.append(left,remove);
+    list.appendChild(item);
+  });
+  $('stat-packets').textContent=String(parts.length);
+  $('nav-packet-count').textContent=String(parts.length);
+  $('stat-sections').textContent=String(Object.keys(sections).length);
+  $('stat-size').textContent=total>=1048576?(total/1048576).toFixed(1)+' MB':Math.max(0,Math.round(total/1024))+' KB';
+  $('stat-recent').textContent=parts.length?parts[parts.length-1].name.replace(/\.(md|txt|json)$/i,'').slice(0,18):'—';
+  $('empty-state').hidden=parts.length>0;
+  var dashCopy=$('copy'),dashHtml=$('download-html-dash');
+  if(dashCopy)dashCopy.disabled=!parts.length;
+  if(dashHtml)dashHtml.disabled=!parts.length;
+  if(!parts.length&&$('copy-status'))$('copy-status').textContent='Open a report to copy or download it.';
+  $('share-included').textContent=parts.length?
+    ('Ready to share '+parts.length+' report file'+(parts.length===1?'':'s')+' opened on this device ('+Object.keys(sections).join(', ')+'). Screenshots and binary evidence are not included in a share link — export an Evidence ZIP from the extension for images.'):
+    'Open a report to choose how you want to share it.';
+  renderPreview();
+}
+async function addFiles(fileList){
+  var files=Array.from(fileList||[]);
+  var added=0,rejected=[];
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
+    if(f.size>5000000){rejected.push(f.name+' (over 5 MB)');continue;}
+    var text;
+    try{text=await f.text();}catch(e){rejected.push(f.name+' (could not be read)');continue;}
+    if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
+    parts.push({name:f.name,text:text,size:f.size});
+    added++;
+  }
+  if(added){render();showView('dashboard',false);toast(added===1?'Packet opened on this device.':added+' packet files opened on this device.');}
+  if(rejected.length)toast('Not opened: '+rejected.join(', '));
+  if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
+}
+['files','files-drop'].forEach(function(id){
+  $(id).addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
+});
+document.querySelectorAll('[data-file-picker]').forEach(function(input){
+  input.addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
+});
+var drop=$('drop');
+['dragenter','dragover'].forEach(function(name){
+  drop.addEventListener(name,function(e){e.preventDefault();drop.classList.add('drag');});
+});
+['dragleave','drop'].forEach(function(name){
+  drop.addEventListener(name,function(e){e.preventDefault();drop.classList.remove('drag');});
+});
+drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files);});
+window.addEventListener('message',function(e){
+  if(e.origin!==location.origin)return;
+  if(e.data&&e.data.type==='bugpacket:packet'){
+    var text=String(e.data.text||'').slice(0,2000000);
+    if(!text.trim())return;
+    parts.push({name:String(e.data.name||'packet.md').slice(0,200),text:text,size:text.length});
+    render();
+  }
+});
+
+async function copyText(text,statusEl){
+  if(!text){statusEl.textContent='Open a packet first, then copy the combined report.';toast('Open a packet first, then copy the combined report.');return;}
+  try{
+    await navigator.clipboard.writeText(text);
+    statusEl.textContent='Copied. Paste it into your tracker or AI agent.';toast('Copied — paste it into your tracker or AI agent.');
+  }catch(e){
+    statusEl.textContent='Copy was blocked by the browser. Select the preview text and copy it manually.';toast('Copy was blocked — select the preview text and copy it manually.');
+  }
+}
+$('copy').addEventListener('click',function(){copyText(combinedMarkdown(),$('copy-status'));});
+document.querySelectorAll('[data-copy-combined]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(!parts.length){showView('dashboard',true);$('copy-status').textContent='Open a packet first, then copy the combined report.';return;}
+    copyText(combinedMarkdown(),$('copy-status'));
+  });
+});
+
+
+/* ---------- offline HTML report ---------- */
+function escapeHtml(value){return window.BugPacketShare.escapeHtml(value);}
+function safeReportFilename(title){return window.BugPacketShare.safeReportFilename(title);}
+function standaloneHtmlReport(title,markdown,metaLines){
+  return window.BugPacketShare.standaloneHtmlReport(title,markdown,metaLines);
+}
+var ADVANCED_USAGE_KEY='bugpacket.app.advancedUsage.v1';
+var FREE_ADVANCED_LIMIT=15;
+function advancedMonthKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function readAdvancedUsage(){
+  var usage=loadJSON(ADVANCED_USAGE_KEY,{month:advancedMonthKey(),count:0});
+  if(usage.month!==advancedMonthKey()||!(usage.count>=0))return{month:advancedMonthKey(),count:0};
+  return{month:usage.month,count:Math.floor(usage.count)};
+}
+function downloadHtmlReport(title,markdown,metaLines){
+  if(!markdown){toast('Open a report first, then download the HTML file.');return;}
+  var advancedUsage=readAdvancedUsage();
+  if(advancedUsage.count>=FREE_ADVANCED_LIMIT){
+    showView('plan-license',true);
+    toast('You have used 15 free advanced reports in this app this month. Basic captures and Markdown copies stay unlimited; Pro makes advanced sharing unlimited in the extension.');
+    return;
+  }
+  var blob=new Blob([standaloneHtmlReport(title,markdown,metaLines)],{type:'text/html;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var link=document.createElement('a');
+  link.href=url;
+  link.setAttribute('download',safeReportFilename(title));
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  advancedUsage.count+=1;
+  saveJSON(ADVANCED_USAGE_KEY,advancedUsage);
+  toast('HTML report downloaded — check it before forwarding. '+(FREE_ADVANCED_LIMIT-advancedUsage.count)+' free advanced reports left in this app this month.');
+}
+function downloadCombinedHtml(){
+  if(!parts.length){showView('dashboard',true);toast('Open a report first, then download the HTML file.');return;}
+  downloadHtmlReport('BugPacket report',combinedMarkdown(),[
+    'Generated '+new Date().toLocaleString(),
+    parts.length+' report file'+(parts.length===1?'':'s')+' combined on this device'
+  ]);
+}
+document.querySelectorAll('[data-download-html]').forEach(function(btn){
+  btn.addEventListener('click',downloadCombinedHtml);
+});
+
+/* ---------- shared report ---------- */
+function renderSharedMeta(){
+  if(!sharedPayload)return;
+  var when=sharedPayload.createdAt?new Date(sharedPayload.createdAt).toLocaleString():'unknown time';
+  var bits=['Created '+when];
+  if(settings.showSourceUrl!==false&&sharedPayload.sourceUrl)bits.push(sharedPayload.sourceUrl);
+  if(sharedPayload.imagesExcluded)bits.push(sharedPayload.imagesExcluded+' image(s) not included');
+  $('shared-meta').textContent=bits.join(' · ');
+}
+function showShared(payload){
+  sharedPayload=payload;
+  sharedMarkdown=payload.markdown||'';
+  $('shared').hidden=false;
+  $('shared-warn').hidden=false;
+  $('shared-title').textContent=payload.title||'Shared BugPacket report';
+  renderSharedMeta();
+  var pre=$('shared-preview');
+  pre.textContent=sharedMarkdown;
+  pre.hidden=false;
+  $('shared-password').hidden=true;
+  $('shared-copy').hidden=false;
+  $('shared-download-html').hidden=false;
+}
+async function openShared(password){
+  try{
+    var payload=await window.BugPacketShare.openShare(location.hash,password);
+    showShared(payload);
+  }catch(err){
+    $('shared').hidden=false;
+    if(err&&(err.code==='share_password_required'||err.code==='share_bad_password')){
+      $('shared-warn').hidden=false;
+      $('shared-password').hidden=false;
+      $('shared-error').textContent=err.code==='share_bad_password'?err.message:'';
+      $('shared-password-input').focus();
+    }else{
+      $('shared-title').textContent='This share link could not be opened';
+      $('shared-warn').hidden=true;
+      $('shared-password').hidden=true;
+      $('shared-preview').hidden=true;
+      $('shared-copy').hidden=true;
+      $('shared-download-html').hidden=true;
+      $('shared-meta').textContent=((err&&err.message)||'The link may be incomplete or damaged.')+' Ask the sender to copy the full link again.';
+    }
+  }
+}
+$('shared-unlock').addEventListener('click',function(){openShared($('shared-password-input').value);});
+$('shared-password-input').addEventListener('keydown',function(e){if(e.key==='Enter')openShared(e.target.value);});
+$('shared-copy').addEventListener('click',function(){
+  var header=settings.includeProfileHeader?profileHeader():'';
+  copyText(header?header+'\n\n'+sharedMarkdown:sharedMarkdown,$('copy-status'));
+});
+$('shared-download-html').addEventListener('click',function(){
+  if(!sharedPayload)return;
+  var header=settings.includeProfileHeader?profileHeader():'';
+  var meta=['Created '+(sharedPayload.createdAt?new Date(sharedPayload.createdAt).toLocaleString():'unknown time')];
+  if(settings.showSourceUrl!==false&&sharedPayload.sourceUrl)meta.push('Source: '+sharedPayload.sourceUrl);
+  if(sharedPayload.imagesExcluded)meta.push(sharedPayload.imagesExcluded+' image(s) not included');
+  downloadHtmlReport(sharedPayload.title||'Shared BugPacket report',
+    header?header+'\n\n'+sharedMarkdown:sharedMarkdown,meta);
+});
+
+/* ---------- init ---------- */
+applySettings();
+renderProfile();
+render();
+var initial='dashboard';
+if(isShareHash()){
+  initial='share';
+}else{
+  var match=/^#view=([a-z-]+)$/.exec(location.hash||'');
+  if(match&&(VIEWS.indexOf(match[1])>=0||match[1]==='account'))initial=match[1];
+  else if(settings.rememberView){
+    try{var saved=localStorage.getItem(VIEW_KEY);if(saved&&VIEWS.indexOf(saved)>=0)initial=saved;}catch(e){}
+  }
+}
+syncSidebar();
+showView(initial,false);
+if(isShareHash())openShared('');
+})();
+</script>
+</body>
+</html>
