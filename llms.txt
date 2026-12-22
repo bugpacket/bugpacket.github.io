@@ -20,15 +20,17 @@
   screenshot (visible area, full page, or element), annotation and blur
   editor, console errors, failed network requests, and a step trail.
 - Produces a ready-to-paste Markdown bug report ("Copy report").
-- "Send to agent" through a local MCP bridge on 127.0.0.1 is included
-  free within the 15 reports/month (token required, read-only tools:
+- Captures and basic Markdown reports are free without a monthly
+  limit. Advanced QA checks and sharing (including "Send to agent"
+  through a local MCP bridge on 127.0.0.1) are included free up to
+  15 advanced reports/month (token required, read-only tools:
   `get_latest_evidence`, `list_evidence`, `get_evidence_bundle_info`).
   Agents cannot trigger captures or control the browser.
 
 ### Privacy properties
 
 - Nothing is uploaded to Ondalume. There is no evidence cloud and no
-  public evidence links.
+  public evidence links. Share links are user-created and carry the encrypted text report in the URL fragment.
 - Typed input values (including passwords and form values) are never
   recorded; steps store element descriptors, not typed text.
 - Request/response bodies and headers are not captured; sensitive
@@ -38,10 +40,12 @@
 
 ### Pricing
 
-- Free: evidence recording, annotation, Copy report, and local MCP
-  agent handoff — 15 evidence reports per month. No account needed.
-- Pro: $9.9/month or $99/year. Unlimited reports (including agent
-  handoff), ZIP bundles, and tracker handoff. No per-seat billing;
+- Free: unlimited captures and basic reports (evidence recording,
+  annotation, basic Markdown copy). Advanced QA checks and sharing
+  included up to 15 reports/month. No account needed.
+- Pro: $9.9/month or $99/year. Unlimited advanced QA checks and
+  sharing (including agent handoff), ZIP bundles, and tracker
+  handoff. No per-seat billing;
   cancel anytime.
 - Checkout is handled by Polar:
   https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7
