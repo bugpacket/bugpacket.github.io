@@ -6,7 +6,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
+  <meta name="description" content="BugPacket captures bugs and inspects accessibility, visual changes, performance, SEO and broken links from your real, logged-in Chrome session — then turns the evidence into an actionable QA report. Nothing is uploaded.">
   <title>BugPacket by Ondalume — Stop sending screenshots. Send evidence.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,7 @@
       transition:transform .15s ease,background .15s ease;text-align:center;white-space:nowrap;
     }
     .btn-primary{background:var(--ink);color:#fff}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a78bfa;outline-offset:2px;border-radius:6px}
     .btn-primary:hover{background:var(--violet)}
     .btn-ghost{border:1px solid #d6d3cd;color:var(--ink);background:rgba(255,255,255,.6)}
     .btn-ghost:hover{border-color:var(--ink)}
@@ -346,14 +347,14 @@
       "name": "Free",
       "price": "0",
       "priceCurrency": "USD",
-      "description": "Evidence recording, Copy report, and local MCP agent handoff, 15 reports per month."
+      "description": "Free unlimited captures and basic reports. Advanced QA checks and sharing included up to 15 reports/month."
     },
     {
       "@type": "Offer",
       "name": "Pro Monthly",
       "price": "9.9",
       "priceCurrency": "USD",
-      "description": "Unlimited evidence reports (including agent handoff), ZIP bundles, and prefilled GitHub/Linear/Jira issues. Billed monthly, cancel anytime."
+      "description": "Unlimited advanced QA checks and sharing, including agent handoff, ZIP bundles, and prefilled GitHub/Linear/Jira issues. Billed monthly, cancel anytime."
     },
     {
       "@type": "Offer",
@@ -396,10 +397,10 @@
     },
     {
       "@type": "Question",
-      "name": "What counts toward the free 15 reports?",
+      "name": "What counts toward the 15 free advanced reports?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Recording and annotating are free. A report counts when you copy it with its logs or send it to your local AI agent. Pro removes the cap."
+        "text": "Captures and basic Markdown reports are unlimited. Advanced QA checks and sharing are included up to 15 reports/month: Check everything counts as one advanced report, and share links, HTML reports, evidence ZIPs, tracker issues and AI-agent sends each count as one. Pro makes advanced features unlimited."
       }
     },
     {
@@ -415,7 +416,7 @@
       "name": "Can a cloud agent read my evidence?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. BugPacket deliberately has no public evidence links."
+        "text": "Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. Or copy a share link: the text report rides encrypted in the link's #fragment (never sent to our server), but anyone with the full link can open it."
       }
     }
   ]
@@ -477,15 +478,14 @@
 
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><i></i>Local-first bug evidence for Chrome</span>
+        <span class="eyebrow"><i></i>Capture bugs. Inspect everything.</span>
         <h1><span class="hero-title-line">Stop sending</span><span class="hero-title-line">screenshots.</span><span class="hero-title-line">Send <span class="flow">evidence.</span></span></h1>
-        <p class="lede">One click records the <b>screenshot, console &amp; network logs, and your exact steps</b> — from your real, logged-in Chrome. Developers reproduce it first try. <b>Nothing is uploaded.</b></p>
+        <p class="lede">Capture the <b>screenshot, console &amp; network logs, and exact steps</b> in your real, logged-in Chrome — then check <b>accessibility, visual changes, performance, SEO and broken links</b> in one click. Organize and share from the <b>BugPacket app</b>, your home for reports, profile, settings and plan; the extension is the capture companion in your tab. <b>Nothing is uploaded unless you share it.</b></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
-          <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
-          <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+          <a class="btn btn-ghost" href="app/">Open the BugPacket app</a>
         </div>
-        <p class="hero-note">Free forever: 15 evidence reports/month, agent handoff included · No account to capture · Cancel anytime</p>
+        <p class="hero-note">Free unlimited captures · Advanced checks &amp; sharing 15/month free · No signup to capture</p>
         <div class="proof-row" aria-label="Product principles">
           <span>No cloud upload</span>
           <span>No seat pricing</span>
@@ -545,7 +545,7 @@
           <div class="shot"><img src="assets/step4-send.webp" alt="BugPacket actions: copy report, save as .zip, open a tracker issue, send to your AI agent" loading="lazy" width="900" height="1188"></div>
           <div class="body"><span class="num">04</span>
             <h3>Send it</h3>
-            <p>Copy report and <b>Send to AI agent free</b> (15/month). Pro adds unlimited reports, <b>Save as .zip, and tracker issues</b>.</p>
+            <p>Copy basic reports <b>without a monthly limit</b>. Advanced checks, sharing, ZIP, tracker issues and AI-agent handoff are included up to <b>15 reports/month</b>; Pro makes them unlimited.</p>
           </div>
         </article>
       </div>
@@ -565,6 +565,8 @@
           <li><b>Console errors &amp; warnings</b> <span>— with secrets masked</span></li>
           <li><b>Failed requests</b> <span>— method, status, timing. No bodies, no headers</span></li>
           <li><b>Environment</b> <span>— browser, OS, viewport, time zone</span></li>
+          <li><b>One-click page checks</b> <span>— accessibility, visual diff, performance, SEO and broken links with suggested fixes</span></li>
+          <li><b>Share your way</b> <span>— Markdown for Slack/GitLab, offline HTML file, share link, Evidence ZIP, tracker issue or local AI agent</span></li>
         </ul>
       </div>
     </div>
@@ -578,10 +580,11 @@
         <h2>Local-first is not a setting. It's the design.</h2>
         <p class="lead">There is no BugPacket cloud to upload to. Capture, logs, and bundles are made in your browser — you choose if a packet ever leaves.</p>
         <ul class="checklist">
-          <li><b>Nothing uploaded</b> <span>— no evidence account, no analytics pipeline</span></li>
+          <li><b>Nothing uploaded</b> <span>— no signup wall, no analytics pipeline</span></li>
           <li><b>Only after you start</b> <span>— not a background session replay</span></li>
-          <li><b>Masked before export</b> <span>— sensitive URL values stripped, screenshots pixelated</span></li>
+          <li><b>Redacted before export</b> <span>— known secret patterns in logs and URLs masked automatically, screenshots destructively pixelated; still check before sharing</span></li>
           <li><b>Agent bridge stays local</b> <span>— token-paired, read-only, 127.0.0.1 only</span></li>
+          <li><b>Share links carry the report</b> <span>— encrypted text in the URL #fragment, never sent to our server; anyone with the full link can open it</span></li>
         </ul>
         <div class="never" aria-label="Never recorded">
           <span><b>Never</b> passwords</span>
@@ -607,11 +610,11 @@
         <table>
           <thead><tr><th>What matters</th><th>BugPacket</th><th>Jam</th><th>Marker.io</th></tr></thead>
           <tbody>
-            <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it</td><td>Jam cloud workspace</td><td>Marker.io cloud / tracker sync</td></tr>
-            <tr><td>Console + network</td><td class="ours">Free, 15 reports/mo · unlimited in Pro</td><td>Included, Free tier limits apply</td><td>Higher-priced plans</td></tr>
+            <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it</td><td>Jam cloud</td><td>Marker.io cloud / tracker sync</td></tr>
+            <tr><td>Console + network</td><td class="ours">Free unlimited captures · advanced checks/sharing 15/mo, unlimited in Pro</td><td>Included, Free tier limits apply</td><td>Higher-priced plans</td></tr>
             <tr><td>Redaction</td><td class="ours">Destructive pixelation, built in</td><td>Varies by plan/media</td><td>Masking on higher plans</td></tr>
             <tr><td>AI-agent handoff</td><td class="ours">Local MCP bridge + tracker issues</td><td>Cloud MCP</td><td>Cloud MCP / integrations</td></tr>
-            <tr><td>Team workspace &amp; guest widget</td><td>Not included — by design</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Team sharing space &amp; guest widget</td><td>Not included — share links + tracker issues instead</td><td>Included</td><td>Included</td></tr>
             <tr><td>Pricing</td><td class="ours">$9.9/mo or $99/yr · no seats</td><td>$14/creator/mo, annual</td><td>$39–$149/mo</td></tr>
           </tbody>
         </table>
@@ -626,20 +629,21 @@
       <div class="sec-head" style="margin-inline:auto;text-align:center">
         <div class="sec-kicker">Pricing</div>
         <h2>Pay for evidence, not seats.</h2>
-        <p class="sec-sub">Start with the full workflow free. Upgrade when 15 reports a month isn't enough.</p>
+        <p class="sec-sub">Free unlimited captures. Upgrade when 15 advanced reports a month isn't enough.</p>
       </div>
       <div class="pricing">
         <article class="price-card">
           <div class="plan">Free</div>
           <div class="price">$0</div>
-          <p>Complete bug reports from your real Chrome session.</p>
+          <p>Free unlimited captures. Advanced QA checks and sharing included up to 15 reports/month.</p>
           <ul>
-            <li>Visible, full-page &amp; element capture</li>
-            <li>Annotation + destructive redaction</li>
-            <li>“Record this bug”: console, network, steps</li>
-            <li>Copy report with logs — <b>15 reports/month</b></li>
-            <li>Send to AI agent via local MCP bridge — within the 15</li>
-            <li>Report form + automatic environment</li>
+            <li>Unlimited captures — visible, full-page &amp; element, with annotation + destructive blur</li>
+            <li>“Record this bug”: console &amp; network logs, steps, environment — typed values never recorded</li>
+            <li>Basic Markdown report — <b>unlimited</b></li>
+            <li>Check everything: accessibility, visual diff, performance, SEO &amp; broken links</li>
+            <li>Advanced checks &amp; sharing — <b>15 reports/month</b> (Check everything counts as one)</li>
+            <li>Share link, offline HTML, Evidence ZIP, tracker issue &amp; AI-agent (MCP) send — within the 15</li>
+            <li>BugPacket app home — dashboard, reports, sharing, profile, settings, plan</li>
           </ul>
           <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
@@ -648,9 +652,9 @@
           <span class="badge">For QA &amp; support</span>
           <div class="plan">Pro</div>
           <div class="price">$9.9 <small>/ month</small></div>
-          <p>Or $99/year. Cancel anytime — no annual lock-in.</p>
+          <p>Or $99/year. Spend less time writing bug reports, more time shipping fixes. Cancel anytime — no annual lock-in.</p>
           <ul>
-            <li><b>Unlimited</b> evidence reports, including agent handoff</li>
+            <li><b>Unlimited advanced</b> QA checks and sharing, including agent handoff</li>
             <li>Evidence bundle ZIP (logs, steps, JSON)</li>
             <li>GitHub, Linear &amp; Jira handoff</li>
             <li>License key by email · up to 3 devices</li>
@@ -671,11 +675,13 @@
       </div>
       <div class="faq">
         <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. There is no evidence cloud. Files are created locally; data leaves only when you send it to a tracker, paste it, or hand it to your paired local agent.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. Capture starts with no signup. The app is your home for reports, sharing, profile, settings and plan; the extension captures in your tab. A future optional account would only add sync and license recovery — never a gate in front of capture.</p></details>
         <details><summary>Can it capture staging or customer accounts?</summary><p>Yes — that's the point. It runs in your signed-in tab after you invoke it. Review and redact before sharing.</p></details>
         <details><summary>Does it record passwords or form values?</summary><p>Never. Steps store element descriptors, not typed text. Network bodies and headers aren't recorded either.</p></details>
-        <details><summary>What counts toward the free 15 reports?</summary><p>Recording and annotating are free. A report counts when you copy it with its logs or send it to your local AI agent. Pro removes the cap.</p></details>
+        <details><summary>What counts toward the 15 free advanced reports?</summary><p>Captures and basic Markdown reports never count. Advanced checks and sharing are free up to 15/month — Check everything counts as one; a share link, HTML report, ZIP, tracker issue or AI-agent send counts as one each. Pro is unlimited.</p></details>
         <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). It emails a license key; paste it into BugPacket to activate Pro on up to 3 devices. Only the key is sent to Polar for validation — never evidence.</p></details>
-        <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. BugPacket deliberately has no public evidence links.</p></details>
+        <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. Or copy a share link: the text report rides encrypted in the link's #fragment (never sent to our server), but anyone with the full link can open it. You can also download a self-contained HTML report from the BugPacket app and attach it anywhere — it opens offline, contains no scripts, and includes the text report only.</p></details>
+        <details><summary>Can I send reports to Slack or GitLab?</summary><p>Yes, without connecting an account or token. Copy the Markdown from the extension or BugPacket app and paste it into Slack or a new GitLab issue. Attach the offline HTML report or Evidence ZIP when the full packet matters. Direct prefilled issue creation for GitHub, Linear and Jira is included in the 15 free advanced reports/month and unlimited in Pro.</p></details>
       </div>
     </div>
   </section>
@@ -693,11 +699,10 @@
         <h2>Make the next bug report impossible to misunderstand.</h2>
         <p>Capture the page, the logs, and the steps — without uploading customer evidence anywhere.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
-          <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
-          <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+          <a class="btn btn-ghost" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
         </div>
-        <p class="hero-note">Free: 15 evidence reports/month · Pro: unlimited, cancel anytime</p>
+        <p class="hero-note">Free unlimited captures · Advanced checks &amp; sharing 15/month free · Pro unlimited, cancel anytime</p>
       </div>
     </div>
   </section>
