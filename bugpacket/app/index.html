@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BugPacket App — Local evidence app</title>
 <link rel="icon" href="../assets/bugpacket-icon.png">
 <style>
@@ -635,14 +637,16 @@ function render(){
 async function addFiles(fileList){
   var files=Array.from(fileList||[]);
   var added=0,rejected=[];
+  var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
+  if(parts.length+files.length>20){toast('Open at most 20 report files at a time.');return;}
   for(var i=0;i<files.length;i++){
     var f=files[i];
     if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
-    if(f.size>5000000){rejected.push(f.name+' (over 5 MB)');continue;}
+    if(f.size>5000000||existingBytes+f.size>10000000){rejected.push(f.name+' (over 5 MB)');continue;}
     var text;
     try{text=await f.text();}catch(e){rejected.push(f.name+' (could not be read)');continue;}
     if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
-    parts.push({name:f.name,text:text,size:f.size});
+    parts.push({name:f.name.slice(0,200),text:text,size:f.size});existingBytes+=f.size;
     added++;
   }
   if(added){render();showView('dashboard',false);toast(added===1?'Packet opened on this device.':added+' packet files opened on this device.');}
@@ -663,16 +667,8 @@ var drop=$('drop');
   drop.addEventListener(name,function(e){e.preventDefault();drop.classList.remove('drag');});
 });
 drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files);});
-window.addEventListener('message',function(e){
-  if(e.origin!==location.origin)return;
-  if(e.data&&e.data.type==='bugpacket:packet'){
-    var text=String(e.data.text||'').slice(0,2000000);
-    if(!text.trim())return;
-    parts.push({name:String(e.data.name||'packet.md').slice(0,200),text:text,size:text.length});
-    render();
-  }
-});
-
+/* No postMessage packet intake: nothing legitimate sends packets this
+   way, and same-origin script should not be able to inject reports. */
 async function copyText(text,statusEl){
   if(!text){statusEl.textContent='Open a packet first, then copy the combined report.';toast('Open a packet first, then copy the combined report.');return;}
   try{

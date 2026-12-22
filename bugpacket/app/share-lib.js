@@ -28,6 +28,8 @@
   // limits and fail kindly instead of producing a broken link.
   const MAX_SHARE_URL_LENGTH = 12000;
   const PBKDF2_ITERATIONS = 210000;
+  const MAX_CIPHER_CHARS = 16000;
+  const MAX_PLAIN_BYTES = 2000000;
 
   function b64urlEncode(bytes) {
     let bin = "";
@@ -88,8 +90,26 @@
   }
 
   async function gunzip(bytes) {
+    // Stream with a hard cap: a crafted link must not expand a few KB
+    // of gzip into hundreds of MB in the recipient's tab.
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
+    const reader = stream.getReader();
+    const chunks = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.length;
+      if (total > MAX_PLAIN_BYTES) {
+        try { await reader.cancel(); } catch {}
+        throw new Error("share payload too large");
+      }
+      chunks.push(value);
+    }
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { out.set(chunk, offset); offset += chunk.length; }
+    return out;
   }
 
   async function deriveKey(password, salt) {
@@ -165,7 +185,7 @@
     // v1 has fixed field sizes: 12-byte IV (16 b64url chars), 16-byte
     // salt (22), 32-byte key (43). Anything else is a damaged link,
     // not a variant to guess at — extra/missing parts included.
-    if (!ivPart || ivPart.length !== 16 || !cipherPart) return null;
+    if (!ivPart || ivPart.length !== 16 || !cipherPart || cipherPart.length > MAX_CIPHER_CHARS) return null;
     if (mode === "k") {
       if (parts.length !== 7 || saltPart !== "-" || !keyPart || keyPart.length !== 43) return null;
     } else {
@@ -245,12 +265,20 @@
       err.code = "share_invalid";
       throw err;
     }
-    if (!payload || payload.kind !== "bugpacket-report" || typeof payload.markdown !== "string") {
+    if (!payload || payload.kind !== "bugpacket-report" || typeof payload.markdown !== "string" || payload.markdown.length > MAX_PLAIN_BYTES) {
       const err = new Error("This share link does not contain a BugPacket report.");
       err.code = "share_invalid";
       throw err;
     }
-    return payload;
+    return {
+      v: 1,
+      kind: "bugpacket-report",
+      title: String(payload.title || "BugPacket report").slice(0, 300),
+      sourceUrl: /^https?:\/\//i.test(String(payload.sourceUrl || "")) ? String(payload.sourceUrl).slice(0, 500) : "",
+      createdAt: Number.isFinite(Number(payload.createdAt)) ? Number(payload.createdAt) : null,
+      markdown: payload.markdown,
+      imagesExcluded: Math.max(0, Math.min(10000, Math.floor(Number(payload.imagesExcluded) || 0))),
+    };
   }
 
 
