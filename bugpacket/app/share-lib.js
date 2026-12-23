@@ -297,23 +297,139 @@
     return (base || "bugpacket-report") + ".html";
   }
 
+  // Minimal safe Markdown renderer for the offline report: everything is
+  // HTML-escaped first, then block/inline structure is added around the
+  // escaped text. Links are only emitted for http(s) URLs.
+  function renderInline(text) {
+    var codes = [];
+    var s = escapeHtml(text).replace(/`([^`]+)`/g, function (m, c) {
+      codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000";
+    });
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+      '$1<a href="$2" rel="noopener noreferrer">$2</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/\u0000(\d+)\u0000/g, function (m, i) {
+      return "<code>" + codes[Number(i)] + "</code>";
+    });
+    return s;
+  }
+
+  function renderMarkdown(markdown) {
+    var lines = String(markdown == null ? "" : markdown).replace(/\r\n?/g, "\n").split("\n");
+    var out = [], i = 0;
+    function isTableSep(l) { return /^\s*\|?[\s:|-]+\|?\s*$/.test(l) && l.indexOf("-") >= 0; }
+    function cells(l) {
+      return l.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
+    }
+    while (i < lines.length) {
+      var line = lines[i];
+      if (/^\s*$/.test(line)) { i++; continue; }
+      var fence = line.match(/^\s*```/);
+      if (fence) {
+        var buf = []; i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+        i++;
+        out.push("<pre><code>" + escapeHtml(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+      var h = line.match(/^(#{1,6})\s+(.*)$/);
+      if (h) {
+        var lvl = Math.min(6, h[1].length + 1);
+        out.push("<h" + lvl + ">" + renderInline(h[2].trim()) + "</h" + lvl + ">");
+        i++; continue;
+      }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+      if (line.indexOf("|") >= 0 && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        var head = cells(line); i += 2; var rows = [];
+        while (i < lines.length && lines[i].indexOf("|") >= 0 && lines[i].trim()) rows.push(cells(lines[i++]));
+        out.push("<div class=\"table-wrap\"><table><thead><tr>" +
+          head.map(function (c) { return "<th>" + renderInline(c) + "</th>"; }).join("") +
+          "</tr></thead><tbody>" +
+          rows.map(function (r) {
+            return "<tr>" + head.map(function (_, j) {
+              return "<td>" + renderInline(r[j] || "") + "</td>";
+            }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div>");
+        continue;
+      }
+      var ul = line.match(/^(\s*)[-*+]\s+(.*)$/);
+      var ol = line.match(/^(\s*)\d+[.)]\s+(.*)$/);
+      if (ul || ol) {
+        var ordered = !!ol, items = [];
+        while (i < lines.length) {
+          var m = ordered ? lines[i].match(/^\s*\d+[.)]\s+(.*)$/)
+                          : lines[i].match(/^\s*[-*+]\s+(.*)$/);
+          if (!m) break;
+          var item = m[1]; i++;
+          while (i < lines.length && /^\s{2,}\S/.test(lines[i]) &&
+                 !/^\s*[-*+]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i])) {
+            item += " " + lines[i].trim(); i++;
+          }
+          items.push("<li>" + renderInline(item) + "</li>");
+        }
+        out.push((ordered ? "<ol>" : "<ul>") + items.join("") + (ordered ? "</ol>" : "</ul>"));
+        continue;
+      }
+      if (/^\s*>\s?/.test(line)) {
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ""));
+        out.push("<blockquote>" + renderInline(q.join(" ")) + "</blockquote>");
+        continue;
+      }
+      var para = [line.trim()]; i++;
+      while (i < lines.length && lines[i].trim() &&
+             !/^(#{1,6})\s+/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) &&
+             !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^\s*```/.test(lines[i]) &&
+             !(lines[i].indexOf("|") >= 0 && i + 1 < lines.length && isTableSep(lines[i + 1]))) {
+        para.push(lines[i].trim()); i++;
+      }
+      out.push("<p>" + renderInline(para.join(" ")) + "</p>");
+    }
+    return out.join("\n");
+  }
+
   function standaloneHtmlReport(title, markdown, metaLines) {
     const safeTitle = escapeHtml(title || "BugPacket report");
     const meta = (metaLines || []).filter(Boolean).map((line) =>
       '<p class="meta">' + escapeHtml(line) + "</p>").join("");
+    var css = [
+      "*{box-sizing:border-box}",
+      "body{margin:0;background:#f4f2ee;color:#172033;font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}",
+      "main{max-width:860px;margin:32px auto 56px;background:#fff;border:1px solid #e7e2d9;border-radius:20px;padding:40px 44px 36px;box-shadow:0 12px 32px rgba(23,32,51,.06)}",
+      "@media(max-width:640px){main{margin:0;border:0;border-radius:0;padding:28px 20px}}",
+      ".badge{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.02em}",
+      "h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:16px 0 8px}",
+      "h2{font-size:23px;margin:34px 0 10px;padding-top:22px;border-top:1px solid #eee9e0;letter-spacing:-.01em}",
+      "h3{font-size:18px;margin:26px 0 8px}h4,h5,h6{font-size:16px;margin:20px 0 6px}",
+      "p{margin:10px 0;overflow-wrap:anywhere}.meta{color:#6b7280;font-size:14px;margin:2px 0}",
+      ".warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;color:#92400e;font-size:14px;margin:20px 0 6px}",
+      "ul,ol{margin:10px 0;padding-left:26px}li{margin:5px 0}li::marker{color:#7c5cd6;font-weight:700}",
+      "code{background:#f1eefb;color:#4c1d95;border-radius:6px;padding:1px 6px;font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+      "pre{background:#0b1220;color:#e2e8f0;border-radius:14px;padding:18px 20px;overflow:auto}",
+      "pre code{background:none;color:inherit;padding:0;font-size:13.5px;line-height:1.6}",
+      "a{color:#5b21b6;text-decoration-color:#c4b5fd;text-underline-offset:2px;overflow-wrap:anywhere}",
+      "blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #c4b5fd;background:#faf8ff;color:#374151;border-radius:0 10px 10px 0}",
+      "hr{border:0;border-top:1px solid #eee9e0;margin:28px 0}",
+      ".table-wrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14.5px}",
+      "th{background:#f7f4ff;text-align:left;font-weight:700}th,td{border:1px solid #e7e2d9;padding:8px 12px;vertical-align:top}",
+      "tr:nth-child(even) td{background:#fcfbfa}",
+      "footer{color:#6b7280;font-size:13px;margin-top:36px;padding-top:18px;border-top:1px solid #eee9e0}",
+      "@media print{body{background:#fff}main{box-shadow:none;border:0;margin:0;max-width:none}.warn{display:none}}"
+    ].join("");
     return "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" +
       '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">\n' +
-      "<title>" + safeTitle + "</title>\n" +
-      "<style>body{margin:0;background:#fbfaf8;color:#0b1220;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}main{max-width:920px;margin:auto;padding:40px 24px 64px}.badge{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}h1{font-size:34px;letter-spacing:-.03em;line-height:1.15}.meta{color:#6b7280}.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;color:#92400e}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;color:#e2e8f0;border-radius:16px;padding:20px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}footer{color:#6b7280;font-size:13px;margin-top:24px}</style>\n" +
+      "<title>" + safeTitle + "</title>\n<style>" + css + "</style>\n" +
       "</head>\n<body>\n<main>\n<span class=\"badge\">BugPacket report · offline file</span>\n" +
       "<h1>" + safeTitle + "</h1>\n" + meta +
       '<p class="warn">Before forwarding this file, check it for customer names, emails, tokens or production data. This HTML file contains the text report only; screenshots are not included.</p>\n' +
-      "<pre>" + escapeHtml(markdown) + "</pre>\n" +
+      '<article class="report">\n' + renderMarkdown(markdown) + "\n</article>\n" +
       "<footer>Generated locally by BugPacket. This file has no scripts and loads nothing from the network.</footer>\n" +
       "</main>\n</body>\n</html>\n";
   }
-
   return {
     SHARE_BASE_URL,
     MAX_SHARE_URL_LENGTH,
@@ -321,6 +437,7 @@
     escapeHtml,
     safeReportFilename,
     standaloneHtmlReport,
+    renderMarkdown,
     buildPayload,
     createShareUrl,
     parseShareParts,

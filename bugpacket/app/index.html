@@ -168,6 +168,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <div class="actions">
         <label class="btn">Open a Report<input id="files" type="file" multiple accept=".md,.txt,.json" hidden></label>
         <button class="secondary" type="button" data-go-view="capture">Get Started</button>
+        <button id="sample-report" class="secondary" type="button">View sample report</button>
         <button id="copy" class="secondary" type="button" disabled>Copy combined report</button>
         <button id="download-html-dash" class="secondary" type="button" data-download-html disabled>Download HTML report</button>
         <a class="text-link" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add the Chrome companion — free</a>
@@ -180,6 +181,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
         <label class="btn">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
       </div>
       <div id="list" aria-live="polite"></div>
+      <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted below as one opened report.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
         <h2>No report open yet.</h2>
         <p>Capture a bug or run <strong>Check everything</strong> in the Chrome companion, then drop the report file above. Inspections run in the extension; this app opens, organizes and shares the result — locally.</p>
@@ -220,7 +222,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and choose <strong>Accessibility → Check this page</strong>, or use <strong>Check everything</strong>.</li><li>Review the highlighted issues and suggested fixes.</li><li>Copy the accessibility report or include it in the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>accessibility.md</strong> or <strong>accessibility.json</strong> on the Dashboard to combine it with capture evidence, then copy or share the combined report.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>accessibility.md</strong> or <strong>accessibility.json</strong> on the Dashboard to combine it with capture evidence, then copy or share the combined report.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
     </section>
 
@@ -240,7 +242,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the packet for your developer or AI agent.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine performance results with the rest of the evidence.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine performance results with the rest of the evidence.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
     </section>
 
@@ -260,7 +262,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine link results with capture and other checks.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined>Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine link results with capture and other checks.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
     </section>
 
@@ -268,7 +270,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
     <section class="view" id="view-share" data-view-panel="share" aria-labelledby="share-title" hidden>
       <span class="badge">Share</span>
       <h1 id="share-title" tabindex="-1">Share Reports Your Way</h1>
-      <p class="sub">Create a share link from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
+      <p class="sub" id="share-intro">Create a share link from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
 
       <section id="shared" class="card" hidden aria-live="polite">
         <span class="badge">Shared report · opened locally</span>
@@ -291,6 +293,7 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <section class="card" style="margin:24px 0">
         <h2>Before you share</h2>
         <p id="share-included">Open a report to choose how you want to share it.</p>
+        <p class="meta" id="share-disabled-reason" role="status">Copy and Download HTML are unavailable until you open a report on the Dashboard.</p>
         <ul>
           <li>Check screenshots and logs for customer names, emails, tokens or production data.</li>
           <li>Use destructive blur in the extension for anything private. Known secret patterns in logs, URLs and accessibility snippets are redacted automatically — that helps, but it is not a substitute for checking.</li>
@@ -299,13 +302,13 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
         </ul>
       </section>
       <div class="grid">
-        <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined>Copy Markdown</button></section>
+        <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy Markdown</button></section>
         <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup; Pro includes the bundle.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
         <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the packet to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">How delivery works</button></section>
       </div>
       <div class="grid">
-        <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html>Download HTML report</button></section>
-        <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full packet matters.</p><button class="secondary" type="button" data-copy-combined>Copy for Slack / GitLab</button></section>
+        <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
+        <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full packet matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
         <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Open packet files</button></section>
       </div>
     </section>
@@ -465,7 +468,7 @@ sideToggle.addEventListener('click',function(){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeSidebar();}});
 
 function isShareHash(){return /#share=/.test(location.hash||'');}
-function showView(name,focus){
+function showView(name,focus,push){
   if(name==='account')name='plan-license';
   if(VIEWS.indexOf(name)<0)name='dashboard';
   VIEWS.forEach(function(view){
@@ -478,8 +481,12 @@ function showView(name,focus){
     if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
   });
   if(settings.rememberView){try{localStorage.setItem(VIEW_KEY,name);}catch(e){}}
-  if(!isShareHash()){
-    try{history.replaceState(null,'','#view='+name);}catch(e){}
+  if(!isShareHash()&&location.hash!=='#sample'){
+    try{
+      var target='#view='+name;
+      if(push&&location.hash!==target)history.pushState({view:name},'',target);
+      else if(!push&&location.hash!==target)history.replaceState({view:name},'',target);
+    }catch(e){}
   }
   closeSidebar();
   if(focus){
@@ -489,10 +496,10 @@ function showView(name,focus){
   }
 }
 document.querySelectorAll('[data-view]').forEach(function(btn){
-  btn.addEventListener('click',function(){showView(btn.getAttribute('data-view'),true);});
+  btn.addEventListener('click',function(){showView(btn.getAttribute('data-view'),true,true);});
 });
 document.querySelectorAll('[data-go-view]').forEach(function(btn){
-  btn.addEventListener('click',function(){showView(btn.getAttribute('data-go-view'),true);});
+  btn.addEventListener('click',function(){showView(btn.getAttribute('data-go-view'),true,true);});
 });
 
 /* ---------- settings + profile ---------- */
@@ -619,16 +626,26 @@ function render(){
     item.append(left,remove);
     list.appendChild(item);
   });
-  $('stat-packets').textContent=String(parts.length);
-  $('nav-packet-count').textContent=String(parts.length);
+  var openedCount=parts.length+(sharedPayload?1:0);
+  $('stat-packets').textContent=String(openedCount);
+  $('nav-packet-count').textContent=String(openedCount);
+  var banner=$('shared-open-banner');if(banner)banner.hidden=!sharedPayload;
   $('stat-sections').textContent=String(Object.keys(sections).length);
   $('stat-size').textContent=total>=1048576?(total/1048576).toFixed(1)+' MB':Math.max(0,Math.round(total/1024))+' KB';
-  $('stat-recent').textContent=parts.length?parts[parts.length-1].name.replace(/\.(md|txt|json)$/i,'').slice(0,18):'—';
+  $('stat-recent').textContent=parts.length?parts[parts.length-1].name.replace(/\.(md|txt|json)$/i,'').slice(0,18):(sharedPayload?String(sharedPayload.title||'Shared report').slice(0,18):'—');
   $('empty-state').hidden=parts.length>0;
-  var dashCopy=$('copy'),dashHtml=$('download-html-dash');
-  if(dashCopy)dashCopy.disabled=!parts.length;
-  if(dashHtml)dashHtml.disabled=!parts.length;
-  if(!parts.length&&$('copy-status'))$('copy-status').textContent='Open a report to copy or download it.';
+  document.querySelectorAll('[data-copy-combined],[data-download-html]').forEach(function(btn){
+    btn.disabled=!parts.length;
+    btn.title=parts.length?'':'Open a report first';
+    if(parts.length)btn.removeAttribute('aria-describedby');else btn.setAttribute('aria-describedby','share-disabled-reason');
+  });
+  var dashCopy=$('copy');
+  if(dashCopy){dashCopy.disabled=!parts.length;dashCopy.title=parts.length?'':'Open a report first';}
+  var reason=$('share-disabled-reason');
+  if(reason)reason.hidden=parts.length>0;
+  if($('copy-status'))$('copy-status').textContent=parts.length?
+    ('Ready — '+parts.length+' report file'+(parts.length===1?'':'s')+' open. Copy or download when you are ready.'):
+    'Open a report to copy or download it.';
   $('share-included').textContent=parts.length?
     ('Ready to share '+parts.length+' report file'+(parts.length===1?'':'s')+' opened on this device ('+Object.keys(sections).join(', ')+'). Screenshots and binary evidence are not included in a share link — export an Evidence ZIP from the extension for images.'):
     'Open a report to choose how you want to share it.';
@@ -755,6 +772,8 @@ function showShared(payload){
   $('shared-password').hidden=true;
   $('shared-copy').hidden=false;
   $('shared-download-html').hidden=false;
+  var intro=$('share-intro');if(intro)intro.hidden=true;
+  render();
 }
 async function openShared(password){
   try{
@@ -794,6 +813,26 @@ $('shared-download-html').addEventListener('click',function(){
     header?header+'\n\n'+sharedMarkdown:sharedMarkdown,meta);
 });
 
+/* ---------- sample report ---------- */
+function openSampleReport(){
+  var sample='# Sample BugPacket report\n\nThis is a sample so you can see the format before installing. It is not a real customer report.\n\n## Summary\nCheckout button stays disabled after a valid card is entered.\n\n## Reproduction steps\n1. Open checkout.\n2. Enter a valid test card.\n3. Observe the Pay button remains disabled.\n\n## Console\n- TypeError: Cannot read properties of undefined (reading \'amount\')\n\n## Accessibility\n- 1 serious issue: Pay button has no accessible name.\n\n## Suggested fix\nGuard the amount lookup and add an accessible label to the Pay button.';
+  if(!parts.some(function(part){return part.name==='sample-report.md';})){
+    parts.push({name:'sample-report.md',text:sample,size:sample.length});
+  }
+  render();showView('dashboard',true,true);
+  toast('Sample report opened — copy or download it to see the output.');
+}
+$('sample-report').addEventListener('click',openSampleReport);
+
+/* ---------- hash / history sync ---------- */
+window.addEventListener('hashchange',function(){
+  if(isShareHash()){showView('share',false);openShared('');return;}
+  if(location.hash==='#sample'){openSampleReport();return;}
+  var m=/^#view=([a-z-]+)$/.exec(location.hash||'');
+  if(m)showView(m[1],false);
+  else if(!location.hash)showView('dashboard',false);
+});
+
 /* ---------- init ---------- */
 applySettings();
 renderProfile();
@@ -811,6 +850,7 @@ if(isShareHash()){
 syncSidebar();
 showView(initial,false);
 if(isShareHash())openShared('');
+if(location.hash==='#sample')openSampleReport();
 })();
 </script>
 </body>
