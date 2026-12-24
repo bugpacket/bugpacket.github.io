@@ -58,6 +58,7 @@ html[data-theme="dark"] nav.main-menu a.nav-cta{color:#0b1220;background:#ede9fe
 main{min-width:0;width:100%;height:calc(100vh - 65px);overflow-y:auto;padding:28px 32px 64px;scrollbar-gutter:stable}
 main>*{max-width:1060px;margin-left:auto;margin-right:auto}
 .view[hidden]{display:none}
+[hidden]{display:none!important}
 .badge{display:inline-block;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:750}
 h1{font-size:36px;letter-spacing:-.03em;margin:10px 0 8px}
 h2{letter-spacing:-.02em}
@@ -93,7 +94,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--pre-bg);color:va
 .field{display:grid;gap:7px;margin:16px 0}
 .field label{font-weight:700;font-size:14px}
 .field small{color:var(--muted);line-height:1.5}
-input[type="text"],input[type="password"],select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+input[type="text"],input[type="email"],input[type="password"],select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
 .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:var(--ink)}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--violet)}
 .check small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
@@ -242,7 +243,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <button type="button" data-view="plan-license">Plan &amp; License</button>
         <button type="button" data-view="support">Support</button>
       </nav>
-      <p class="side-note">Local-first app. Packets, settings and profile details stay in this browser unless you choose to copy or share them. Workspace shares only what you explicitly post there.</p>
+      <p class="side-note">Local-first app. Reports, settings and profile details stay in this browser unless you choose to copy or share them. Workspace shares only what you explicitly post there.</p>
     </div>
   </aside>
 
@@ -265,32 +266,42 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <p class="status" id="copy-status" role="status">Open a report to copy or download it.</p>
 
       <div id="drop" class="drop">
-        <strong>Drop packet files here</strong>
+        <strong>Drop report files here</strong>
         <p class="meta">Markdown, text or JSON · read only in this browser</p>
         <label class="btn">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
       </div>
       <div id="list" aria-live="polite"></div>
       <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted below as one opened report.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
-        <h2>No report open yet.</h2>
-        <p>Capture a bug or run <strong>Check everything</strong> in the Chrome companion, then drop the report file above. Inspections run in the extension; this app opens, organizes and shares the result — locally.</p>
+        <h2>Get started</h2>
+        <p>Install the extension, record &amp; capture, then open or copy your report.</p>
+        <ol>
+          <li><strong>Record this bug</strong> — <a href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">install the free Chrome extension</a> (no signup), open the page where the bug happens, and capture it in your logged-in tab.</li>
+          <li><strong>Check everything</strong> — run the one-click page checks in the extension to add accessibility, performance, SEO and link results.</li>
+          <li><strong>Copy report</strong> — copy it straight from the extension, or open the downloaded report file here by dropping it above. Files are read only in this browser; nothing is uploaded.</li>
+        </ol>
+        <div class="actions" style="margin-bottom:0">
+          <button class="secondary" type="button" data-sample-report>View sample report</button>
+        </div>
       </section>
 
-      <div class="stats" aria-label="This browser session">
+      <div class="stats" id="dashboard-stats" aria-label="This browser session" hidden>
         <div class="stat"><strong id="stat-packets">0</strong><span>report files opened in this session</span></div>
         <div class="stat"><strong id="stat-sections">0</strong><span>check sections detected</span></div>
         <div class="stat"><strong id="stat-size">0 KB</strong><span>opened locally</span></div>
         <div class="stat"><strong class="name" id="stat-recent">—</strong><span>most recent report file</span></div>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="dashboard-steps" hidden>
         <section class="card"><h2>1. Capture with the companion</h2><p>Use the Chrome extension in your logged-in tab: screenshot, console &amp; network logs, steps, and one-click page checks.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
-        <section class="card"><h2>2. Open a packet here</h2><p>Drop evidence, accessibility, visual-diff, page-check or JSON files in the drop area above. They are read locally in this browser.</p></section>
+        <section class="card"><h2>2. Open a report here</h2><p>Drop evidence, accessibility, visual-diff, page-check or JSON files in the drop area above. They are read locally in this browser.</p></section>
         <section class="card"><h2>3. Send it onward</h2><p>Copy the combined Markdown for GitHub, Linear, Jira, Slack, GitLab, or your local AI agent via the MCP bridge — or download one self-contained HTML file that opens offline.</p><button class="secondary" type="button" data-go-view="share">Share guide</button></section>
       </div>
 
-      <h2>Combined preview</h2>
-      <pre id="preview">No report has been opened yet.</pre>
+      <div id="dashboard-preview" hidden>
+        <h2>Combined preview</h2>
+        <pre id="preview">No report has been opened yet.</pre>
+      </div>
     </section>
 
     <!-- Feature views are filled from the same honest pattern: what it checks,
@@ -332,7 +343,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="performance-title" tabindex="-1">Understand Page Performance</h1>
       <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the packet for your developer or AI agent.</li></ol></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the report for your developer or AI agent.</li></ol></section>
         <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the detailed metrics, grades, resource weight and issues appear below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-performance" data-detail="performance" aria-live="polite"></div>
@@ -354,7 +365,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="broken-links-title" tabindex="-1">Find Broken Links</h1>
       <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the packet.</li></ol></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the report.</li></ol></section>
         <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the broken/redirect/unknown breakdown with each link appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-broken-links" data-detail="broken-links" aria-live="polite"></div>
@@ -398,12 +409,12 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div class="grid">
         <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy Markdown</button></section>
         <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup; Pro includes the bundle.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
-        <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the packet to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">How delivery works</button></section>
+        <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the report to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">How delivery works</button></section>
       </div>
       <div class="grid">
         <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
-        <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full packet matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
-        <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Open packet files</button></section>
+        <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full report matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
+        <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Open report files</button></section>
       </div>
     </section>
 
@@ -411,12 +422,12 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <section class="view" id="view-workspace" data-view-panel="workspace" aria-labelledby="workspace-title" hidden>
       <span class="badge">Team workspace</span>
       <h1 id="workspace-title" tabindex="-1">Work Together, Evidence First</h1>
-      <p class="sub">Share report summaries with your team, triage them on one board, and invite teammates by email. Captures and screenshots stay local — only what you explicitly post to a workspace is stored on the server. Each teammate keeps their own BugPacket plan.</p>
+      <p class="sub">Share report summaries with your team, triage them on one board, and invite teammates with a link you send yourself. Captures and screenshots stay local — only what you explicitly post to a workspace is stored on the server. Each teammate keeps their own BugPacket plan.</p>
 
       <div class="ws-hero">
         <span class="badge" id="ws-account-badge">Account</span>
         <h2 id="ws-account-title">Sign in to use workspaces</h2>
-        <p id="ws-account-text">Free capture never needs an account. Sign in with Google only for team workspaces, license recovery and saved sharing.</p>
+        <p id="ws-account-text">Free capture never needs an account. Sign in with Google to connect Pro automatically and use team workspaces.</p>
         <div class="actions" style="margin-bottom:0">
           <div id="google-signin"></div>
           <button id="ws-signout" class="secondary" type="button" hidden>Sign out</button>
@@ -426,7 +437,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 
       <section class="card" id="ws-invite-pending" hidden>
         <h2>Workspace invite</h2>
-        <p id="ws-invite-text">You opened an invite link. Sign in with the Google account the invite was sent to, and it will be accepted automatically.</p>
+        <p id="ws-invite-text">You opened an invite link. Sign in with the Google account this invite was created for, and it will be accepted automatically.</p>
       </section>
 
       <div id="ws-main" hidden>
@@ -444,8 +455,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
             <div class="field"><label for="ws-invite-email">Email</label><input id="ws-invite-email" type="email" placeholder="teammate@company.com" autocomplete="email"></div>
             <div class="field"><label for="ws-invite-role">Role</label>
               <select id="ws-invite-role"><option value="member">Member — post &amp; triage</option><option value="viewer">Viewer — read only</option><option value="admin">Admin — invite &amp; moderate</option></select>
-              <small>They sign in with that Google email to accept. Invites expire in 7 days.</small></div>
-            <div class="actions"><button id="ws-invite-send" type="button">Create invite link</button></div>
+              <small>BugPacket does not email them — you get a link to send yourself. They sign in with that Google email to accept. Invites expire in 7 days.</small></div>
+            <div class="actions"><button id="ws-invite-send" type="button">Create invite link to send yourself</button></div>
             <div class="field" id="ws-invite-link-wrap" hidden><label for="ws-invite-link">Invite link — copy and send it yourself</label>
               <input id="ws-invite-link" type="text" readonly>
               <small>Anyone with this link still has to sign in with the invited email to join.</small></div>
@@ -535,10 +546,10 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="profile-title" tabindex="-1">Your Local Profile</h1>
       <p class="sub">Manage the author information included in your reports. This profile is stored locally and is not a server account.</p>
       <section class="card">
-        <div class="field"><label for="profile-name">Name</label><input id="profile-name" type="text" autocomplete="name" placeholder="e.g. Minki Park"></div>
-        <div class="field"><label for="profile-company">Company</label><input id="profile-company" type="text" autocomplete="organization" placeholder="e.g. Ondalume"></div>
+        <div class="field"><label for="profile-name">Name</label><input id="profile-name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"></div>
+        <div class="field"><label for="profile-company">Company</label><input id="profile-company" type="text" autocomplete="organization" placeholder="e.g. Acme QA"></div>
         <div class="field"><label for="profile-role">Role</label><input id="profile-role" type="text" placeholder="e.g. QA, support, founder"></div>
-        <div class="field"><label for="profile-email">Email <small>(optional)</small></label><input id="profile-email" type="text" autocomplete="email" placeholder="Only included if you turn on the report header"></div>
+        <div class="field"><label for="profile-email">Email <small>(optional)</small></label><input id="profile-email" type="email" autocomplete="email" placeholder="you@company.com"></div>
         <label class="check"><input type="checkbox" id="profile-include"><span>Include this header when copying reports<small>Same switch as Settings. You can turn it off any time before copying.</small></span></label>
         <h2>Header preview</h2>
         <pre id="profile-preview">No profile header yet.</pre>
@@ -554,7 +565,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <section class="view" id="view-plan-license" data-view-panel="plan-license" aria-labelledby="plan-license-title" hidden>
       <span class="badge">Plan &amp; account · no signup to start</span>
       <h1 id="plan-license-title" tabindex="-1">Your BugPacket Plan</h1>
-      <p class="sub">Start capturing with no signup. Today your plan is a personal license activated in the Chrome extension; this app cannot read your extension usage or license state, so it will not guess your current plan — the extension popup shows both.</p>
+      <p class="sub">Start capturing with no signup. If you upgrade to Pro, sign in with Google and Pro connects automatically — no license key to paste. The license key from your checkout email still works as an alternative. This app cannot read your extension usage, so the extension popup shows your current plan and usage.</p>
       <div class="grid two">
         <section class="card">
           <p class="kicker">Free</p>
@@ -565,7 +576,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <section class="card">
           <p class="kicker">Pro</p>
           <p class="plan">$9.9<span style="font-size:16px;color:var(--muted)">/month or $99/year</span></p>
-          <p>Unlimited advanced checks and sharing — ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. Polar emails your license key; paste it in the extension popup (up to 3 devices).</p>
+          <p>Unlimited advanced checks and sharing — ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. After checkout, sign in with Google (the email you checked out with) and Pro connects automatically. Prefer not to sign in? The license key in your Polar email can be pasted in the extension popup instead (up to 3 devices).</p>
           <div class="actions">
             <a class="btn" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Upgrade to Pro</a>
             <a class="btn secondary" href="../#pricing">See pricing</a>
@@ -573,13 +584,13 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         </section>
       </div>
       <section class="card">
-        <h2>Optional Google account</h2>
-        <p>Capture is never put behind a login. An optional Google account powers team workspaces and links your Pro plan to you, so you do not have to hunt for the checkout email. Each teammate keeps their own plan — workspaces are shared, seats are not billed. Sign in from the Workspace section; profile and settings in this app still stay in this browser.</p>
+        <h2>Google sign-in connects Pro</h2>
+        <p>Capture is never put behind a login. Signing in with Google is the default way Pro activates: it links your plan to you automatically, so there is no key to find or re-enter, and it also powers team workspaces. Each teammate keeps their own plan — workspaces are shared, seats are not billed. Sign in from the Workspace section; profile and settings in this app still stay in this browser.</p>
         <div class="actions"><button class="secondary" type="button" data-go-view="workspace">Open Workspace</button></div>
       </section>
       <section class="card">
-        <h2>Need help with a license?</h2>
-        <p>Check the email Polar sent after checkout for your license key, then activate it in the BugPacket extension popup. If you still need help, contact support — never send evidence packets or screenshots unless you choose to.</p>
+        <h2>License key (alternative)</h2>
+        <p>You do not need the key if you sign in with Google. As an alternative, check the email Polar sent after checkout for your license key and paste it in the BugPacket extension popup. If Pro still does not connect, contact support — never send evidence packets or screenshots unless you choose to.</p>
         <div class="actions">
           <a class="btn secondary" href="mailto:support@ondalume.com">Email support</a>
           <a class="btn secondary" href="../../privacy.html">Privacy policy</a>
@@ -834,10 +845,10 @@ function normalizeDetail(view,r,source,format){
     ];
     base.issues=dArr(r.issues,30).map(function(i){return dStr(i,300);}).filter(Boolean);
     base.byType=Object.keys(res.byType||{}).slice(0,12).map(function(k){
-      var v=res.byType[k]||{};return{type:dStr(k,40),count:dNum(v.count)||0,bytes:dNum(v.transferSizeBytes)||0};
+      var v=res.byType[k]||{};return{type:dStr(k,40),count:dNum(v.count)||0,bytes:dNum(v.transferSizeBytes!=null?v.transferSizeBytes:v.transferSize)||0};
     }).sort(function(a,b){return b.bytes-a.bytes;});
     base.largest=dArr(res.largest,10).map(function(x){
-      return{name:dStr(x&&x.name,200),type:dStr(x&&x.type,40),bytes:dNum(x&&x.transferSizeBytes)||0,durationMs:dNum(x&&x.durationMs)};
+      return{name:dStr(x&&x.name,200),type:dStr(x&&x.type,40),bytes:dNum(x&&(x.transferSizeBytes!=null?x.transferSizeBytes:x.transferSize))||0,durationMs:dNum(x&&(x.durationMs!=null?x.durationMs:x.duration))};
     });
     if(base.issues.length)base.fixes=DETAIL_FIXES.performance.slice();
   }else if(view==='seo'){
@@ -1065,8 +1076,8 @@ var DETAIL_SAMPLES={
   performance:{kind:'bugpacket-performance',title:'Sample checkout page',url:'https://example.com/checkout',capturedAt:Date.now(),
     metrics:{ttfbMs:420,firstContentfulPaintMs:1250,largestContentfulPaintMs:2860,cumulativeLayoutShift:0.14,domContentLoadedMs:1610,loadEventMs:2430,transferSizeBytes:48200,domNodes:1840,jsHeapUsedBytes:24117248},
     grades:{ttfb:'good',fcp:'good',lcp:'needs-improvement',cls:'needs-improvement'},
-    resources:{count:64,transferSizeBytes:1932736,byType:{script:{count:18,transferSize:912000},image:{count:22,transferSize:640000},stylesheet:{count:6,transferSize:148000},font:{count:4,transferSize:112000},other:{count:14,transferSize:120736}},
-      largest:[{name:'https://example.com/app.bundle.js',type:'script',transferSize:486000,duration:612},{name:'https://example.com/hero.jpg',type:'image',transferSize:312000,duration:388}]},
+    resources:{count:64,transferSizeBytes:1932736,byType:{script:{count:18,transferSizeBytes:912000},image:{count:22,transferSizeBytes:640000},stylesheet:{count:6,transferSizeBytes:148000},font:{count:4,transferSizeBytes:112000},other:{count:14,transferSizeBytes:120736}},
+      largest:[{name:'https://example.com/app.bundle.js',type:'script',transferSizeBytes:486000,durationMs:612},{name:'https://example.com/hero.jpg',type:'image',transferSizeBytes:312000,durationMs:388}]},
     longTasks:{count:6,totalMs:842,maxMs:264},
     issues:['LCP 2860ms needs improvement (>2500ms)','CLS 0.14 needs improvement (>0.1)','6 long tasks (>50ms) totalling 842ms may block interaction']},
   seo:{kind:'bugpacket-seo',title:'Sample — Checkout',url:'https://example.com/checkout',capturedAt:Date.now(),
@@ -1390,7 +1401,7 @@ function classify(part){
   if(/\bseo\b|canonical|open graph|meta description/.test(hay))return'SEO';
   if(/performance|lcp|cls|ttfb|long task/.test(hay))return'Performance';
   if(/console|network|reproduction|evidence|screenshot/.test(hay))return'Capture';
-  return'Packet';
+  return'Report';
 }
 function combinedMarkdown(){
   if(!parts.length)return'';
@@ -1429,14 +1440,21 @@ function render(){
   $('stat-sections').textContent=String(Object.keys(sections).length);
   $('stat-size').textContent=total>=1048576?(total/1048576).toFixed(1)+' MB':Math.max(0,Math.round(total/1024))+' KB';
   $('stat-recent').textContent=parts.length?parts[parts.length-1].name.replace(/\.(md|txt|json)$/i,'').slice(0,18):(sharedPayload?String(sharedPayload.title||'Shared report').slice(0,18):'—');
-  $('empty-state').hidden=parts.length>0;
+  $('empty-state').hidden=openedCount>0;
+  /* Empty dashboard stays a short checklist: no zero stats, step cards,
+     empty preview, or disabled copy/download until a report is open. */
+  $('dashboard-stats').hidden=openedCount===0;
+  $('dashboard-steps').hidden=parts.length===0;
+  $('dashboard-preview').hidden=parts.length===0;
+  $('download-html-dash').hidden=parts.length===0;
+  if($('copy-status'))$('copy-status').hidden=parts.length===0;
   document.querySelectorAll('[data-copy-combined],[data-download-html]').forEach(function(btn){
     btn.disabled=!parts.length;
     btn.title=parts.length?'':'Open a report first';
     if(parts.length)btn.removeAttribute('aria-describedby');else btn.setAttribute('aria-describedby','share-disabled-reason');
   });
   var dashCopy=$('copy');
-  if(dashCopy){dashCopy.disabled=!parts.length;dashCopy.title=parts.length?'':'Open a report first';}
+  if(dashCopy){dashCopy.disabled=!parts.length;dashCopy.hidden=parts.length===0;dashCopy.title=parts.length?'':'Open a report first';}
   var reason=$('share-disabled-reason');
   if(reason)reason.hidden=parts.length>0;
   if($('copy-status'))$('copy-status').textContent=parts.length?
@@ -1469,7 +1487,7 @@ async function addFiles(fileList,sourceView){
        has a real result to show; otherwise land on the Dashboard. */
     var stay=sourceView&&DETAIL_RENDERERS[sourceView]&&currentDetails()[sourceView];
     showView(stay?sourceView:'dashboard',false);
-    toast(added===1?'Packet opened on this device.':added+' packet files opened on this device.');
+    toast(added===1?'Report opened on this device.':added+' report files opened on this device.');
   }
   if(rejected.length)toast('Not opened: '+rejected.join(', '));
   if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
@@ -1495,7 +1513,7 @@ drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files);});
 /* No postMessage packet intake: nothing legitimate sends packets this
    way, and same-origin script should not be able to inject reports. */
 async function copyText(text,statusEl){
-  if(!text){statusEl.textContent='Open a packet first, then copy the combined report.';toast('Open a packet first, then copy the combined report.');return;}
+  if(!text){statusEl.textContent='Open a report first, then copy the combined report.';toast('Open a report first, then copy the combined report.');return;}
   try{
     await navigator.clipboard.writeText(text);
     statusEl.textContent='Copied. Paste it into your tracker or AI agent.';toast('Copied — paste it into your tracker or AI agent.');
@@ -1506,7 +1524,7 @@ async function copyText(text,statusEl){
 $('copy').addEventListener('click',function(){copyText(combinedMarkdown(),$('copy-status'));});
 document.querySelectorAll('[data-copy-combined]').forEach(function(btn){
   btn.addEventListener('click',function(){
-    if(!parts.length){showView('dashboard',true);$('copy-status').textContent='Open a packet first, then copy the combined report.';return;}
+    if(!parts.length){showView('dashboard',true);$('copy-status').textContent='Open a report first, then copy the combined report.';return;}
     copyText(combinedMarkdown(),$('copy-status'));
   });
 });
@@ -1631,6 +1649,7 @@ function openSampleReport(){
   toast('Sample report opened — copy or download it to see the output.');
 }
 $('sample-report').addEventListener('click',openSampleReport);
+document.querySelectorAll('[data-sample-report]').forEach(function(btn){btn.addEventListener('click',openSampleReport);});
 
 
 /* ---------- account + team workspace ---------- */
@@ -1644,7 +1663,7 @@ function wsErr(err){
     already_member:'That email is already a member.',bad_email:'Enter a valid email.',
     only_owner_grants_admin:'Only the owner can invite an admin.',insufficient_role:'Your role cannot do that.',
     invite_invalid:'This invite link is no longer valid.',invite_expired:'This invite has expired — ask for a new one.',
-    invite_email_mismatch:'Sign in with the Google email this invite was sent to.',
+    invite_email_mismatch:'Sign in with the Google email this invite was created for.',
     title_required:'Give the shared item a title.',external_url_must_be_https:'Tracker URL must start with https://'};
   return m[err&&err.message]||'Something went wrong. Try again.';
 }
@@ -1676,7 +1695,7 @@ function renderAccount(){
   }else{
     $('ws-account-badge').textContent='Account';
     $('ws-account-title').textContent='Sign in to use workspaces';
-    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google only for team workspaces, license recovery and saved sharing.';
+    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google to connect Pro automatically and use team workspaces.';
   }
   $('ws-main').hidden=!wsUser;
   $('ws-invite-pending').hidden=!wsPendingInvite;
