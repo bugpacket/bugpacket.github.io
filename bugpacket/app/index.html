@@ -191,6 +191,33 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 .region-map{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;aspect-ratio:16/10;margin:0 0 18px;overflow:hidden}
 .region-box{position:absolute;border:2px solid #e11d8f;background:rgba(225,29,143,.18);border-radius:4px;min-width:6px;min-height:6px}
 @media(max-width:720px){.bar-row{grid-template-columns:1fr auto}.bar-track{grid-column:1/-1;order:3}.detail-table th,.detail-table td{padding:9px 10px}}
+/* ---- dashboard home ---- */
+.dash-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 6px;align-items:stretch}
+.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.dash-card .kicker{margin:0}
+.dash-card strong.big{font-size:28px;line-height:1.15;letter-spacing:-.03em}
+.dash-card strong.big.name{font-size:19px;line-height:1.3;word-break:break-word}
+.dash-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.dash-card .actions{margin:auto 0 0;padding-top:10px}
+.dash-card .actions button,.dash-card .actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.cat-chip{display:inline-flex;gap:5px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;color:var(--muted)}
+.cat-chip b{color:var(--ink)}
+.dash-section-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin:28px 0 4px}
+.dash-section-head h2{margin:0}
+.dash-section-head p{color:var(--muted);font-size:13px;margin:0}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 6px}
+.quick-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:118px;width:100%}
+.quick-card:hover{border-color:var(--violet);filter:none}
+.quick-card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.quick-card strong{font-size:15px}
+.quick-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0;font-weight:400}
+.drop.compact{padding:18px;text-align:left;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px}
+.drop.compact strong{font-size:15px}
+.drop.compact .meta{margin:2px 0 0}
+.drop.compact .btn{min-height:38px;padding:8px 14px;font-size:13px}
+@media(max-width:980px){.dash-summary{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.dash-summary{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr}.drop.compact{flex-direction:column;align-items:stretch;text-align:center}}
 </style>
 </head>
 <body>
@@ -253,12 +280,40 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Dashboard -->
     <section class="view" id="view-dashboard" data-view-panel="dashboard" aria-labelledby="dashboard-title">
       <span class="badge">Local-first app · nothing uploaded</span>
-      <h1 id="dashboard-title" tabindex="-1">Capture Bugs. Inspect Everything.</h1>
-      <p class="sub">Your BugPacket home — open, organize and share reports, and manage profile, settings and plan here. The Chrome extension is the companion that captures and inspects in your logged-in tab. Nothing is uploaded unless you share it.</p>
+      <h1 id="dashboard-title" tabindex="-1">Dashboard</h1>
+      <p class="sub">Your BugPacket home — reports opened on this device, inspection results, your team workspace and your plan, in one place. The Chrome extension is the companion that captures and inspects in your logged-in tab; nothing is uploaded unless you share it.</p>
 
+      <div class="dash-summary" aria-label="Summary">
+        <section class="dash-card" aria-label="Open reports">
+          <p class="kicker">Open reports</p>
+          <strong class="big" id="dash-open-count">0</strong>
+          <p id="dash-open-note">No report open yet on this device.</p>
+          <div class="actions"><label class="btn secondary">Open a report<input id="files" type="file" multiple accept=".md,.txt,.json" hidden></label></div>
+        </section>
+        <section class="dash-card" aria-label="Inspection results">
+          <p class="kicker">Inspection results</p>
+          <strong class="big" id="dash-check-count">0</strong>
+          <div class="cat-chips" id="dash-cat-chips"></div>
+          <p id="dash-check-note">Run Check everything in the extension, then open the result here.</p>
+        </section>
+        <section class="dash-card" aria-label="Workspace">
+          <p class="kicker">Workspace</p>
+          <strong class="big name" id="dash-ws-title">Not signed in</strong>
+          <p id="dash-ws-note">Sign in with Google to share report summaries and triage with your team. Capture never needs an account.</p>
+          <div class="actions"><button class="secondary" type="button" data-go-view="workspace" id="dash-ws-action">Sign in / open workspace</button></div>
+        </section>
+        <section class="dash-card" aria-label="Plan">
+          <p class="kicker">Plan</p>
+          <strong class="big name" id="dash-plan-title">Free</strong>
+          <p id="dash-plan-note">Unlimited captures. Advanced checks and sharing: 15 free every month.</p>
+          <div class="actions"><button class="secondary" type="button" data-go-view="plan-license">Plan &amp; License</button></div>
+        </section>
+      </div>
+
+      <div class="dash-section-head"><h2>Quick actions</h2><p>Each inspection shows SAMPLE until you open a real result.</p></div>
+      <div class="quick-grid" id="dash-quick" aria-label="Quick actions"></div>
 
       <div class="actions">
-        <label class="btn">Open a Report<input id="files" type="file" multiple accept=".md,.txt,.json" hidden></label>
         <button class="secondary" type="button" data-go-view="capture">Get Started</button>
         <button id="sample-report" class="secondary" type="button">View sample report</button>
         <button id="copy" class="secondary" type="button" disabled>Copy combined report</button>
@@ -267,11 +322,14 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </div>
       <p class="status" id="copy-status" role="status">Open a report to copy or download it.</p>
 
-      <div id="drop" class="drop">
-        <strong>Drop report files here</strong>
-        <p class="meta">Markdown, text or JSON · read only in this browser</p>
-        <label class="btn">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
+      <div id="drop" class="drop compact">
+        <div>
+          <strong>Drop report files here</strong>
+          <p class="meta">Markdown, text or JSON · read only in this browser</p>
+        </div>
+        <label class="btn secondary">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
       </div>
+      <div class="dash-section-head" id="dash-list-head" hidden><h2>Open on this device</h2><p id="dash-list-note"></p></div>
       <div id="list" aria-live="polite"></div>
       <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted below as one opened report.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
@@ -1420,6 +1478,77 @@ function renderPreview(){
   if(!preview)return;
   preview.textContent=parts.length?combinedMarkdown():'No report has been opened yet.';
 }
+var QUICK_ACTIONS=[
+  ['capture','Capture','Screenshot, logs, steps and blur from your logged-in tab.'],
+  ['accessibility','Accessibility','WCAG issues, impact counts and fixes.'],
+  ['visual-diff','Visual Diff','Changed percentage and region map vs a baseline.'],
+  ['performance','Performance','LCP, CLS, resource weight and largest files.'],
+  ['seo','SEO','Title, meta, canonical, Open Graph and alt coverage.'],
+  ['broken-links','Broken Links','Checked, broken, redirected and unknown links.'],
+  ['share','Share','Copy for trackers, Slack, agents, or a share link.'],
+  ['workspace','Workspace','Share summaries and triage together as a team.']
+];
+function fmtBytes(n){
+  if(n>=1048576)return (n/1048576).toFixed(1)+' MB';
+  if(n>=1024)return Math.round(n/1024)+' KB';
+  return n+' B';
+}
+function renderDashboardHome(openedCount,sections,total){
+  var details=currentDetails();
+  var checkViews=Object.keys(DETAIL_RENDERERS).filter(function(v){return details[v];});
+  var oc=$('dash-open-count');if(!oc)return;
+  oc.textContent=String(openedCount);
+  $('dash-open-note').textContent=openedCount?
+    (parts.length+' file'+(parts.length===1?'':'s')+' open locally'+(sharedPayload?' · 1 shared report':'')+' · '+fmtBytes(total)):
+    'No report open yet on this device.';
+  $('dash-check-count').textContent=String(checkViews.length);
+  var chips=$('dash-cat-chips');chips.textContent='';
+  ['Capture','Accessibility','Visual Diff','Performance','SEO','Broken Links'].forEach(function(cat){
+    var n=parts.filter(function(p){return classify(p)===cat;}).length;
+    var chip=el('span','cat-chip');chip.appendChild(el('span',null,cat));
+    var b=document.createElement('b');b.textContent=String(n);chip.appendChild(b);
+    chips.appendChild(chip);
+  });
+  $('dash-check-note').textContent=checkViews.length?
+    ('Detailed results ready: '+checkViews.map(function(v){return DETAIL_TITLES[v].replace(' result','');}).join(', ')+'.'):
+    'Run Check everything in the extension, then open the result here.';
+  if(wsUser){
+    var openItems=wsItems.filter(function(i){return i.status==='open'||i.status==='triaged'||i.status==='in_progress';}).length;
+    $('dash-ws-title').textContent=wsCurrent?wsCurrent.name:(wsList.length?wsList[0].name:'No workspace yet');
+    $('dash-ws-note').textContent=wsCurrent?
+      ((wsMembers.length||1)+' member'+(wsMembers.length===1?'':'s')+' · '+openItems+' open item'+(openItems===1?'':'s')+' · signed in as '+(wsUser.display_name||wsUser.email)):
+      'Create your first workspace to start sharing with your team.';
+    $('dash-ws-action').textContent='Open workspace';
+    $('dash-plan-title').textContent=wsUser.plan==='pro'?'Pro':'Free';
+    $('dash-plan-note').textContent=wsUser.plan==='pro'?
+      'Advanced checks and sharing are unlimited on your account.':
+      'Unlimited captures. Advanced checks and sharing: 15 free every month.';
+  }else{
+    $('dash-ws-title').textContent='Not signed in';
+    $('dash-ws-note').textContent='Sign in with Google to share report summaries and triage with your team. Capture never needs an account.';
+    $('dash-ws-action').textContent='Sign in / open workspace';
+    $('dash-plan-title').textContent='Free';
+    $('dash-plan-note').textContent='Unlimited captures. Advanced checks and sharing: 15 free every month. Sign in to see your plan.';
+  }
+  var quick=$('dash-quick');quick.textContent='';
+  QUICK_ACTIONS.forEach(function(q){
+    var card=document.createElement('button');card.type='button';card.className='quick-card';
+    var row=el('span','row');
+    var title=document.createElement('strong');title.textContent=q[1];row.appendChild(title);
+    if(DETAIL_RENDERERS[q[0]]){
+      if(details[q[0]]){var p=pill('ok');p.textContent='Your result';row.appendChild(p);}
+      else row.appendChild(el('span','sample-badge','SAMPLE'));
+    }else if(q[0]==='workspace'&&wsUser){
+      var wp=pill('ok');wp.textContent='Signed in';row.appendChild(wp);
+    }
+    card.appendChild(row);
+    card.appendChild(el('p',null,q[2]));
+    card.addEventListener('click',function(){showView(q[0],true,true);});
+    quick.appendChild(card);
+  });
+  var head=$('dash-list-head');
+  if(head){head.hidden=parts.length===0;$('dash-list-note').textContent=parts.length?(parts.length+' file'+(parts.length===1?'':'s')+' · '+fmtBytes(total)+' · local only'):'';}
+}
 function render(){
   var list=$('list');
   list.textContent='';
@@ -1471,6 +1600,7 @@ function render(){
     'Open a report to choose how you want to share it.';
   renderPreview();
   renderDetails();
+  renderDashboardHome(openedCount,sections,total);
 }
 async function addFiles(fileList,sourceView){
   var files=Array.from(fileList||[]);
@@ -1705,6 +1835,7 @@ function renderAccount(){
   }
   $('ws-main').hidden=!wsUser;
   $('ws-invite-pending').hidden=!wsPendingInvite;
+  if(typeof render==='function'&&document.getElementById('dash-open-count'))render();
 }
 function loadGoogleSignIn(){
   if(!acct||!acct.isAccountEnabled()||wsUser)return;
@@ -1821,7 +1952,7 @@ async function loadItems(){
   if(!wsCurrent)return;
   var q=$('ws-search').value.trim();
   var data=await acct.listWorkspaceItems(wsCurrent.id,q?{q:q}:null);
-  wsItems=data.items||[];renderBoard();
+  wsItems=data.items||[];renderBoard();render();
 }
 function memberName(id){
   var m=wsMembers.filter(function(x){return x.id===id;})[0];
