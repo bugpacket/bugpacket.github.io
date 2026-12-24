@@ -209,7 +209,7 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
         <button type="button" data-view="settings">Settings</button>
         <button type="button" data-view="profile">Profile</button>
         <button type="button" data-view="plan-license">Plan &amp; License</button>
-        <a href="mailto:support@ondalume.com?subject=BugPacket%20support" style="display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:650">Support</a>
+        <button type="button" data-view="support">Support</button>
       </nav>
       <p class="side-note">Local-first app. Packets, settings and profile details stay in this browser unless you choose to copy or share them. Workspace shares only what you explicitly post there.</p>
     </div>
@@ -550,6 +550,20 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
         </div>
       </section>
     </section>
+    <!-- Support -->
+    <section class="view" id="view-support" data-view-panel="support" aria-labelledby="support-title" hidden>
+      <span class="badge">Support</span>
+      <h1 id="support-title" tabindex="-1">We're here to help</h1>
+      <p class="sub">BugPacket is made by Ondalume. If something breaks, a capture fails, or you have a question about your plan or workspace, email us and we'll get back to you. Telling us what you clicked and what happened helps us fix it faster — please don't attach evidence packets or screenshots unless you choose to.</p>
+      <section class="card">
+        <h2>Email support</h2>
+        <p>support@ondalume.com — bug reports, account and license questions, and feature requests are all welcome.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:support@ondalume.com?subject=BugPacket%20support">Email support</a>
+          <a class="btn secondary" href="../../privacy.html">Privacy policy</a>
+        </div>
+      </section>
+    </section>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -562,7 +576,7 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
 var SETTINGS_KEY='bugpacket.app.settings.v1';
 var PROFILE_KEY='bugpacket.app.profile.v1';
 var VIEW_KEY='bugpacket.app.view.v1';
-var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','workspace','settings','profile','plan-license'];
+var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','workspace','settings','profile','plan-license','support'];
 var parts=[];
 var sharedMarkdown='';
 var sharedPayload=null;
