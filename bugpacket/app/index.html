@@ -22,7 +22,8 @@ html[data-theme="dark"]{
 body.compact{--pad:14px}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--paper);color:var(--ink)}
-a{color:var(--violet)}
+a{color:var(--violet-deep)}
+html[data-theme="dark"] a{color:var(--violet)}
 button,.btn{min-height:44px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:11px 18px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block;font:inherit;font-size:14px}
 html[data-theme="dark"] button,html[data-theme="dark"] .btn{background:#ede9fe;color:#0b1220}
 html[data-theme="dark"] .side-nav button{background:transparent;color:var(--muted)}
@@ -51,7 +52,7 @@ html[data-theme="dark"] nav.main-menu a.nav-cta{color:#0b1220;background:#ede9fe
 .side-nav{display:grid;gap:2px}
 .side-nav button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;line-height:1.25;text-align:left;background:transparent;color:var(--muted);border-radius:8px;padding:10px 12px}
 .side-nav button:hover{background:var(--soft);color:var(--ink);filter:none}
-.side-nav button.active{background:var(--violet-soft);color:var(--violet)}
+.side-nav button.active{background:var(--violet-soft);color:var(--violet-deep)}
 .side-nav .count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:22px;font-size:12px;line-height:1;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
 .side-note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin:18px 0 0;padding:14px 12px 2px}
 .sidebar-toggle{display:none;width:100%;margin-bottom:14px}
@@ -59,7 +60,7 @@ main{min-width:0;width:100%;height:calc(100vh - 65px);overflow-y:auto;padding:28
 main>*{max-width:1060px;margin-left:auto;margin-right:auto}
 .view[hidden]{display:none}
 [hidden]{display:none!important}
-.badge{display:inline-block;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:750}
+.badge{display:inline-block;background:var(--violet-soft);color:var(--violet-deep);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:750}
 h1{font-size:36px;letter-spacing:-.03em;margin:10px 0 8px}
 h2{letter-spacing:-.02em}
 .sub{color:var(--muted);max-width:760px;line-height:1.6}
@@ -80,7 +81,9 @@ h2{letter-spacing:-.02em}
 .stat strong{display:flex;align-items:flex-end;min-height:49px;font-size:28px;line-height:1.15;letter-spacing:-.03em}
 .stat span{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.45}
 .stat strong.name{font-size:18px;line-height:1.35;word-break:break-word}
+label.btn{position:relative}
 label.btn:focus-within{outline:3px solid #a78bfa;outline-offset:2px}
+.file-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;max-width:min(92vw,560px);background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:650;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
@@ -98,9 +101,10 @@ input[type="text"],input[type="email"],input[type="password"],select{width:100%;
 .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:var(--ink)}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--violet)}
 .check small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
-.status{min-height:22px;color:var(--violet);font-size:14px;font-weight:650}
+.status{min-height:22px;color:var(--violet-deep);font-size:14px;font-weight:650}
 .plan{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-deep)}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .status,html[data-theme="dark"] .kicker{color:var(--violet)}
 @media(max-width:980px){
   .shell{grid-template-columns:1fr;min-height:0}
   .sidebar{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:12px 10px}
@@ -155,7 +159,7 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
 .nav-account .who{display:grid;line-height:1.2;text-align:left}
 .nav-account .who strong{font-size:13px;color:var(--ink);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-account .who small{font-size:11px;color:var(--muted);font-weight:700}
-.nav-account button{min-height:38px;padding:8px 14px;font-size:13px}
+.nav-account button{min-height:44px;padding:8px 14px;font-size:13px}
 @media(max-width:860px){.nav-account{margin:8px 0 0;padding:12px 4px 4px;border-left:0;border-top:1px solid var(--line);justify-content:space-between}}
 .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:650}
 /* ---- inspection detail results ---- */
@@ -199,7 +203,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 .dash-card strong.big.name{font-size:19px;line-height:1.3;word-break:break-word}
 .dash-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
 .dash-card .actions{margin:auto 0 0;padding-top:10px}
-.dash-card .actions button,.dash-card .actions .btn{min-height:38px;padding:8px 14px;font-size:13px}
+.dash-card .actions button,.dash-card .actions .btn{min-height:44px;padding:8px 14px;font-size:13px}
 .cat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .cat-chip{display:inline-flex;gap:5px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;color:var(--muted)}
 .cat-chip b{color:var(--ink)}
@@ -211,13 +215,14 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 .quick-card:hover{border-color:var(--violet);filter:none}
 .quick-card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .quick-card strong{font-size:15px}
-.quick-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0;font-weight:400}
+.quick-card .quick-desc{color:var(--muted);font-size:13px;line-height:1.55;margin:0;font-weight:400}
 .drop.compact{padding:18px;text-align:left;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px}
 .drop.compact strong{font-size:15px}
 .drop.compact .meta{margin:2px 0 0}
-.drop.compact .btn{min-height:38px;padding:8px 14px;font-size:13px}
+.drop.compact .btn{min-height:44px;padding:8px 14px;font-size:13px}
 @media(max-width:980px){.dash-summary{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.dash-summary{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr}.drop.compact{flex-direction:column;align-items:stretch;text-align:center}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -263,7 +268,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </nav>
       <h2>Team</h2>
       <nav class="side-nav" aria-label="Team">
-        <button type="button" data-view="workspace">Workspace <span class="count" id="nav-ws-count">0</span></button>
+        <button type="button" data-view="workspace">Workspace <span class="count" id="nav-ws-count" title="Workspaces you belong to">–</span></button>
       </nav>
       <h2>Preferences</h2>
       <nav class="side-nav" aria-label="Preferences">
@@ -276,7 +281,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     </div>
   </aside>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- Dashboard -->
     <section class="view" id="view-dashboard" data-view-panel="dashboard" aria-labelledby="dashboard-title">
       <span class="badge">Local-first app · nothing uploaded</span>
@@ -288,7 +293,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <p class="kicker">Open reports</p>
           <strong class="big" id="dash-open-count">0</strong>
           <p id="dash-open-note">No report open yet on this device.</p>
-          <div class="actions"><label class="btn secondary">Open a report<input id="files" type="file" multiple accept=".md,.txt,.json" hidden></label></div>
+          <div class="actions"><label class="btn secondary">Open a report<input class="file-input" id="files" type="file" multiple accept=".md,.txt,.json" aria-label="Open report files"></label></div>
         </section>
         <section class="dash-card" aria-label="Inspection results">
           <p class="kicker">Inspection results</p>
@@ -306,19 +311,17 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <p class="kicker">Plan</p>
           <strong class="big name" id="dash-plan-title">Free</strong>
           <p id="dash-plan-note">Unlimited captures. Advanced checks and sharing: 15 free every month.</p>
-          <div class="actions"><button class="secondary" type="button" data-go-view="plan-license">Plan &amp; License</button></div>
+          <div class="actions"><button class="secondary" type="button" data-go-view="plan-license">View plan &amp; license</button></div>
         </section>
       </div>
 
-      <div class="dash-section-head"><h2>Quick actions</h2><p>Each inspection shows SAMPLE until you open a real result.</p></div>
+      <div class="dash-section-head"><h2>Quick actions</h2><p>Page-check views show SAMPLE until you open a real result.</p></div>
       <div class="quick-grid" id="dash-quick" aria-label="Quick actions"></div>
 
       <div class="actions">
-        <button class="secondary" type="button" data-go-view="capture">Get Started</button>
         <button id="sample-report" class="secondary" type="button">View sample report</button>
         <button id="copy" class="secondary" type="button" disabled>Copy combined report</button>
         <button id="download-html-dash" class="secondary" type="button" data-download-html disabled>Download HTML report</button>
-        <a class="text-link" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add the Chrome companion — free</a>
       </div>
       <p class="status" id="copy-status" role="status">Open a report to copy or download it.</p>
 
@@ -327,11 +330,11 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <strong>Drop report files here</strong>
           <p class="meta">Markdown, text or JSON · read only in this browser</p>
         </div>
-        <label class="btn secondary">Choose files<input id="files-drop" type="file" multiple accept=".md,.txt,.json" hidden></label>
+        <label class="btn secondary">Choose files<input class="file-input" id="files-drop" type="file" multiple accept=".md,.txt,.json" aria-label="Choose report files to open"></label>
       </div>
       <div class="dash-section-head" id="dash-list-head" hidden><h2>Open on this device</h2><p id="dash-list-note"></p></div>
       <div id="list" aria-live="polite"></div>
-      <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted below as one opened report.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
+      <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted in Open reports above.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
         <h2>Get started</h2>
         <p>Install the extension, record &amp; capture, then open or copy your report.</p>
@@ -340,9 +343,6 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <li><strong>Check everything</strong> — run the one-click page checks in the extension to add accessibility, performance, SEO and link results.</li>
           <li><strong>Copy report</strong> — copy it straight from the extension, or open the downloaded report file here by dropping it above. Files are read only in this browser; nothing is uploaded.</li>
         </ol>
-        <div class="actions" style="margin-bottom:0">
-          <button class="secondary" type="button" data-sample-report>View sample report</button>
-        </div>
       </section>
 
       <div class="stats" id="dashboard-stats" aria-label="This browser session" hidden>
@@ -368,65 +368,65 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
          how to run it in the extension, and what to open here. -->
     <section class="view" id="view-capture" data-view-panel="capture" aria-labelledby="capture-title" hidden>
       <span class="badge">Extension feature</span>
-      <h1 id="capture-title" tabindex="-1">Capture Every Detail</h1>
+      <h1 id="capture-title" tabindex="-1">Capture</h1>
       <p class="sub">Turn a bug you can reproduce into evidence a developer can act on: annotated screenshot, destructive blur, console and network logs, reproduction steps, and page context from your real logged-in Chrome tab.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page where the bug happens and sign in as usual.</li><li>Open BugPacket and start evidence capture.</li><li>Reproduce the bug, annotate the screenshot, and blur anything private. Known secret patterns in logs and URLs are redacted automatically, but always check before sharing.</li><li>Copy the report, download the evidence bundle, or send it to your tracker or AI agent.</li></ol><a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose evidence result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
     </section>
 
     <section class="view" id="view-accessibility" data-view-panel="accessibility" aria-labelledby="accessibility-title" hidden>
       <span class="badge">Page check</span>
-      <h1 id="accessibility-title" tabindex="-1">Make Your Website More Accessible</h1>
+      <h1 id="accessibility-title" tabindex="-1">Accessibility</h1>
       <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and choose <strong>Accessibility → Check this page</strong>, or use <strong>Check everything</strong>.</li><li>Review the highlighted issues and suggested fixes.</li><li>Copy the accessibility report or include it in the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>accessibility.json</strong> (or .md) and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>accessibility.json</strong> (or .md) and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose accessibility result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-accessibility" data-detail="accessibility" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-visual-diff" data-view-panel="visual-diff" aria-labelledby="visual-diff-title" hidden>
       <span class="badge">Page check</span>
-      <h1 id="visual-diff-title" tabindex="-1">See What Changed</h1>
+      <h1 id="visual-diff-title" tabindex="-1">Visual Diff</h1>
       <p class="sub">Compare a saved baseline screenshot with the page now, locally in Chrome. Changed areas are highlighted so layout shifts, missing banners and styling regressions are easy to spot.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and choose <strong>Visual diff → Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Choose <strong>Compare now</strong> and review the changed percentage and regions.</li><li>Download the diff image or copy the visual-diff report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose visual-diff result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-visual-diff" data-detail="visual-diff" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-performance" data-view-panel="performance" aria-labelledby="performance-title" hidden>
       <span class="badge">Page check</span>
-      <h1 id="performance-title" tabindex="-1">Understand Page Performance</h1>
+      <h1 id="performance-title" tabindex="-1">Performance</h1>
       <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the report for your developer or AI agent.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the detailed metrics, grades, resource weight and issues appear below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the detailed metrics, grades, resource weight and issues appear below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-performance" data-detail="performance" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-seo" data-view-panel="seo" aria-labelledby="seo-title" hidden>
       <span class="badge">Page check</span>
-      <h1 id="seo-title" tabindex="-1">Check Your SEO Basics</h1>
+      <h1 id="seo-title" tabindex="-1">SEO</h1>
       <p class="sub">Check the page metadata search engines and social previews rely on: title, description, canonical URL, robots directives, headings, image alt coverage, Open Graph and structured data.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → SEO meta</strong>, or use <strong>Check everything</strong>.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Copy the result or attach it to the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose SEO page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-seo" data-detail="seo" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-broken-links" data-view-panel="broken-links" aria-labelledby="broken-links-title" hidden>
       <span class="badge">Page check</span>
-      <h1 id="broken-links-title" tabindex="-1">Find Broken Links</h1>
+      <h1 id="broken-links-title" tabindex="-1">Broken Links</h1>
       <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the broken/redirect/unknown breakdown with each link appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the broken/redirect/unknown breakdown with each link appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose broken-link page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-broken-links" data-detail="broken-links" aria-live="polite"></div>
     </section>
@@ -434,7 +434,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Share -->
     <section class="view" id="view-share" data-view-panel="share" aria-labelledby="share-title" hidden>
       <span class="badge">Share</span>
-      <h1 id="share-title" tabindex="-1">Share Reports Your Way</h1>
+      <h1 id="share-title" tabindex="-1">Share</h1>
       <p class="sub" id="share-intro">Create a share link from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
 
       <section id="shared" class="card" hidden aria-live="polite">
@@ -469,19 +469,19 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div class="grid">
         <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy Markdown</button></section>
         <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup; Pro includes the bundle.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
-        <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the report to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">How delivery works</button></section>
+        <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the report to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
       </div>
       <div class="grid">
         <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
         <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full report matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
-        <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Open report files</button></section>
+        <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard to open files</button></section>
       </div>
     </section>
 
     <!-- Workspace -->
     <section class="view" id="view-workspace" data-view-panel="workspace" aria-labelledby="workspace-title" hidden>
       <span class="badge">Team workspace</span>
-      <h1 id="workspace-title" tabindex="-1">Work Together, Evidence First</h1>
+      <h1 id="workspace-title" tabindex="-1">Workspace</h1>
       <p class="sub">Share report summaries with your team, triage them on one board, and invite teammates with a link you send yourself. Captures and screenshots stay local — only what you explicitly post to a workspace is stored on the server. Each teammate keeps their own BugPacket plan.</p>
 
       <div class="ws-hero">
@@ -490,7 +490,6 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <p id="ws-account-text">Free capture never needs an account. Sign in with Google to connect Pro automatically and use team workspaces.</p>
         <div class="actions" style="margin-bottom:0">
           <div id="google-signin"></div>
-          <button id="ws-signout" class="secondary" type="button" hidden>Sign out</button>
         </div>
         <p class="status" id="ws-status" role="status" style="color:#e9e2ff"></p>
       </div>
@@ -515,7 +514,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
             <div class="field"><label for="ws-invite-email">Email</label><input id="ws-invite-email" type="email" placeholder="teammate@company.com" autocomplete="email"></div>
             <div class="field"><label for="ws-invite-role">Role</label>
               <select id="ws-invite-role"><option value="member">Member — post &amp; triage</option><option value="viewer">Viewer — read only</option><option value="admin">Admin — invite &amp; moderate</option></select>
-              <small>BugPacket does not email them — you get a link to send yourself. They sign in with that Google email to accept. Invites expire in 7 days.</small></div>
+              <small>BugPacket does not email them — you get a link to send yourself. They sign in with that Google email to accept. Invites expire in 7 days. Only admins and the owner can invite.</small></div>
             <div class="actions"><button id="ws-invite-send" type="button">Create invite link to send yourself</button></div>
             <div class="field" id="ws-invite-link-wrap" hidden><label for="ws-invite-link">Invite link — copy and send it yourself</label>
               <input id="ws-invite-link" type="text" readonly>
@@ -526,6 +525,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 
           <section class="card">
             <h2>Share to this workspace</h2>
+            <p class="meta" id="ws-role-note"></p>
             <p>Post a summary your team can triage. Screenshots and logs are not uploaded — attach the Evidence ZIP through your usual channel when images matter.</p>
             <div class="field"><label for="ws-item-title">Title</label><input id="ws-item-title" type="text" placeholder="Checkout button stays disabled" maxlength="200"></div>
             <div class="field"><label for="ws-item-body">Summary (Markdown)</label><textarea id="ws-item-body" placeholder="What happens, steps, console error, suggested fix…"></textarea>
@@ -543,7 +543,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <div class="field"><label for="ws-search">Search the board</label><input id="ws-search" type="text" placeholder="title, summary or label"></div>
           <button id="ws-refresh" class="secondary" type="button">Refresh board</button>
         </div>
-        <div class="ws-board" id="ws-board" aria-live="polite"></div>
+        <div class="ws-board" id="ws-board" aria-live="polite" tabindex="0" aria-label="Workspace board by status; scroll horizontally for all columns"></div>
 
         <section class="card ws-detail" id="ws-detail" hidden>
           <span class="badge" id="ws-detail-status">open</span>
@@ -568,7 +568,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Settings -->
     <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settings-title" hidden>
       <span class="badge">Stored only in this browser</span>
-      <h1 id="settings-title" tabindex="-1">Customize Your Experience</h1>
+      <h1 id="settings-title" tabindex="-1">Settings</h1>
       <p class="sub">Your preferences are saved locally in this browser. They are not synced to a BugPacket account.</p>
       <section class="card">
         <div class="field">
@@ -592,10 +592,10 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <label class="check"><input type="checkbox" id="setting-show-source"><span>Show source URL on shared reports<small>When off, the shared-report header hides the page URL. The report body itself is unchanged.</small></span></label>
         <label class="check"><input type="checkbox" id="setting-remember-view"><span>Remember the last app section<small>Reopens this app where you left it, in this browser only.</small></span></label>
         <div class="actions">
-          <button id="settings-reset" class="secondary" type="button">Reset to Defaults</button>
-          <button id="settings-clear-local" class="secondary" type="button">Clear Local Data</button>
+          <button id="settings-reset" class="secondary" type="button">Reset to defaults</button>
+          <button id="settings-clear-local" class="secondary" type="button">Clear settings &amp; profile</button>
         </div>
-        <p class="meta">Clear Local Data removes this app's settings, local profile and last-section memory from this browser. It does not reset the free advanced-report count. It does not delete your original report files or anything in the Chrome extension.</p>
+        <p class="meta">Clear settings &amp; profile removes this app's settings, local profile and last-section memory from this browser. It does not reset the free advanced-report count. It does not delete your original report files or anything in the Chrome extension.</p>
         <p class="status" id="settings-status" role="status"></p>
       </section>
     </section>
@@ -603,7 +603,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Profile -->
     <section class="view" id="view-profile" data-view-panel="profile" aria-labelledby="profile-title" hidden>
       <span class="badge">Stored only in this browser</span>
-      <h1 id="profile-title" tabindex="-1">Your Local Profile</h1>
+      <h1 id="profile-title" tabindex="-1">Profile</h1>
       <p class="sub">Manage the author information included in your reports. This profile is stored locally and is not a server account.</p>
       <section class="card">
         <div class="field"><label for="profile-name">Name</label><input id="profile-name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"></div>
@@ -614,9 +614,9 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <h2>Header preview</h2>
         <pre id="profile-preview">No profile header yet.</pre>
         <div class="actions">
-          <button id="profile-save" type="button">Save Profile</button>
-          <button id="profile-clear" class="secondary" type="button">Clear Profile</button>
+          <button id="profile-clear" class="secondary" type="button">Clear profile</button>
         </div>
+        <p class="meta">Changes save automatically in this browser as you type. The email, if added, is included in the copied header.</p>
         <p class="status" id="profile-status" role="status"></p>
       </section>
     </section>
@@ -624,8 +624,9 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Plan & License -->
     <section class="view" id="view-plan-license" data-view-panel="plan-license" aria-labelledby="plan-license-title" hidden>
       <span class="badge">Plan &amp; account · no signup to start</span>
-      <h1 id="plan-license-title" tabindex="-1">Your BugPacket Plan</h1>
+      <h1 id="plan-license-title" tabindex="-1">Plan &amp; License</h1>
       <p class="sub">Start capturing with no signup. If you upgrade to Pro, sign in with Google and Pro connects automatically — no license key to paste. The license key from your checkout email still works as an alternative. This app cannot read your extension usage, so the extension popup shows your current plan and usage.</p>
+      <p class="status" id="plan-current" role="status">Not signed in here — sign in to see the plan on your account. A license-key plan shows in the extension popup.</p>
       <div class="grid two">
         <section class="card">
           <p class="kicker">Free</p>
@@ -638,7 +639,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <p class="plan">$9.9<span style="font-size:16px;color:var(--muted)">/month or $99/year</span></p>
           <p>Unlimited advanced checks and sharing — ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. After checkout, sign in with Google (the email you checked out with) and Pro connects automatically. Prefer not to sign in? The license key in your Polar email can be pasted in the extension popup instead (up to 3 devices).</p>
           <div class="actions">
-            <a class="btn" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Upgrade to Pro</a>
+            <a class="btn" id="plan-upgrade" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Upgrade to Pro</a>
             <a class="btn secondary" href="../#pricing">See pricing</a>
           </div>
         </section>
@@ -646,7 +647,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <section class="card">
         <h2>Google sign-in connects Pro</h2>
         <p>Capture is never put behind a login. Signing in with Google is the default way Pro activates: it links your plan to you automatically, so there is no key to find or re-enter, and it also powers team workspaces. Each teammate keeps their own plan — workspaces are shared, seats are not billed. Sign in from the Workspace section; profile and settings in this app still stay in this browser.</p>
-        <div class="actions"><button class="secondary" type="button" data-go-view="workspace">Open Workspace</button></div>
+        <div class="actions"><button class="secondary" type="button" data-go-view="workspace">Sign in / open workspace</button></div>
       </section>
       <section class="card">
         <h2>License key (alternative)</h2>
@@ -660,11 +661,11 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <!-- Support -->
     <section class="view" id="view-support" data-view-panel="support" aria-labelledby="support-title" hidden>
       <span class="badge">Support</span>
-      <h1 id="support-title" tabindex="-1">We're here to help</h1>
+      <h1 id="support-title" tabindex="-1">Support</h1>
       <p class="sub">BugPacket is made by Ondalume. If something breaks, a capture fails, or you have a question about your plan or workspace, email us and we'll get back to you. Telling us what you clicked and what happened helps us fix it faster — please don't attach evidence packets or screenshots unless you choose to.</p>
       <section class="card">
         <h2>Email support</h2>
-        <p>support@ondalume.com — bug reports, account and license questions, and feature requests are all welcome.</p>
+        <p><a href="mailto:support@ondalume.com?subject=BugPacket%20support">support@ondalume.com</a> — bug reports, account and license questions, and feature requests are all welcome. For a bug, include your BugPacket and Chrome versions, what you clicked, and what happened instead.</p>
         <div class="actions">
           <a class="btn" href="mailto:support@ondalume.com?subject=BugPacket%20support">Email support</a>
           <a class="btn secondary" href="../../privacy.html">Privacy policy</a>
@@ -690,7 +691,7 @@ var sharedPayload=null;
 
 function $(id){return document.getElementById(id);}
 var toastTimer=null;
-function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},3600);}
+function toast(message,ms){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},ms||3600);}
 function loadJSON(key,fallback){
   try{var raw=localStorage.getItem(key);return raw?Object.assign({},fallback,JSON.parse(raw)):Object.assign({},fallback);}
   catch(e){return Object.assign({},fallback);}
@@ -759,6 +760,8 @@ function showView(name,focus,push){
   var navDash=document.getElementById('nav-dashboard');
   if(navDash){navDash.classList.toggle('active',name==='dashboard');if(name==='dashboard')navDash.setAttribute('aria-current','page');else navDash.removeAttribute('aria-current');}
   closeSidebar();
+  var VIEW_TITLES={dashboard:'Dashboard',capture:'Capture',accessibility:'Accessibility','visual-diff':'Visual Diff',performance:'Performance',seo:'SEO','broken-links':'Broken Links',share:'Share',workspace:'Workspace',settings:'Settings',profile:'Profile','plan-license':'Plan & License',support:'Support'};
+  document.title=(VIEW_TITLES[name]||'Dashboard')+' — BugPacket App';
   if(focus){
     var title=document.querySelector('[data-view-panel="'+name+'"] h1');
     if(title)title.focus({preventScroll:true});
@@ -802,6 +805,7 @@ $('setting-remember-view').addEventListener('change',function(e){
   persistSettings();
 });
 $('settings-reset').addEventListener('click',function(){
+  if(!window.confirm('Reset theme, density and copy options to defaults in this browser?'))return;
   settings={theme:'system',density:'comfortable',includeProfileHeader:false,showSourceUrl:true,rememberView:true};
   persistSettings('Settings reset in this browser.');
 });
@@ -838,17 +842,12 @@ function renderProfile(){
     profile={name:$('profile-name').value,company:$('profile-company').value,role:$('profile-role').value,email:$('profile-email').value};
     var header=profileHeader();
     $('profile-preview').textContent=header?header+'\n\n# BugPacket report\n…':'No profile header yet.';
-    if(saveJSON(PROFILE_KEY,profile))$('profile-status').textContent='Saved only in this browser.';
+    $('profile-status').textContent=saveJSON(PROFILE_KEY,profile)?'Saved only in this browser.':'This browser would not save the profile.';
     renderPreview();
   });
 });
-$('profile-save').addEventListener('click',function(){
-  profile={name:$('profile-name').value.trim(),company:$('profile-company').value.trim(),role:$('profile-role').value.trim(),email:$('profile-email').value.trim()};
-  var ok=saveJSON(PROFILE_KEY,profile);
-  $('profile-status').textContent=ok?'Saved only in this browser.':'This browser would not save the profile.';
-  renderProfile();
-});
 $('profile-clear').addEventListener('click',function(){
+  if(!window.confirm('Clear the local profile (name, company, role, email) from this browser?'))return;
   profile={name:'',company:'',role:'',email:''};
   try{localStorage.removeItem(PROFILE_KEY);}catch(e){}
   $('profile-status').textContent='Profile cleared from this browser.';
@@ -1141,7 +1140,7 @@ var DETAIL_SAMPLES={
     longTasks:{count:6,totalMs:842,maxMs:264},
     issues:['LCP 2860ms needs improvement (>2500ms)','CLS 0.14 needs improvement (>0.1)','6 long tasks (>50ms) totalling 842ms may block interaction']},
   seo:{kind:'bugpacket-seo',title:'Sample — Checkout',url:'https://example.com/checkout',capturedAt:Date.now(),
-    counts:{pass:9,warn:3,fail:1},
+    counts:{pass:4,warn:3,fail:1},
     checks:[
       {id:'title',status:'pass',detail:'Title 18 chars: "Sample — Checkout"'},
       {id:'meta-description',status:'fail',detail:'Missing meta description'},
@@ -1161,7 +1160,7 @@ var DETAIL_SAMPLES={
       {href:'https://partner.example.net/offer',text:'Partner offer',status:null,finalUrl:'',error:'CORS blocked',result:'unknown'}]},
   accessibility:{kind:'bugpacket-accessibility',engine:'axe-core 4.10.3',title:'Sample checkout page',url:'https://example.com/checkout',
     viewport:{width:1440,height:900},capturedAt:Date.now(),
-    counts:{violationRules:3,violationNodes:7,byImpact:{critical:1,serious:3,moderate:2,minor:1},incompleteRules:1,incompleteNodes:2,passes:41},
+    counts:{violationRules:3,violationNodes:6,byImpact:{critical:1,serious:3,moderate:2,minor:0},incompleteRules:1,incompleteNodes:2,passes:41},
     violations:[
       {id:'button-name',impact:'critical',help:'Buttons must have discernible text',description:'Ensures buttons have discernible text',helpUrl:'https://dequeuniversity.com/rules/axe/4.10/button-name',tags:['wcag2a','wcag412'],nodeCount:1,truncatedNodes:0,
         nodes:[{target:'#pay-button',html:'<button id="pay-button"></button>',failureSummary:'Fix: Element does not have inner text that is visible to screen readers'}]},
@@ -1205,7 +1204,7 @@ function statGrid(stats){
 function detailTable(headers,rows){
   var table=el('table','detail-table');
   var thead=el('thead'),tr=el('tr');
-  headers.forEach(function(h){tr.appendChild(el('th',null,h));});
+  headers.forEach(function(h){var th=el('th',null,h);th.scope='col';tr.appendChild(th);});
   thead.appendChild(tr);table.appendChild(thead);
   var tbody=el('tbody');
   rows.forEach(function(cells){
@@ -1243,7 +1242,7 @@ function issuesCard(title,items){
 
 function renderPerformanceDetail(box,d){
   box.appendChild(statGrid([
-    {label:'LCP grade',value:(d.metrics[2]||{}).value||'n/a'},
+    {label:'largest contentful paint (LCP)',value:(d.metrics[2]||{}).value||'n/a'},
     {label:'layout shift (CLS)',value:(d.metrics[3]||{}).value||'n/a'},
     {label:'resources',value:(d.stats[0]||{}).value||'n/a'},
     {label:'issues found',value:String(d.issues.length)}
@@ -1523,12 +1522,16 @@ function renderDashboardHome(openedCount,sections,total){
     $('dash-plan-note').textContent=wsUser.plan==='pro'?
       'Advanced checks and sharing are unlimited on your account.':
       'Unlimited captures. Advanced checks and sharing: 15 free every month.';
+    var pc=$('plan-current');if(pc)pc.textContent='Signed in as '+(wsUser.display_name||wsUser.email)+' — '+(wsUser.plan==='pro'?'Pro: advanced checks and sharing are unlimited.':'Free: unlimited captures, 15 advanced reports/month.');
+    var pu=$('plan-upgrade');if(pu)pu.hidden=wsUser.plan==='pro';
   }else{
     $('dash-ws-title').textContent='Not signed in';
     $('dash-ws-note').textContent='Sign in with Google to share report summaries and triage with your team. Capture never needs an account.';
     $('dash-ws-action').textContent='Sign in / open workspace';
     $('dash-plan-title').textContent='Free';
     $('dash-plan-note').textContent='Unlimited captures. Advanced checks and sharing: 15 free every month. Sign in to see your plan.';
+    var pc2=$('plan-current');if(pc2)pc2.textContent='Not signed in here — sign in to see the plan on your account. A license-key plan shows in the extension popup.';
+    var pu2=$('plan-upgrade');if(pu2)pu2.hidden=false;
   }
   var quick=$('dash-quick');quick.textContent='';
   QUICK_ACTIONS.forEach(function(q){
@@ -1542,7 +1545,7 @@ function renderDashboardHome(openedCount,sections,total){
       var wp=pill('ok');wp.textContent='Signed in';row.appendChild(wp);
     }
     card.appendChild(row);
-    card.appendChild(el('p',null,q[2]));
+    card.appendChild(el('span','quick-desc',q[2]));
     card.addEventListener('click',function(){showView(q[0],true,true);});
     quick.appendChild(card);
   });
@@ -1561,9 +1564,9 @@ function render(){
     var left=document.createElement('div');
     var name=document.createElement('strong');name.textContent=part.name;
     var meta=document.createElement('div');meta.className='meta';
-    meta.textContent=classify(part)+' · '+part.size+' bytes · local only';
+    meta.textContent=(part.name==='sample-report.md'?'SAMPLE · ':'')+classify(part)+' · '+part.size+' bytes · local only';
     left.append(name,meta);
-    var remove=document.createElement('button');remove.className='secondary';remove.type='button';remove.textContent='Remove';
+    var remove=document.createElement('button');remove.className='secondary';remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+part.name+' from this device view');
     remove.addEventListener('click',function(){parts.splice(i,1);render();});
     item.append(left,remove);
     list.appendChild(item);
@@ -1606,7 +1609,7 @@ async function addFiles(fileList,sourceView){
   var files=Array.from(fileList||[]);
   var added=0,rejected=[];
   var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
-  if(parts.length+files.length>20){toast('Open at most 20 report files at a time.');return;}
+  if(parts.length+files.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return;}
   for(var i=0;i<files.length;i++){
     var f=files[i];
     if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
@@ -1625,7 +1628,7 @@ async function addFiles(fileList,sourceView){
     showView(stay?sourceView:'dashboard',false);
     toast(added===1?'Report opened on this device.':added+' report files opened on this device.');
   }
-  if(rejected.length)toast('Not opened: '+rejected.join(', '));
+  if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
   if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
 }
 ['files','files-drop'].forEach(function(id){
@@ -1654,7 +1657,7 @@ async function copyText(text,statusEl){
     await navigator.clipboard.writeText(text);
     statusEl.textContent='Copied. Paste it into your tracker or AI agent.';toast('Copied — paste it into your tracker or AI agent.');
   }catch(e){
-    statusEl.textContent='Copy was blocked by the browser. Select the preview text and copy it manually.';toast('Copy was blocked — select the preview text and copy it manually.');
+    statusEl.textContent='Copy was blocked by the browser. Select the report text on screen and copy it manually.';toast('Copy was blocked — select the report text on screen and copy it manually.',7000);
   }
 }
 $('copy').addEventListener('click',function(){copyText(combinedMarkdown(),$('copy-status'));});
@@ -1785,7 +1788,6 @@ function openSampleReport(){
   toast('Sample report opened — copy or download it to see the output.');
 }
 $('sample-report').addEventListener('click',openSampleReport);
-document.querySelectorAll('[data-sample-report]').forEach(function(btn){btn.addEventListener('click',openSampleReport);});
 
 
 /* ---------- account + team workspace ---------- */
@@ -1808,7 +1810,6 @@ function wsCanWrite(){return ['owner','admin','member'].indexOf(wsRole())>=0;}
 function wsCanAdmin(){return ['owner','admin'].indexOf(wsRole())>=0;}
 function renderAccount(){
   var enabled=acct&&acct.isAccountEnabled();
-  $('ws-signout').hidden=!wsUser;
   var navAcct=$('nav-account'),navSignin=$('nav-signin-wrap');
   if(navAcct&&navSignin){
     navAcct.hidden=!wsUser;navSignin.hidden=Boolean(wsUser);
@@ -1881,9 +1882,13 @@ async function loadWorkspaces(selectId){
     });
     if(!wsList.length){
       wsCurrent=null;wsMembers=[];wsItems=[];renderMembers([]);renderBoard();
+      ['ws-item-share','ws-invite-send','ws-refresh'].forEach(function(id){$(id).disabled=true;});
+      $('ws-search').disabled=true;$('ws-select').disabled=true;
+      var rn=$('ws-role-note');if(rn)rn.textContent='Create a workspace first — sharing and invites turn on once one exists.';
       wsStatus('Create your first workspace to start sharing with your team.');
       return;
     }
+    $('ws-select').disabled=false;$('ws-search').disabled=false;$('ws-refresh').disabled=false;
     sel.value=selectId||(wsCurrent&&wsCurrent.id)||wsList[0].id;
     await selectWorkspace(sel.value);
   }catch(e){wsStatus(wsErr(e));}
@@ -1897,6 +1902,8 @@ async function selectWorkspace(id){
     var write=wsCanWrite(),admin=wsCanAdmin();
     $('ws-item-share').disabled=!write;
     $('ws-invite-send').disabled=!admin;
+    var rn2=$('ws-role-note');
+    if(rn2)rn2.textContent=write?('Your role: '+wsRole()+'.'):'Your role: viewer — read only. Ask an admin if you need to post or triage.';
     $('ws-invite-send').title=admin?'':'Admins and the owner can invite teammates.';
     wsStatus('');
   }catch(e){wsStatus(wsErr(e));}
@@ -1941,6 +1948,7 @@ function renderMembers(pending){
     meta.textContent='Pending '+inv.role+' invite · expires '+new Date(inv.expires_at).toLocaleDateString();
     left.append(t,meta);
     var revoke=document.createElement('button');revoke.className='secondary';revoke.type='button';revoke.textContent='Revoke';
+    revoke.disabled=!wsCanAdmin();if(!wsCanAdmin())revoke.title='Admins and the owner can revoke invites.';
     revoke.addEventListener('click',async function(){
       try{await acct.revokeInvite(wsCurrent.id,inv.id);await selectWorkspace(wsCurrent.id);toast('Invite revoked.');}
       catch(e){wsStatus(wsErr(e));}
@@ -2018,11 +2026,10 @@ async function loadComments(){
   }catch(e){wsStatus(wsErr(e));}
 }
 $('nav-signin').addEventListener('click',function(){showView('workspace',true);});
-$('nav-signout').addEventListener('click',function(){$('ws-signout').click();});
-$('ws-signout').addEventListener('click',async function(){
+$('nav-signout').addEventListener('click',async function(){
   try{await acct.logout();}catch(e){}
   wsUser=null;wsList=[];wsCurrent=null;wsMembers=[];wsItems=[];wsSelected=null;
-  $('nav-ws-count').textContent='0';$('ws-detail').hidden=true;
+  $('nav-ws-count').textContent='–';$('ws-detail').hidden=true;
   renderAccount();loadGoogleSignIn();wsStatus('Signed out.');
 });
 $('ws-create').addEventListener('click',async function(){
@@ -2057,7 +2064,10 @@ $('ws-invite-copy').addEventListener('click',function(){
 $('ws-item-fill').addEventListener('click',function(){
   var md=combinedMarkdown();
   if(!md){toast('Open a report on the Dashboard first.');return;}
-  var first=(md.match(/^#\s+(.+)$/m)||[])[1]||'BugPacket report';
+  var names=parts.map(function(p){return p.name;});
+  var heads=md.match(/^#\s+.+$/gm)||[];
+  var first='BugPacket report';
+  for(var hi=0;hi<heads.length;hi++){var ht=heads[hi].replace(/^#\s+/,'').trim();if(names.indexOf(ht)<0){first=ht;break;}}
   $('ws-item-title').value=first.slice(0,200);
   $('ws-item-body').value=md.slice(0,12000);
   toast(md.length>12000?'Summary filled (trimmed to 12,000 characters).':'Summary filled from the open report.');
@@ -2105,7 +2115,7 @@ $('ws-detail-delete').addEventListener('click',async function(){
 $('ws-comment-send').addEventListener('click',async function(){
   if(!wsCurrent||!wsSelected)return;
   var body=$('ws-comment-body').value.trim();
-  if(!body)return;
+  if(!body){wsStatus('Write a comment first.');$('ws-comment-body').focus();return;}
   try{
     await acct.commentOnItem(wsCurrent.id,wsSelected.id,body);
     $('ws-comment-body').value='';await loadComments();
