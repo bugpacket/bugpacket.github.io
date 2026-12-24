@@ -114,6 +114,9 @@
       </table>
     </div>
 
+    <h3>Page checks (Check everything)</h3>
+    <p>When you run the page checks, accessibility, performance, and SEO analysis happen locally in the tab. The broken-link check sends a request (HEAD, falling back to GET only where needed) to up to 50 links found on the page, without cookies or credentials and with no referrer, solely to read each link's status; those servers see the request as a visit from your browser, and nothing is sent to Ondalume. A visual-diff baseline screenshot you save is kept only in Chrome session storage (cleared when the browser session ends) so it can be compared locally; it is never uploaded.</p>
+
     <h3>What BugPacket does not record</h3>
     <ul>
       <li>Passwords, typed text, or form field values.</li>
