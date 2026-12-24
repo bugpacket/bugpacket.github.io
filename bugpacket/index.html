@@ -6,7 +6,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BugPacket captures bugs and inspects accessibility, visual changes, performance, SEO and broken links from your real, logged-in Chrome session — then turns the evidence into an actionable QA report. Nothing is uploaded.">
+  <meta name="description" content="BugPacket captures bugs and inspects accessibility, visual changes, performance, SEO and broken links from your real, logged-in Chrome session — then turns the evidence into an actionable QA report. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
   <title>BugPacket by Ondalume — Stop sending screenshots. Send evidence.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,14 +57,16 @@
       font-size:14px;font-weight:550;color:var(--ink);white-space:nowrap;
     }
     .nav-cta:hover{background:var(--ink);color:#fff}
-    @media(max-width:820px){nav a:not(.nav-cta){display:none}}
+    @media(max-width:820px){nav a:not(.nav-cta):not(.nav-signin){display:none}}
+    .nav-signin{white-space:nowrap;font-weight:550}
     @media(max-width:640px){
       .wrap{padding:0 16px}
       .header-in{gap:10px}
       .brand-lockup{gap:0;flex-shrink:1}
       .brand{font-size:17px;gap:8px}
       .brand-divider,.sub-brand{display:none}
-      nav{gap:0;flex-shrink:0}
+      nav{gap:14px;flex-shrink:0}
+      .nav-signin{font-size:13.5px}
       .nav-cta{padding:7px 13px;font-size:13px}
     }
 
@@ -104,7 +106,10 @@
     }
     .lede{margin-top:24px;font-size:clamp(16.5px,2.2vw,19px);color:var(--ink-2);max-width:54ch}
     .lede b{color:var(--ink)}
-    .hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+    .hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .hero-actions .btn-primary{padding:15px 30px;font-size:16px;box-shadow:var(--shadow)}
+    .hero-actions .btn-ghost{padding:11px 20px;font-size:14px;color:var(--ink-2);background:transparent;border-color:transparent}
+    .hero-actions .btn-ghost:hover{color:var(--ink);border-color:#d6d3cd}
     .hero-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
     .proof-row{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:24px;font-size:14px;font-weight:600;color:var(--ink-2)}
     .proof-row span{padding-left:20px;position:relative}
@@ -133,6 +138,7 @@
 
     /* ---------- sections ---------- */
     section{padding:76px 0}
+    section[id],main[id]{scroll-margin-top:80px}
     .sec-head{max-width:640px;margin-bottom:40px}
     .sec-kicker{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:12px}
     h2{font-size:clamp(27px,4vw,36px);letter-spacing:-.025em;line-height:1.15;font-weight:700}
@@ -261,6 +267,9 @@
       th,td{padding:15px}
     }
     body{padding-top:64px}
+    .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;
+      border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;transition:top .15s ease}
+    .skip-link:focus{top:12px}
 
   /* ---------- responsive text and spacing refinement ---------- */
   html,body{overflow-x:clip}
@@ -318,11 +327,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ondalume">
 <meta property="og:title" content="BugPacket by Ondalume — Stop sending screenshots. Send evidence.">
-<meta property="og:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
+<meta property="og:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
 <meta property="og:url" content="https://ondalume.com/bugpacket/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BugPacket by Ondalume — Stop sending screenshots. Send evidence.">
-<meta name="twitter:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Nothing is uploaded.">
+<meta name="twitter:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, and local AI-agent handoff. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
 <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
 <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
 <link rel="icon" type="image/png" href="assets/bugpacket-icon.png">
@@ -334,7 +343,7 @@
   "url": "https://ondalume.com/bugpacket/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Chrome",
-  "description": "BugPacket is a local-first Chrome extension that captures reproducible bug evidence from a real, logged-in Chrome session: annotated screenshots with blur, console and network logs, recorded steps, and environment info. Nothing is uploaded.",
+  "description": "BugPacket is a local-first Chrome extension that captures reproducible bug evidence from a real, logged-in Chrome session: annotated screenshots with blur, console and network logs, recorded steps, and environment info. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.",
   "image": "https://ondalume.com/bugpacket/assets/hero-packet.webp",
   "author": {
     "@type": "Organization",
@@ -376,7 +385,7 @@
       "name": "Does BugPacket upload screenshots or logs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. There is no evidence cloud. Files are created locally; data leaves only when you send it to a tracker, paste it, or hand it to your paired local agent."
+        "text": "No. Capture data is created locally and is not uploaded. It leaves your machine only when you send it to a tracker, paste it, hand it to your paired local agent, or explicitly share it to a team workspace — only workspace-shared items are stored on our server."
       }
     },
     {
@@ -408,7 +417,7 @@
       "name": "How does Pro payment work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Polar handles checkout (monthly or yearly). It emails a license key; paste it into BugPacket to activate Pro on up to 3 devices. Only the key is sent to Polar for validation — never evidence."
+        "text": "Polar handles checkout (monthly or yearly). Sign in with Google in the BugPacket app and Pro links to your account automatically. As an alternative, paste the emailed license key into BugPacket (up to 3 devices). Only the account or key check is sent for validation — never evidence."
       }
     },
     {
@@ -424,6 +433,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 
 <header>
   <div class="wrap header-in">
@@ -448,13 +458,13 @@
       <a href="#privacy">Privacy</a>
       <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
-      <a href="app/">Sign in</a>
+      <a class="nav-signin" href="app/">Sign in</a>
       <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <!-- ================= HERO ================= -->
   <div class="hero">
     <svg class="hero-wave" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
@@ -480,7 +490,7 @@
       <div>
         <span class="eyebrow"><i></i>Capture bugs. Inspect everything.</span>
         <h1><span class="hero-title-line">Stop sending</span><span class="hero-title-line">screenshots.</span><span class="hero-title-line">Send <span class="flow">evidence.</span></span></h1>
-        <p class="lede">Capture the <b>screenshot, console &amp; network logs, and exact steps</b> in your real, logged-in Chrome — then check <b>accessibility, visual changes, performance, SEO and broken links</b> in one click. Organize and share from the <b>BugPacket app</b>, your home for reports, profile, settings and plan; the extension is the capture companion in your tab. <b>Nothing is uploaded unless you share it.</b></p>
+        <p class="lede">Capture the <b>screenshot, console &amp; network logs, and exact steps</b> in your real, logged-in Chrome — then check <b>accessibility, visual changes, performance, SEO and broken links</b> in one click. Organize and share from the <b>BugPacket app</b>, your home for reports, profile, settings and plan; the extension is the capture companion in your tab. <b>Capture data is not uploaded</b> — only what you explicitly share to a team workspace is stored on our server.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
           <a class="btn btn-ghost" href="app/">Open the BugPacket app</a>
@@ -488,7 +498,7 @@
         </div>
         <p class="hero-note">Free unlimited captures · Advanced checks &amp; sharing 15/month free · No signup to capture</p>
         <div class="proof-row" aria-label="Product principles">
-          <span>No cloud upload</span>
+          <span>Capture data stays local</span>
           <span>No seat pricing</span>
           <span>Typed values never recorded</span>
         </div>
@@ -567,7 +577,7 @@
           <li><b>Failed requests</b> <span>— method, status, timing. No bodies, no headers</span></li>
           <li><b>Environment</b> <span>— browser, OS, viewport, time zone</span></li>
           <li><b>One-click page checks</b> <span>— accessibility, visual diff, performance, SEO and broken links with suggested fixes</span></li>
-          <li><b>Share your way</b> <span>— Markdown for Slack/GitLab, offline HTML file, share link, Evidence ZIP, tracker issue or local AI agent</span></li>
+          <li><b>Share your way</b> <span>— team workspace in the app, Markdown for Slack/GitLab, offline HTML file, share link, Evidence ZIP, tracker issue or local AI agent</span></li>
         </ul>
       </div>
     </div>
@@ -579,9 +589,11 @@
       <div>
         <div class="sec-kicker">Privacy by architecture</div>
         <h2>Local-first is not a setting. It's the design.</h2>
-        <p class="lead">There is no BugPacket cloud to upload to. Capture, logs, and bundles are made in your browser — you choose if a packet ever leaves.</p>
+        <p class="lead">Capture, logs, and bundles are made in your browser and capture data is not uploaded. The one exception is the team workspace: only what you explicitly share there is stored on our server.</p>
         <ul class="checklist">
-          <li><b>Nothing uploaded</b> <span>— no signup wall, no analytics pipeline</span></li>
+          <li><b>Capture data not uploaded</b> <span>— no account needed to capture</span></li>
+          <li><b>Workspace exception, only on your say-so</b> <span>— items you explicitly share to a team workspace are stored on our server; everything else stays local</span></li>
+          <li><b>Anonymous visit stats only</b> <span>— this site loads Cloudflare Web Analytics for anonymous page-visit counts; no capture data is involved</span></li>
           <li><b>Only after you start</b> <span>— not a background session replay</span></li>
           <li><b>Redacted before export</b> <span>— known secret patterns in logs and URLs masked automatically, screenshots destructively pixelated; still check before sharing</span></li>
           <li><b>Agent bridge stays local</b> <span>— token-paired, read-only, 127.0.0.1 only</span></li>
@@ -604,18 +616,18 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-kicker">An honest comparison</div>
-        <h2>Cloud collaboration — or evidence that stays local.</h2>
-        <p class="sec-sub">Jam and Marker.io are capable team platforms. BugPacket is for reproducible evidence without another cloud.</p>
+        <h2>Team workspace — without uploading your captures.</h2>
+        <p class="sec-sub">Jam and Marker.io are capable team platforms. BugPacket adds a team workspace for what you choose to share, while captures stay on your machine until you share them.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>What matters</th><th>BugPacket</th><th>Jam</th><th>Marker.io</th></tr></thead>
           <tbody>
-            <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it</td><td>Jam cloud</td><td>Marker.io cloud / tracker sync</td></tr>
+            <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it or explicitly share it to a workspace</td><td>Jam cloud</td><td>Marker.io cloud / tracker sync</td></tr>
             <tr><td>Console + network</td><td class="ours">Free unlimited captures · advanced checks/sharing 15/mo, unlimited in Pro</td><td>Included, Free tier limits apply</td><td>Higher-priced plans</td></tr>
             <tr><td>Redaction</td><td class="ours">Destructive pixelation, built in</td><td>Varies by plan/media</td><td>Masking on higher plans</td></tr>
             <tr><td>AI-agent handoff</td><td class="ours">Local MCP bridge + tracker issues</td><td>Cloud MCP</td><td>Cloud MCP / integrations</td></tr>
-            <tr><td>Team sharing space &amp; guest widget</td><td>Not included — share links + tracker issues instead</td><td>Included</td><td>Included</td></tr>
+            <tr><td>Team sharing space &amp; guest widget</td><td class="ours">Team workspace included in the app — share and triage together, each person on their own plan, no per-seat billing; no guest widget</td><td>Included</td><td>Included</td></tr>
             <tr><td>Pricing</td><td class="ours">$9.9/mo or $99/yr · no seats</td><td>$14/creator/mo, annual</td><td>$39–$149/mo</td></tr>
           </tbody>
         </table>
@@ -644,7 +656,7 @@
             <li>Check everything: accessibility, visual diff, performance, SEO &amp; broken links</li>
             <li>Advanced checks &amp; sharing — <b>15 reports/month</b> (Check everything counts as one)</li>
             <li>Share link, offline HTML, Evidence ZIP, tracker issue &amp; AI-agent (MCP) send — within the 15</li>
-            <li>BugPacket app home — dashboard, reports, sharing, profile, settings, plan</li>
+            <li>BugPacket app home with Google sign-in — dashboard, team workspace, reports, sharing, profile, settings, plan</li>
           </ul>
           <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
@@ -655,15 +667,16 @@
           <div class="price">$9.9 <small>/ month</small></div>
           <p>Or $99/year. Spend less time writing bug reports, more time shipping fixes. Cancel anytime — no annual lock-in.</p>
           <ul>
-            <li><b>Unlimited advanced</b> QA checks and sharing, including agent handoff</li>
+            <li><b>Everything in Free, plus unlimited advanced</b> QA checks and sharing, including agent handoff</li>
+            <li>Team workspace sharing — each teammate on their own plan, no per-seat billing</li>
             <li>Evidence bundle ZIP (logs, steps, JSON)</li>
             <li>GitHub, Linear &amp; Jira handoff</li>
-            <li>License key by email · up to 3 devices</li>
+            <li>Sign in with Google and Pro links automatically · license key as an alternative, up to 3 devices</li>
           </ul>
           <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get BugPacket Pro</a>
         </article>
       </div>
-      <p class="price-note">Checkout by Polar, our merchant of record. Paste the emailed license key into BugPacket to unlock Pro.</p>
+      <p class="price-note">Checkout by Polar, our merchant of record. Sign in with Google in the BugPacket app and Pro links to your account automatically — or paste the emailed license key instead.</p>
     </div>
   </section>
 
@@ -675,12 +688,12 @@
         <h2>Questions, answered plainly.</h2>
       </div>
       <div class="faq">
-        <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. There is no evidence cloud. Files are created locally; data leaves only when you send it to a tracker, paste it, or hand it to your paired local agent.</p></details>
-        <details><summary>Do I need an account?</summary><p>No. Capture starts with no signup. The app is your home for reports, sharing, profile, settings and plan; the extension captures in your tab. A future optional account would only add sync and license recovery — never a gate in front of capture.</p></details>
+        <details><summary>Does BugPacket upload screenshots or logs?</summary><p>No. Capture data is created locally and is not uploaded. It leaves your machine only when you send it to a tracker, paste it, hand it to your paired local agent, or explicitly share it to a team workspace — only workspace-shared items are stored on our server. This site itself loads Cloudflare Web Analytics for anonymous visit statistics only.</p></details>
+        <details><summary>Do I need an account?</summary><p>Not to capture — capture starts with no signup. Sign in with Google in the BugPacket app when you want the app home for reports, profile, settings and plan, plus a team workspace to share and triage together. Each person keeps their own plan; there is no per-seat billing. An account is never a gate in front of capture.</p></details>
         <details><summary>Can it capture staging or customer accounts?</summary><p>Yes — that's the point. It runs in your signed-in tab after you invoke it. Review and redact before sharing.</p></details>
         <details><summary>Does it record passwords or form values?</summary><p>Never. Steps store element descriptors, not typed text. Network bodies and headers aren't recorded either.</p></details>
         <details><summary>What counts toward the 15 free advanced reports?</summary><p>Captures and basic Markdown reports never count. Advanced checks and sharing are free up to 15/month — Check everything counts as one; a share link, HTML report, ZIP, tracker issue or AI-agent send counts as one each. Pro is unlimited.</p></details>
-        <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). It emails a license key; paste it into BugPacket to activate Pro on up to 3 devices. Only the key is sent to Polar for validation — never evidence.</p></details>
+        <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). Sign in with Google in the BugPacket app and Pro links to your account automatically. As an alternative, paste the emailed license key into BugPacket (up to 3 devices). Only the account or key check is sent for validation — never evidence.</p></details>
         <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. Or copy a share link: the text report rides encrypted in the link's #fragment (never sent to our server), but anyone with the full link can open it. You can also download a self-contained HTML report from the BugPacket app and attach it anywhere — it opens offline, contains no scripts, and includes the text report only.</p></details>
         <details><summary>Can I send reports to Slack or GitLab?</summary><p>Yes, without connecting an account or token. Copy the Markdown from the extension or BugPacket app and paste it into Slack or a new GitLab issue. Attach the offline HTML report or Evidence ZIP when the full packet matters. Direct prefilled issue creation for GitHub, Linear and Jira is included in the 15 free advanced reports/month and unlimited in Pro.</p></details>
       </div>
@@ -698,7 +711,7 @@
         <!-- BugPacket icon, inverted for dark sections -->
         <img src="assets/bugpacket-icon-inverted.png" alt="" width="56" height="56" style="margin:0 auto;display:block">
         <h2>Make the next bug report impossible to misunderstand.</h2>
-        <p>Capture the page, the logs, and the steps — without uploading customer evidence anywhere.</p>
+        <p>Capture the page, the logs, and the steps — capture data stays on your machine unless you explicitly share it to a workspace.</p>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
           <a class="btn btn-ghost" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get Pro — $9.9/mo</a>
@@ -734,8 +747,8 @@
         <h4>Company</h4>
         <a href="/">About Ondalume</a>
         <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
-        <!-- TODO: switch to support@ondalume.com once mail is set up on the domain -->
-        <a href="mailto:pmg7661@gmail.com">pmg7661@gmail.com</a>
+        <a href="mailto:support@ondalume.com">Support</a>
+        <a href="mailto:support@ondalume.com">support@ondalume.com</a>
       </div>
     </div>
     <div class="foot-base">
