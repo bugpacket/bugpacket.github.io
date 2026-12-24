@@ -2,16 +2,19 @@
 
 > Ondalume builds focused, local-first software tools for people and the
 > AI agents working alongside them. Website: https://ondalume.com/
-> Support email: pmg7661@gmail.com
+> Support email: support@ondalume.com
 
 ## BugPacket
 
 > BugPacket is a local-first Chrome extension by Ondalume that captures
 > reproducible bug evidence from a real, logged-in Chrome session:
 > annotated screenshots (with destructive blur), console and network
-> logs, recorded steps, and environment info. There is no BugPacket
-> cloud; evidence stays on the user's machine until they choose to send
-> it to a tracker or a local AI agent. Product page:
+> logs, recorded steps, and environment info. Capture data is not
+> uploaded; evidence stays on the user's machine until they choose to
+> send it to a tracker or a local AI agent, or explicitly share it to
+> a team workspace (only workspace-shared items are stored on our
+> server). Optional Google sign-in in the BugPacket app unlocks team
+> workspaces; capture never requires an account. Product page:
 > https://ondalume.com/bugpacket/
 
 ### What it does
@@ -29,8 +32,9 @@
 
 ### Privacy properties
 
-- Nothing is uploaded to Ondalume. There is no evidence cloud and no
-  public evidence links. Share links are user-created and carry the encrypted text report in the URL fragment.
+- Capture data is not uploaded to Ondalume. The one exception is the
+  optional team workspace: only items the user explicitly shares there
+  are stored on our server. Share links are user-created and carry the encrypted text report in the URL fragment.
 - Typed input values (including passwords and form values) are never
   recorded; steps store element descriptors, not typed text.
 - Request/response bodies and headers are not captured; sensitive
@@ -49,9 +53,10 @@
   cancel anytime.
 - Checkout is handled by Polar:
   https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7
-  The customer receives a license key by email and pastes it into the
-  extension to activate Pro on up to 3 devices. Only the key is sent to
-  Polar for validation — never evidence.
+  Signing in with Google in the BugPacket app links Pro to the account
+  automatically; as an alternative, the customer can paste the emailed
+  license key into the extension (up to 3 devices). Only the account or
+  key check is sent for validation — never evidence.
 
 ### Installation status
 
