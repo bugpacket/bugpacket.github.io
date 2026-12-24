@@ -1014,7 +1014,7 @@ function renderAccount(){
     navAcct.hidden=!wsUser;navSignin.hidden=Boolean(wsUser);
     if(wsUser){
       $('nav-name').textContent=wsUser.display_name||wsUser.email;
-      $('nav-plan').textContent=(wsUser.plan==='pro'?'Pro':'Free')+' plan · '+wsUser.email;
+      $('nav-plan').textContent=(wsUser.plan==='pro'?'Pro':'Free')+' plan';
       var av=$('nav-avatar');
       if(wsUser.avatar_url){av.src=wsUser.avatar_url;av.hidden=false;}else{av.hidden=true;av.removeAttribute('src');}
     }
