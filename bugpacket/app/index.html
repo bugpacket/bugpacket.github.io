@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; connect-src https://bugpacket-api.pmg7661.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>BugPacket App — Local evidence app</title>
 <link rel="icon" href="../assets/bugpacket-icon.png">
 <style>
 :root{
-  --ink:#22243a;--muted:#52637a;--paper:#f7f7fa;--surface:#fff;--line:#e9eaf0;
-  --violet:#7565d9;--violet-soft:#ede9fe;--soft:#f5f3ff;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#92400e;
-  --pre-bg:#0b1220;--pre-ink:#e2e8f0;--shadow:0 18px 45px rgba(11,18,32,.12);--pad:22px;
+  --ink:#0d1b36;--navy:#0d1b36;--muted:#55627a;--paper:#faf8f2;--surface:#fffdf8;--line:#e7e2d6;
+  --violet:#7c5cff;--violet-deep:#5b3df0;--violet-soft:#ece7ff;--soft:#f3efff;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#92400e;
+  --pre-bg:#0d1b36;--pre-ink:#e2e8f0;--shadow:0 18px 45px rgba(11,18,32,.12);--pad:22px;
 }
 html[data-theme="dark"]{
-  --ink:#f1f5f9;--muted:#a8b3c5;--paper:#0b1220;--surface:#111a2e;--line:#26324a;
+  --ink:#f6f2e9;--navy:#0d1b36;--muted:#aeb8cc;--paper:#0a1528;--surface:#101f3c;--line:#26365a;
   --violet:#c4b5fd;--violet-soft:#2e1065;--soft:#1b2440;--warn-bg:#3a2a08;--warn-line:#92600a;--warn-ink:#fde68a;
   --pre-bg:#060b16;--pre-ink:#e2e8f0;--shadow:0 18px 45px rgba(0,0,0,.45);
 }
@@ -41,14 +41,15 @@ nav.main-menu a.active{color:var(--violet);background:var(--violet-soft)}
 nav.main-menu a.nav-cta{color:var(--paper);background:var(--ink);padding:10px 16px;margin-left:6px}
 html[data-theme="dark"] nav.main-menu a.nav-cta{color:#0b1220;background:#ede9fe}
 .shell{max-width:1280px;margin:auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;padding:28px 24px 64px;align-items:start}
-.sidebar{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
-.sidebar h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 10px}
-.side-nav{display:grid;gap:3px}
-.side-nav button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;text-align:left;background:transparent;color:var(--muted);border-radius:12px;padding:10px 12px}
+.sidebar{position:sticky;top:88px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 14px}
+.sidebar h2{font-size:12px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 12px 6px}
+.side-panel>h2:first-child{margin-top:2px}
+.side-nav{display:grid;gap:2px}
+.side-nav button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;line-height:1.25;text-align:left;background:transparent;color:var(--muted);border-radius:12px;padding:10px 12px}
 .side-nav button:hover{background:var(--soft);color:var(--ink);filter:none}
 .side-nav button.active{background:var(--violet-soft);color:var(--violet)}
-.side-nav .count{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
-.side-note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding:14px 10px 4px}
+.side-nav .count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:22px;font-size:12px;line-height:1;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.side-note{font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);margin:18px 0 0;padding:14px 12px 2px}
 .sidebar-toggle{display:none;width:100%;margin-bottom:14px}
 main{min-width:0}
 .view[hidden]{display:none}
@@ -56,16 +57,23 @@ main{min-width:0}
 h1{font-size:36px;letter-spacing:-.03em;margin:10px 0 8px}
 h2{letter-spacing:-.02em}
 .sub{color:var(--muted);max-width:760px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0;align-items:stretch}
 .grid.two{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--pad)}
-.card h2,.card h3{margin:0 0 8px}
+.grid>.card{display:flex;flex-direction:column;height:100%}
+.grid>.card>button:last-child,.grid>.card>.btn:last-child{align-self:flex-start;margin-top:auto}
+.grid>.card>.actions:last-child{margin-top:auto;margin-bottom:0;padding-top:18px}
+.card h2,.card h3{margin:0 0 8px;line-height:1.3}
 .card p,.card li{color:var(--muted);font-size:14px;line-height:1.6}
-.card ol,.card ul{padding-left:20px;margin:10px 0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat strong{display:block;font-size:28px;letter-spacing:-.03em}
-.stat span{color:var(--muted);font-size:13px}.stat strong.name{font-size:18px;line-height:1.35;word-break:break-word;min-height:49px;display:flex;align-items:center}
+.card p{margin:0 0 16px}
+.card p.kicker{margin-bottom:6px}
+.card p.plan{margin-bottom:10px}
+.card ol,.card ul{padding-left:20px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0;align-items:stretch}
+.stat{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat strong{display:flex;align-items:flex-end;min-height:49px;font-size:28px;line-height:1.15;letter-spacing:-.03em}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.45}
+.stat strong.name{font-size:18px;line-height:1.35;word-break:break-word}
 label.btn:focus-within{outline:3px solid #a78bfa;outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;max-width:min(92vw,560px);background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:650;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.18s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -89,8 +97,8 @@ input[type="text"],input[type="password"],select{width:100%;padding:11px 14px;bo
 .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 @media(max-width:980px){
   .shell{grid-template-columns:1fr;padding:20px 16px 48px}
-  .sidebar{position:static;padding:10px}
-  .sidebar-toggle{display:block}
+  .sidebar{position:static;padding:12px 10px}
+  .sidebar-toggle{display:block;margin-bottom:8px}
   .side-panel{display:none}
   .side-panel.open{display:block}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -106,6 +114,34 @@ input[type="text"],input[type="password"],select{width:100%;padding:11px 14px;bo
 button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .skip-link{position:absolute;left:16px;top:-60px;z-index:80;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700}
 .skip-link:focus{top:12px}
+
+/* ---- workspace (off-white / deep navy / violet) ---- */
+.ws-hero{background:linear-gradient(135deg,var(--navy),#1b2c57 55%,var(--violet-deep));color:#faf8f2;border-radius:20px;padding:26px;margin:18px 0}
+.ws-hero h2{color:#fff;margin:0 0 6px}.ws-hero p{color:#d9def2;margin:0;line-height:1.6;font-size:14px}
+.ws-hero .badge{background:rgba(255,255,255,.16);color:#e9e2ff}
+.ws-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.ws-bar .field{flex:1 1 200px;margin:0}
+.ws-board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;margin:16px 0}
+.ws-col{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:140px}
+.ws-col h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--violet-deep);margin:2px 2px 10px}
+html[data-theme="dark"] .ws-col h3{color:var(--violet)}
+.ws-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.ws-card:hover{border-color:var(--violet)}
+.ws-card strong{display:block;font-size:14px;margin-bottom:4px}
+.ws-card .meta{font-size:12px}
+.ws-tag{display:inline-block;background:var(--violet-soft);color:var(--violet-deep);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin:2px 2px 0 0}
+html[data-theme="dark"] .ws-tag{color:var(--violet)}
+.ws-member{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ws-member:last-child{border-bottom:0}
+.ws-role{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet-deep);background:var(--violet-soft);padding:2px 9px;border-radius:999px}
+html[data-theme="dark"] .ws-role{color:var(--violet)}
+.ws-detail pre{max-height:300px}
+.ws-comment{border-left:3px solid var(--violet);padding:6px 12px;margin:10px 0}
+.ws-comment p{margin:4px 0}
+textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;min-height:90px}
+input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+#google-signin{min-height:44px}
+@media(max-width:720px){.ws-board{grid-template-columns:repeat(5,78vw)}}
 .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:650}
 </style>
 </head>
@@ -147,13 +183,17 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       <nav class="side-nav" aria-label="Deliver">
         <button type="button" data-view="share">Share</button>
       </nav>
+      <h2>Team</h2>
+      <nav class="side-nav" aria-label="Team">
+        <button type="button" data-view="workspace">Workspace <span class="count" id="nav-ws-count">0</span></button>
+      </nav>
       <h2>Preferences</h2>
       <nav class="side-nav" aria-label="Preferences">
         <button type="button" data-view="settings">Settings</button>
         <button type="button" data-view="profile">Profile</button>
         <button type="button" data-view="plan-license">Plan &amp; License</button>
       </nav>
-      <p class="side-note">Local-first app. Packets, settings and profile details stay in this browser unless you choose to copy or share them.</p>
+      <p class="side-note">Local-first app. Packets, settings and profile details stay in this browser unless you choose to copy or share them. Workspace shares only what you explicitly post there.</p>
     </div>
   </aside>
 
@@ -313,6 +353,93 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
       </div>
     </section>
 
+    <!-- Workspace -->
+    <section class="view" id="view-workspace" data-view-panel="workspace" aria-labelledby="workspace-title" hidden>
+      <span class="badge">Team workspace</span>
+      <h1 id="workspace-title" tabindex="-1">Work Together, Evidence First</h1>
+      <p class="sub">Share report summaries with your team, triage them on one board, and invite teammates by email. Captures and screenshots stay local — only what you explicitly post to a workspace is stored on the server. Each teammate keeps their own BugPacket plan.</p>
+
+      <div class="ws-hero">
+        <span class="badge" id="ws-account-badge">Account</span>
+        <h2 id="ws-account-title">Sign in to use workspaces</h2>
+        <p id="ws-account-text">Free capture never needs an account. Sign in with Google only for team workspaces, license recovery and saved sharing.</p>
+        <div class="actions" style="margin-bottom:0">
+          <div id="google-signin"></div>
+          <button id="ws-signout" class="secondary" type="button" hidden>Sign out</button>
+        </div>
+        <p class="status" id="ws-status" role="status" style="color:#e9e2ff"></p>
+      </div>
+
+      <section class="card" id="ws-invite-pending" hidden>
+        <h2>Workspace invite</h2>
+        <p id="ws-invite-text">You opened an invite link. Sign in with the Google account the invite was sent to, and it will be accepted automatically.</p>
+      </section>
+
+      <div id="ws-main" hidden>
+        <div class="ws-bar">
+          <div class="field"><label for="ws-select">Workspace</label><select id="ws-select"></select></div>
+          <div class="field"><label for="ws-new-name">New workspace</label><input id="ws-new-name" type="text" placeholder="e.g. Acme QA" maxlength="80"></div>
+          <button id="ws-create" type="button">Create workspace</button>
+        </div>
+
+        <div class="grid two">
+          <section class="card">
+            <h2>Members</h2>
+            <div id="ws-members"><p class="meta">No workspace selected yet.</p></div>
+            <h3 style="margin-top:18px">Invite a teammate</h3>
+            <div class="field"><label for="ws-invite-email">Email</label><input id="ws-invite-email" type="email" placeholder="teammate@company.com" autocomplete="email"></div>
+            <div class="field"><label for="ws-invite-role">Role</label>
+              <select id="ws-invite-role"><option value="member">Member — post &amp; triage</option><option value="viewer">Viewer — read only</option><option value="admin">Admin — invite &amp; moderate</option></select>
+              <small>They sign in with that Google email to accept. Invites expire in 7 days.</small></div>
+            <div class="actions"><button id="ws-invite-send" type="button">Create invite link</button></div>
+            <div class="field" id="ws-invite-link-wrap" hidden><label for="ws-invite-link">Invite link — copy and send it yourself</label>
+              <input id="ws-invite-link" type="text" readonly>
+              <small>Anyone with this link still has to sign in with the invited email to join.</small></div>
+            <div class="actions"><button id="ws-invite-copy" class="secondary" type="button" hidden>Copy invite link</button></div>
+            <div id="ws-pending-invites"></div>
+          </section>
+
+          <section class="card">
+            <h2>Share to this workspace</h2>
+            <p>Post a summary your team can triage. Screenshots and logs are not uploaded — attach the Evidence ZIP through your usual channel when images matter.</p>
+            <div class="field"><label for="ws-item-title">Title</label><input id="ws-item-title" type="text" placeholder="Checkout button stays disabled" maxlength="200"></div>
+            <div class="field"><label for="ws-item-body">Summary (Markdown)</label><textarea id="ws-item-body" placeholder="What happens, steps, console error, suggested fix…"></textarea>
+              <small id="ws-item-body-hint">Tip: open a report on the Dashboard first, then use the button below to fill this in.</small></div>
+            <div class="field"><label for="ws-item-url">Tracker URL (optional, https)</label><input id="ws-item-url" type="text" placeholder="https://github.com/org/repo/issues/123"></div>
+            <div class="field"><label for="ws-item-labels">Labels (comma separated)</label><input id="ws-item-labels" type="text" placeholder="checkout, regression"></div>
+            <div class="actions">
+              <button id="ws-item-fill" class="secondary" type="button">Fill from open report</button>
+              <button id="ws-item-share" type="button">Share to workspace</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="ws-bar">
+          <div class="field"><label for="ws-search">Search the board</label><input id="ws-search" type="text" placeholder="title, summary or label"></div>
+          <button id="ws-refresh" class="secondary" type="button">Refresh board</button>
+        </div>
+        <div class="ws-board" id="ws-board" aria-live="polite"></div>
+
+        <section class="card ws-detail" id="ws-detail" hidden>
+          <span class="badge" id="ws-detail-status">open</span>
+          <h2 id="ws-detail-title" style="margin-top:10px"></h2>
+          <p class="meta" id="ws-detail-meta"></p>
+          <pre id="ws-detail-body"></pre>
+          <div class="ws-bar">
+            <div class="field"><label for="ws-detail-move">Move to</label>
+              <select id="ws-detail-move"><option value="open">Open</option><option value="triaged">Triaged</option><option value="in_progress">In progress</option><option value="done">Done</option><option value="wontfix">Won't fix</option></select></div>
+            <div class="field"><label for="ws-detail-assignee">Assignee</label><select id="ws-detail-assignee"><option value="">Unassigned</option></select></div>
+            <button id="ws-detail-save" type="button">Save triage</button>
+            <button id="ws-detail-delete" class="secondary" type="button">Delete item</button>
+          </div>
+          <h3>Comments</h3>
+          <div id="ws-comments"></div>
+          <div class="field"><label for="ws-comment-body">Add a comment</label><textarea id="ws-comment-body" placeholder="What did you find?"></textarea></div>
+          <div class="actions"><button id="ws-comment-send" type="button">Comment</button></div>
+        </section>
+      </div>
+    </section>
+
     <!-- Settings -->
     <section class="view" id="view-settings" data-view-panel="settings" aria-labelledby="settings-title" hidden>
       <span class="badge">Stored only in this browser</span>
@@ -392,8 +519,9 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
         </section>
       </div>
       <section class="card">
-        <h2>Account, when it earns its place</h2>
-        <p>There is no BugPacket login today, and capture will not be put behind one. An optional account is planned only for jobs a local app cannot do alone: syncing settings and profile across devices, recovering your license without hunting for the checkout email, and keeping saved reports you choose to store. Until that exists, nothing here pretends otherwise — profile and settings stay in this browser, and Pro is activated with your license key.</p>
+        <h2>Optional Google account</h2>
+        <p>Capture is never put behind a login. An optional Google account powers team workspaces and links your Pro plan to you, so you do not have to hunt for the checkout email. Each teammate keeps their own plan — workspaces are shared, seats are not billed. Sign in from the Workspace section; profile and settings in this app still stay in this browser.</p>
+        <div class="actions"><button class="secondary" type="button" data-go-view="workspace">Open Workspace</button></div>
       </section>
       <section class="card">
         <h2>Need help with a license?</h2>
@@ -409,13 +537,14 @@ button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="share-lib.js"></script>
+<script src="account-client.js"></script>
 <script>
 (function(){
 'use strict';
 var SETTINGS_KEY='bugpacket.app.settings.v1';
 var PROFILE_KEY='bugpacket.app.profile.v1';
 var VIEW_KEY='bugpacket.app.view.v1';
-var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','settings','profile','plan-license'];
+var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','workspace','settings','profile','plan-license'];
 var parts=[];
 var sharedMarkdown='';
 var sharedPayload=null;
@@ -824,8 +953,336 @@ function openSampleReport(){
 }
 $('sample-report').addEventListener('click',openSampleReport);
 
+
+/* ---------- account + team workspace ---------- */
+var acct=window.BugPacketAccountPrep||null;
+var wsUser=null,wsList=[],wsCurrent=null,wsMembers=[],wsItems=[],wsSelected=null,wsPendingInvite='';
+var WS_STATUSES=[['open','Open'],['triaged','Triaged'],['in_progress','In progress'],['done','Done'],['wontfix',"Won't fix"]];
+function wsStatus(msg){var el=$('ws-status');if(el)el.textContent=msg||'';}
+function wsErr(err){
+  var m={account_disabled:'Google sign-in is not configured yet.',not_signed_in:'Sign in first.',
+    workspace_limit:'Workspace limit reached for your plan.',member_limit:'Member limit reached for the workspace owner plan.',
+    already_member:'That email is already a member.',bad_email:'Enter a valid email.',
+    only_owner_grants_admin:'Only the owner can invite an admin.',insufficient_role:'Your role cannot do that.',
+    invite_invalid:'This invite link is no longer valid.',invite_expired:'This invite has expired — ask for a new one.',
+    invite_email_mismatch:'Sign in with the Google email this invite was sent to.',
+    title_required:'Give the shared item a title.',external_url_must_be_https:'Tracker URL must start with https://'};
+  return m[err&&err.message]||'Something went wrong. Try again.';
+}
+function wsRole(){return wsCurrent?wsCurrent.role:'';}
+function wsCanWrite(){return ['owner','admin','member'].indexOf(wsRole())>=0;}
+function wsCanAdmin(){return ['owner','admin'].indexOf(wsRole())>=0;}
+function renderAccount(){
+  var enabled=acct&&acct.isAccountEnabled();
+  $('ws-signout').hidden=!wsUser;
+  $('google-signin').hidden=!!wsUser||!enabled;
+  if(!enabled){
+    $('ws-account-badge').textContent='Coming with account launch';
+    $('ws-account-title').textContent='Google sign-in is not configured yet';
+    $('ws-account-text').textContent='The workspace is built, but sign-in turns on once the Google client and account API are connected. Free capture needs no account either way.';
+  }else if(wsUser){
+    $('ws-account-badge').textContent=(wsUser.plan==='pro'?'Pro':'Free')+' plan';
+    $('ws-account-title').textContent='Signed in as '+(wsUser.display_name||wsUser.email);
+    $('ws-account-text').textContent=wsUser.email+' · Each teammate keeps their own plan; workspaces are shared, seats are not billed.';
+  }else{
+    $('ws-account-badge').textContent='Account';
+    $('ws-account-title').textContent='Sign in to use workspaces';
+    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google only for team workspaces, license recovery and saved sharing.';
+  }
+  $('ws-main').hidden=!wsUser;
+  $('ws-invite-pending').hidden=!wsPendingInvite;
+}
+function loadGoogleSignIn(){
+  if(!acct||!acct.isAccountEnabled()||wsUser)return;
+  function render(){
+    if(!window.google||!google.accounts||!google.accounts.id)return;
+    google.accounts.id.initialize({client_id:acct.CONFIG.googleClientId,callback:async function(resp){
+      try{
+        wsUser=await acct.loginWithIdToken(resp.credential);
+        renderAccount();wsStatus('Signed in.');
+        await acceptPendingInvite();
+        await loadWorkspaces();
+      }catch(e){wsStatus(wsErr(e));}
+    }});
+    google.accounts.id.renderButton($('google-signin'),{theme:'outline',size:'large',text:'signin_with',shape:'pill'});
+  }
+  if(window.google&&google.accounts){render();return;}
+  var sc=document.createElement('script');
+  sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.defer=true;
+  sc.onload=render;
+  sc.onerror=function(){wsStatus('Google sign-in could not load. Check your connection and refresh.');};
+  document.head.appendChild(sc);
+}
+async function acceptPendingInvite(){
+  if(!wsPendingInvite||!wsUser)return;
+  try{
+    var data=await acct.acceptInvite(wsPendingInvite);
+    wsPendingInvite='';renderAccount();
+    toast('Invite accepted — welcome to '+(data.workspace?data.workspace.name:'the workspace')+'.');
+    await loadWorkspaces(data.workspace&&data.workspace.id);
+  }catch(e){wsStatus(wsErr(e));}
+}
+async function loadWorkspaces(selectId){
+  if(!wsUser)return;
+  try{
+    var data=await acct.listWorkspaces();
+    wsList=data.workspaces||[];
+    $('nav-ws-count').textContent=String(wsList.length);
+    var sel=$('ws-select');sel.textContent='';
+    wsList.forEach(function(w){
+      var o=document.createElement('option');o.value=w.id;
+      o.textContent=w.name+' ('+w.role+', '+(w.member_count||1)+' members)';
+      sel.appendChild(o);
+    });
+    if(!wsList.length){
+      wsCurrent=null;wsMembers=[];wsItems=[];renderMembers([]);renderBoard();
+      wsStatus('Create your first workspace to start sharing with your team.');
+      return;
+    }
+    sel.value=selectId||(wsCurrent&&wsCurrent.id)||wsList[0].id;
+    await selectWorkspace(sel.value);
+  }catch(e){wsStatus(wsErr(e));}
+}
+async function selectWorkspace(id){
+  try{
+    var data=await acct.getWorkspace(id);
+    wsCurrent=data.workspace;wsMembers=data.members||[];
+    renderMembers(data.pending_invites||[]);
+    await loadItems();
+    var write=wsCanWrite(),admin=wsCanAdmin();
+    $('ws-item-share').disabled=!write;
+    $('ws-invite-send').disabled=!admin;
+    $('ws-invite-send').title=admin?'':'Admins and the owner can invite teammates.';
+    wsStatus('');
+  }catch(e){wsStatus(wsErr(e));}
+}
+function renderMembers(pending){
+  var box=$('ws-members');box.textContent='';
+  if(!wsMembers.length){var np=document.createElement('p');np.className='meta';np.textContent='No workspace selected yet.';box.appendChild(np);}
+  wsMembers.forEach(function(m){
+    var row=document.createElement('div');row.className='ws-member';
+    var left=document.createElement('div');
+    var name=document.createElement('strong');name.textContent=m.display_name||m.email;
+    var meta=document.createElement('div');meta.className='meta';meta.textContent=m.email;
+    left.append(name,meta);
+    var role=document.createElement('span');role.className='ws-role';role.textContent=m.role;
+    row.append(left,role);
+    if(wsCanAdmin()&&m.role!=='owner'&&(!wsUser||m.id!==wsUser.id)){
+      var rm=document.createElement('button');rm.className='secondary';rm.type='button';rm.textContent='Remove';
+      rm.addEventListener('click',async function(){
+        if(!window.confirm('Remove '+m.email+' from this workspace?'))return;
+        try{await acct.removeMember(wsCurrent.id,m.id);await selectWorkspace(wsCurrent.id);toast('Member removed.');}
+        catch(e){wsStatus(wsErr(e));}
+      });
+      row.appendChild(rm);
+    }
+    box.appendChild(row);
+  });
+  var assignee=$('ws-detail-assignee');
+  if(assignee){
+    var cur=assignee.value;assignee.textContent='';
+    var none=document.createElement('option');none.value='';none.textContent='Unassigned';assignee.appendChild(none);
+    wsMembers.forEach(function(m){
+      var o=document.createElement('option');o.value=m.id;o.textContent=m.display_name||m.email;assignee.appendChild(o);
+    });
+    assignee.value=cur;
+  }
+  var pend=$('ws-pending-invites');pend.textContent='';
+  (pending||[]).forEach(function(inv){
+    var row=document.createElement('div');row.className='ws-member';
+    var left=document.createElement('div');
+    var t=document.createElement('strong');t.textContent=inv.email_lower;
+    var meta=document.createElement('div');meta.className='meta';
+    meta.textContent='Pending '+inv.role+' invite · expires '+new Date(inv.expires_at).toLocaleDateString();
+    left.append(t,meta);
+    var revoke=document.createElement('button');revoke.className='secondary';revoke.type='button';revoke.textContent='Revoke';
+    revoke.addEventListener('click',async function(){
+      try{await acct.revokeInvite(wsCurrent.id,inv.id);await selectWorkspace(wsCurrent.id);toast('Invite revoked.');}
+      catch(e){wsStatus(wsErr(e));}
+    });
+    row.append(left,revoke);pend.appendChild(row);
+  });
+}
+async function loadItems(){
+  if(!wsCurrent)return;
+  var q=$('ws-search').value.trim();
+  var data=await acct.listWorkspaceItems(wsCurrent.id,q?{q:q}:null);
+  wsItems=data.items||[];renderBoard();
+}
+function memberName(id){
+  var m=wsMembers.filter(function(x){return x.id===id;})[0];
+  return m?(m.display_name||m.email):'';
+}
+function renderBoard(){
+  var board=$('ws-board');board.textContent='';
+  WS_STATUSES.forEach(function(pair){
+    var col=document.createElement('div');col.className='ws-col';
+    var h=document.createElement('h3');
+    var items=wsItems.filter(function(i){return i.status===pair[0];});
+    h.textContent=pair[1]+' · '+items.length;col.appendChild(h);
+    if(!items.length){
+      var empty=document.createElement('p');empty.className='meta';empty.textContent='Nothing here yet.';col.appendChild(empty);
+    }
+    items.forEach(function(item){
+      var card=document.createElement('button');card.type='button';card.className='ws-card';
+      var title=document.createElement('strong');title.textContent=item.title;card.appendChild(title);
+      var meta=document.createElement('div');meta.className='meta';
+      meta.textContent=[memberName(item.assignee_user_id)?'→ '+memberName(item.assignee_user_id):'',
+        new Date(item.updated_at).toLocaleDateString()].filter(Boolean).join(' · ');
+      card.appendChild(meta);
+      (item.labels||[]).forEach(function(l){
+        var tag=document.createElement('span');tag.className='ws-tag';tag.textContent=l;card.appendChild(tag);
+      });
+      card.addEventListener('click',function(){openWsItem(item);});
+      col.appendChild(card);
+    });
+    board.appendChild(col);
+  });
+}
+async function openWsItem(item){
+  wsSelected=item;
+  $('ws-detail').hidden=false;
+  $('ws-detail-title').textContent=item.title;
+  $('ws-detail-status').textContent=item.status.replace('_',' ');
+  $('ws-detail-meta').textContent=[
+    memberName(item.created_by)?'Shared by '+memberName(item.created_by):'',
+    item.external_url||''].filter(Boolean).join(' · ');
+  $('ws-detail-body').textContent=item.body||'(no summary)';
+  $('ws-detail-move').value=item.status;
+  $('ws-detail-assignee').value=item.assignee_user_id||'';
+  var write=wsCanWrite();
+  $('ws-detail-save').disabled=!write;
+  $('ws-comment-send').disabled=!write;
+  $('ws-detail-delete').disabled=!(write&&(item.created_by===(wsUser&&wsUser.id)||wsCanAdmin()));
+  await loadComments();
+  $('ws-detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function loadComments(){
+  var box=$('ws-comments');box.textContent='';
+  if(!wsCurrent||!wsSelected)return;
+  try{
+    var data=await acct.listItemComments(wsCurrent.id,wsSelected.id);
+    var comments=data.comments||[];
+    if(!comments.length){var nc=document.createElement('p');nc.className='meta';nc.textContent='No comments yet.';box.appendChild(nc);}
+    comments.forEach(function(c){
+      var div=document.createElement('div');div.className='ws-comment';
+      var who=document.createElement('strong');who.textContent=memberName(c.author_user_id)||'Teammate';
+      var body=document.createElement('p');body.textContent=c.body;
+      div.append(who,body);box.appendChild(div);
+    });
+  }catch(e){wsStatus(wsErr(e));}
+}
+$('ws-signout').addEventListener('click',async function(){
+  try{await acct.logout();}catch(e){}
+  wsUser=null;wsList=[];wsCurrent=null;wsMembers=[];wsItems=[];wsSelected=null;
+  $('nav-ws-count').textContent='0';$('ws-detail').hidden=true;
+  renderAccount();loadGoogleSignIn();wsStatus('Signed out.');
+});
+$('ws-create').addEventListener('click',async function(){
+  var name=$('ws-new-name').value.trim();
+  if(name.length<2){wsStatus('Give the workspace a name (2+ characters).');return;}
+  try{
+    var data=await acct.createWorkspace(name);
+    $('ws-new-name').value='';
+    await loadWorkspaces(data.workspace.id);
+    toast('Workspace created — invite your team.');
+  }catch(e){wsStatus(wsErr(e));}
+});
+$('ws-select').addEventListener('change',function(e){selectWorkspace(e.target.value);});
+$('ws-invite-send').addEventListener('click',async function(){
+  if(!wsCurrent)return;
+  var email=$('ws-invite-email').value.trim();
+  try{
+    var data=await acct.inviteToWorkspace(wsCurrent.id,email,$('ws-invite-role').value);
+    var link=acct.inviteLink(data.invite.token,location.origin);
+    $('ws-invite-link').value=link;
+    $('ws-invite-link-wrap').hidden=false;
+    $('ws-invite-copy').hidden=false;
+    $('ws-invite-email').value='';
+    await selectWorkspace(wsCurrent.id);
+    $('ws-invite-link').value=link;$('ws-invite-link-wrap').hidden=false;$('ws-invite-copy').hidden=false;
+    toast('Invite link ready — copy and send it to '+email+'.');
+  }catch(e){wsStatus(wsErr(e));}
+});
+$('ws-invite-copy').addEventListener('click',function(){
+  copyText($('ws-invite-link').value,$('ws-status'));
+});
+$('ws-item-fill').addEventListener('click',function(){
+  var md=combinedMarkdown();
+  if(!md){toast('Open a report on the Dashboard first.');return;}
+  var first=(md.match(/^#\s+(.+)$/m)||[])[1]||'BugPacket report';
+  $('ws-item-title').value=first.slice(0,200);
+  $('ws-item-body').value=md.slice(0,12000);
+  toast(md.length>12000?'Summary filled (trimmed to 12,000 characters).':'Summary filled from the open report.');
+});
+$('ws-item-share').addEventListener('click',async function(){
+  if(!wsCurrent)return;
+  var labels=$('ws-item-labels').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+  try{
+    await acct.shareToWorkspace(wsCurrent.id,{
+      title:$('ws-item-title').value.trim(),
+      body:$('ws-item-body').value.slice(0,12000),
+      external_url:$('ws-item-url').value.trim()||null,
+      labels:labels,kind:'report_summary'
+    });
+    $('ws-item-title').value='';$('ws-item-body').value='';$('ws-item-url').value='';$('ws-item-labels').value='';
+    await loadItems();toast('Shared to '+wsCurrent.name+'.');
+  }catch(e){wsStatus(wsErr(e));}
+});
+var wsSearchTimer=null;
+$('ws-search').addEventListener('input',function(){
+  clearTimeout(wsSearchTimer);
+  wsSearchTimer=setTimeout(function(){loadItems().catch(function(e){wsStatus(wsErr(e));});},250);
+});
+$('ws-refresh').addEventListener('click',function(){
+  if(wsCurrent)selectWorkspace(wsCurrent.id);
+});
+$('ws-detail-save').addEventListener('click',async function(){
+  if(!wsCurrent||!wsSelected)return;
+  try{
+    var data=await acct.updateWorkspaceItem(wsCurrent.id,wsSelected.id,{
+      status:$('ws-detail-move').value,
+      assignee_user_id:$('ws-detail-assignee').value||null
+    });
+    await loadItems();openWsItem(data.item);toast('Triage saved.');
+  }catch(e){wsStatus(wsErr(e));}
+});
+$('ws-detail-delete').addEventListener('click',async function(){
+  if(!wsCurrent||!wsSelected)return;
+  if(!window.confirm('Delete this shared item for the whole workspace?'))return;
+  try{
+    await acct.deleteWorkspaceItem(wsCurrent.id,wsSelected.id);
+    wsSelected=null;$('ws-detail').hidden=true;await loadItems();toast('Item deleted.');
+  }catch(e){wsStatus(wsErr(e));}
+});
+$('ws-comment-send').addEventListener('click',async function(){
+  if(!wsCurrent||!wsSelected)return;
+  var body=$('ws-comment-body').value.trim();
+  if(!body)return;
+  try{
+    await acct.commentOnItem(wsCurrent.id,wsSelected.id,body);
+    $('ws-comment-body').value='';await loadComments();
+  }catch(e){wsStatus(wsErr(e));}
+});
+function captureInviteHash(){
+  var m=/^#invite=([A-Za-z0-9_-]+)$/.exec(location.hash||'');
+  if(!m)return false;
+  wsPendingInvite=m[1];
+  try{history.replaceState({view:'workspace'},'','#view=workspace');}catch(e){}
+  return true;
+}
+async function initAccount(){
+  renderAccount();
+  if(!acct||!acct.isAccountEnabled())return;
+  try{wsUser=await acct.me();}catch(e){wsUser=null;}
+  renderAccount();
+  if(wsUser){await acceptPendingInvite();await loadWorkspaces();}
+  else loadGoogleSignIn();
+}
+
 /* ---------- hash / history sync ---------- */
 window.addEventListener('hashchange',function(){
+  if(captureInviteHash()){showView('workspace',true);renderAccount();acceptPendingInvite();return;}
   if(isShareHash()){showView('share',false);openShared('');return;}
   if(location.hash==='#sample'){openSampleReport();return;}
   var m=/^#view=([a-z-]+)$/.exec(location.hash||'');
@@ -838,7 +1295,9 @@ applySettings();
 renderProfile();
 render();
 var initial='dashboard';
-if(isShareHash()){
+if(captureInviteHash()){
+  initial='workspace';
+}else if(isShareHash()){
   initial='share';
 }else{
   var match=/^#view=([a-z-]+)$/.exec(location.hash||'');
@@ -851,6 +1310,7 @@ syncSidebar();
 showView(initial,false);
 if(isShareHash())openShared('');
 if(location.hash==='#sample')openSampleReport();
+initAccount();
 })();
 </script>
 </body>
