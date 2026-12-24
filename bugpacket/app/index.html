@@ -334,7 +334,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div id="drop" class="drop compact">
         <div>
           <strong>Drop your extension report here</strong>
-          <p class="meta">Put the report file from the BugPacket extension here (e.g. page-checks.json) to see detailed stats, combine reports, and copy or download them. Markdown, text or JSON · read only in this browser, never uploaded.</p>
+          <p class="meta">Put the report file from the BugPacket extension here (e.g. page-checks.json) to see detailed stats, combine reports, and copy or download them — or use <strong>Open in app</strong> in the extension popup to send it here directly. Markdown, text or JSON · read only in this browser, never uploaded.</p>
         </div>
         <label class="btn secondary">Choose files<input class="file-input" id="files-drop" type="file" multiple accept=".md,.txt,.json" aria-label="Choose report files to open"></label>
       </div>
@@ -717,6 +717,7 @@ var parts=[];
 var sharedMarkdown='';
 var sharedPayload=null;
 var recipientMode=false;
+var currentView='dashboard';
 var createdShareLink='';
 var createdShareFor='';
 var createdShareMode='';
@@ -769,9 +770,11 @@ sideToggle.addEventListener('click',function(){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeSidebar();}});
 
 function isShareHash(){return /#share=/.test(location.hash||'');}
+function isAppHash(){return /#app=/.test(location.hash||'');}
 function showView(name,focus,push){
   if(name==='account')name='plan-license';
   if(VIEWS.indexOf(name)<0)name='dashboard';
+  currentView=name;
   VIEWS.forEach(function(view){
     var panel=document.querySelector('[data-view-panel="'+view+'"]');
     if(panel)panel.hidden=view!==name;
@@ -782,7 +785,7 @@ function showView(name,focus,push){
     if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
   });
   if(settings.rememberView){try{localStorage.setItem(VIEW_KEY,name);}catch(e){}}
-  if(!isShareHash()&&location.hash!=='#sample'){
+  if(!isShareHash()&&!isAppHash()&&location.hash!=='#sample'){
     try{
       var target='#view='+name;
       if(push&&location.hash!==target)history.pushState({view:name},'',target);
@@ -1633,22 +1636,18 @@ function render(){
   renderDetails();
   renderDashboardHome(openedCount,sections,total);
 }
-async function addFiles(fileList,sourceView){
-  var files=Array.from(fileList||[]);
-  var added=0,rejected=[],addedParts=[];
+function addReportParts(newParts,sourceView,openedMessage){
+  var addedParts=[];
   var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
-  if(parts.length+files.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return;}
-  for(var i=0;i<files.length;i++){
-    var f=files[i];
-    if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
-    if(f.size>5000000||existingBytes+f.size>10000000){rejected.push(f.name+' (over 5 MB)');continue;}
-    var text;
-    try{text=await f.text();}catch(e){rejected.push(f.name+' (could not be read)');continue;}
-    if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
-    var part={name:f.name.slice(0,200),text:text,size:f.size};
-    parts.push(part);addedParts.push(part);existingBytes+=f.size;
-    added++;
-  }
+  var rejected=[];
+  if(parts.length+newParts.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return 0;}
+  newParts.forEach(function(part){
+    if(!/\.(md|txt|json)$/i.test(part.name)){rejected.push(part.name+' (use .md, .txt or .json)');return;}
+    if(part.size>5000000||existingBytes+part.size>10000000){rejected.push(part.name+' (over 5 MB)');return;}
+    if(!part.text.trim()){rejected.push(part.name+' (empty)');return;}
+    parts.push(part);addedParts.push(part);existingBytes+=part.size;
+  });
+  var added=addedParts.length;
   if(added){
     render();
     /* Land where the result actually is, and say so. A file for another
@@ -1661,7 +1660,7 @@ async function addFiles(fileList,sourceView){
       Object.keys(extractDetailsFromText(p.name,p.text)).forEach(function(v){newViews[v]=true;});
     });
     var views=Object.keys(newViews);
-    var openedMsg=added===1?'Report opened on this device.':added+' report files opened on this device.';
+    var openedMsg=openedMessage||(added===1?'Report opened on this device.':added+' report files opened on this device.');
     if(views.length===1&&sourceView&&sourceView!=='dashboard'&&views[0]!==sourceView){
       showView(views[0],false);
       toast(DETAIL_TITLES[views[0]]+' — moved to the '+VIEW_LABELS[views[0]]+' screen.');
@@ -1676,13 +1675,53 @@ async function addFiles(fileList,sourceView){
       toast(openedMsg);
     }else{
       showView('dashboard',false);
-      toast(sourceView&&sourceView!=='dashboard'?
+      toast(sourceView&&sourceView!=='dashboard'&&!openedMessage?
         (added===1?'Report opened — showing it on the Dashboard.':added+' report files opened — showing them on the Dashboard.'):
         openedMsg);
     }
   }
   if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
+  return added;
+}
+async function addFiles(fileList,sourceView){
+  var files=Array.from(fileList||[]);
+  var rejected=[],newParts=[];
+  if(parts.length+files.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return;}
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
+    if(f.size>5000000){rejected.push(f.name+' (over 5 MB)');continue;}
+    var text;
+    try{text=await f.text();}catch(e){rejected.push(f.name+' (could not be read)');continue;}
+    if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
+    newParts.push({name:f.name.slice(0,200),text:text,size:f.size});
+  }
+  var added=addReportParts(newParts,sourceView);
+  if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
   if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
+}
+/* Direct extension handoff (#app=...): the user's own report, opened
+   exactly like dropped files — detailed stats, combined report and
+   Share creation all work. Distinct from #share= recipient links:
+   no recipient view, nothing is uploaded, and the fragment is
+   cleared from the address bar once opened. */
+async function openAppReport(){
+  try{
+    var payload=await window.BugPacketShare.openApp(location.hash);
+    var files=(payload.files&&payload.files.length)?payload.files:
+      [{name:'evidence.md',text:payload.markdown}];
+    var newParts=files.map(function(f){
+      return{name:f.name,text:f.text,size:new Blob([f.text]).size};
+    });
+    var added=addReportParts(newParts,'dashboard',
+      'Report opened from the extension — detailed stats are ready.');
+    try{history.replaceState({view:currentView},'','#view='+currentView);}catch(e){}
+    if(!added)toast('That report could not be opened here. Save the evidence .zip in the extension and drop its files instead.',9000);
+  }catch(err){
+    try{history.replaceState({view:'dashboard'},'','#view=dashboard');}catch(e){}
+    showView('dashboard',false);
+    toast('That app link could not be opened — it may be incomplete. Use Open in app in the extension again, or drop the report files here.',9000);
+  }
 }
 ['files','files-drop'].forEach(function(id){
   $(id).addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
@@ -2303,6 +2342,7 @@ async function initAccount(){
 window.addEventListener('hashchange',function(){
   if(captureInviteHash()){showView('workspace',true);renderAccount();acceptPendingInvite();return;}
   if(isShareHash()){showView('share',false);openShared('');return;}
+  if(isAppHash()){openAppReport();return;}
   if(location.hash==='#sample'){openSampleReport();return;}
   var m=/^#view=([a-z-]+)$/.exec(location.hash||'');
   if(m)showView(m[1],false);
@@ -2328,6 +2368,7 @@ if(captureInviteHash()){
 syncSidebar();
 showView(initial,false);
 if(isShareHash())openShared('');
+if(isAppHash())openAppReport();
 if(location.hash==='#sample')openSampleReport();
 initAccount();
 })();

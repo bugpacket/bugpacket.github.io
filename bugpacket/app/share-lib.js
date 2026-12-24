@@ -27,8 +27,14 @@
   // Many chat/mail apps mangle very long URLs; stay well under common
   // limits and fail kindly instead of producing a broken link.
   const MAX_SHARE_URL_LENGTH = 12000;
+  // Direct extension -> app handoff opens in the user's own tab, so it
+  // can carry far more than a chat-safe share link. Still cap it: URL
+  // history is not a file store, and oversized reports fall back to
+  // the evidence .zip / file-drop path.
+  const MAX_APP_URL_LENGTH = 250000;
   const PBKDF2_ITERATIONS = 210000;
   const MAX_CIPHER_CHARS = 16000;
+  const MAX_APP_CIPHER_CHARS = 260000;
   const MAX_PLAIN_BYTES = 2000000;
 
   function b64urlEncode(bytes) {
@@ -64,8 +70,24 @@
     return { text, removed };
   }
 
+  function sanitizeFiles(files) {
+    if (!Array.isArray(files)) return { files: [], removed: 0 };
+    let removed = 0;
+    const out = [];
+    for (const file of files.slice(0, 20)) {
+      const name = String(file?.name || "").split(/[\/]/).pop().slice(0, 200);
+      if (!/\.(md|txt|json)$/i.test(name)) continue;
+      const stripped = stripEmbeddedImages(file?.text);
+      removed += stripped.removed;
+      if (!stripped.text.trim()) continue;
+      out.push({ name, text: stripped.text });
+    }
+    return { files: out, removed };
+  }
+
   function buildPayload(input) {
     const { text, removed } = stripEmbeddedImages(input?.markdown);
+    const extra = sanitizeFiles(input?.files);
     return {
       v: 1,
       kind: "bugpacket-report",
@@ -75,7 +97,8 @@
         ? Number(input.createdAt)
         : Date.now(),
       markdown: text,
-      imagesExcluded: removed,
+      files: extra.files,
+      imagesExcluded: removed + extra.removed,
     };
   }
 
@@ -102,7 +125,7 @@
       total += value.length;
       if (total > MAX_PLAIN_BYTES) {
         try { await reader.cancel(); } catch {}
-        throw new Error("share payload too large");
+        throw new Error("This report is too large for a share link. Use Copy report or Save as .zip instead — nothing was counted.");
       }
       chunks.push(value);
     }
@@ -129,10 +152,42 @@
   // -> { url, mode: "key"|"password", imagesExcluded, length }
   // Throws Error with code "share_too_large" when the report cannot fit.
   async function createShareUrl(input, baseUrl) {
+    return createFragmentUrl(input, baseUrl, {
+      fragment: "share",
+      maxLength: MAX_SHARE_URL_LENGTH,
+      tooLargeCode: "share_too_large",
+      emptyCode: "share_empty",
+      emptyMessage: "Nothing to share yet — record or check something first.",
+      tooLargeMessage: (length) =>
+        "This report is too large for a share link " +
+        `(${length.toLocaleString()} characters; limit ${MAX_SHARE_URL_LENGTH.toLocaleString()}). ` +
+        "Copy the report instead, or save the evidence .zip for the full packet with screenshots.",
+    });
+  }
+
+  // createAppUrl({ markdown, files?, title, sourceUrl, createdAt }, base?)
+  // Direct extension -> app handoff: same encrypted fragment encoding,
+  // distinct #app= fragment so the app treats it as the user's own
+  // report (opened like dropped files), not a recipient share view.
+  async function createAppUrl(input, baseUrl) {
+    return createFragmentUrl({ ...input, password: "" }, baseUrl, {
+      fragment: "app",
+      maxLength: MAX_APP_URL_LENGTH,
+      tooLargeCode: "app_too_large",
+      emptyCode: "app_empty",
+      emptyMessage: "Nothing to open in the app yet — record or check something first.",
+      tooLargeMessage: (length) =>
+        "This report is too large to open directly in the app " +
+        `(${length.toLocaleString()} characters; limit ${MAX_APP_URL_LENGTH.toLocaleString()}). ` +
+        "Save the evidence .zip instead, then drop its report files into the app — nothing was counted.",
+    });
+  }
+
+  async function createFragmentUrl(input, baseUrl, opts) {
     const payload = buildPayload(input);
-    if (!payload.markdown.trim()) {
-      const err = new Error("Nothing to share yet — record or check something first.");
-      err.code = "share_empty";
+    if (!payload.markdown.trim() && !payload.files.length) {
+      const err = new Error(opts.emptyMessage);
+      err.code = opts.emptyCode;
       throw err;
     }
     const plain = new TextEncoder().encode(JSON.stringify(payload));
@@ -160,22 +215,20 @@
     );
     const parts = ["1", mode, compFlag, saltPart, b64urlEncode(iv), b64urlEncode(cipher)];
     if (keyPart) parts.push(keyPart);
-    const url = `${baseUrl || SHARE_BASE_URL}#share=${parts.join(".")}`;
-    if (url.length > MAX_SHARE_URL_LENGTH) {
-      const err = new Error(
-        "This report is too large for a share link " +
-          `(${url.length.toLocaleString()} characters; limit ${MAX_SHARE_URL_LENGTH.toLocaleString()}). ` +
-          "Copy the report instead, or save the evidence .zip for the full packet with screenshots."
-      );
-      err.code = "share_too_large";
+    const url = `${baseUrl || SHARE_BASE_URL}#${opts.fragment}=${parts.join(".")}`;
+    if (url.length > opts.maxLength) {
+      const err = new Error(opts.tooLargeMessage(url.length));
+      err.code = opts.tooLargeCode;
       err.length = url.length;
       throw err;
     }
     return { url, mode: password ? "password" : "key", imagesExcluded: payload.imagesExcluded, length: url.length };
   }
 
-  function parseShareParts(hash) {
-    const match = String(hash || "").match(/#share=([A-Za-z0-9._-]+)/);
+  function parseFragmentParts(hash, fragment) {
+    const match = String(hash || "").match(
+      new RegExp("#" + fragment + "=([A-Za-z0-9._-]+)")
+    );
     if (!match) return null;
     const parts = match[1].split(".");
     if (parts[0] !== "1") return null;
@@ -185,13 +238,24 @@
     // v1 has fixed field sizes: 12-byte IV (16 b64url chars), 16-byte
     // salt (22), 32-byte key (43). Anything else is a damaged link,
     // not a variant to guess at — extra/missing parts included.
-    if (!ivPart || ivPart.length !== 16 || !cipherPart || cipherPart.length > MAX_CIPHER_CHARS) return null;
+    const maxCipher = fragment === "app" ? MAX_APP_CIPHER_CHARS : MAX_CIPHER_CHARS;
+    if (!ivPart || ivPart.length !== 16 || !cipherPart || cipherPart.length > maxCipher) return null;
     if (mode === "k") {
       if (parts.length !== 7 || saltPart !== "-" || !keyPart || keyPart.length !== 43) return null;
     } else {
       if (parts.length !== 6 || !saltPart || saltPart.length !== 22) return null;
     }
     return { mode, compressed: compFlag === "1", saltPart, ivPart, cipherPart, keyPart };
+  }
+
+  function parseShareParts(hash) {
+    return parseFragmentParts(hash, "share");
+  }
+
+  function parseAppParts(hash) {
+    const parts = parseFragmentParts(hash, "app");
+    // App handoff is key-mode only; password mode belongs to shares.
+    return parts && parts.mode === "k" ? parts : null;
   }
 
   function shareNeedsPassword(hash) {
@@ -203,11 +267,23 @@
     return !!parseShareParts(hash);
   }
 
+  function hasApp(hash) {
+    return !!parseAppParts(hash);
+  }
+
   // openShare(hash, password?) -> payload
   // Throws code "share_password_required" / "share_bad_password" /
   // "share_invalid" so the app page can prompt or explain.
   async function openShare(hash, password) {
-    const parts = parseShareParts(hash);
+    return openFragment(hash, password, "share");
+  }
+
+  async function openApp(hash) {
+    return openFragment(hash, "", "app");
+  }
+
+  async function openFragment(hash, password, fragment) {
+    const parts = fragment === "app" ? parseAppParts(hash) : parseShareParts(hash);
     if (!parts) {
       const err = new Error("This share link is incomplete or damaged.");
       err.code = "share_invalid";
@@ -277,6 +353,9 @@
       sourceUrl: /^https?:\/\//i.test(String(payload.sourceUrl || "")) ? String(payload.sourceUrl).slice(0, 500) : "",
       createdAt: Number.isFinite(Number(payload.createdAt)) ? Number(payload.createdAt) : null,
       markdown: payload.markdown,
+      files: sanitizeFiles(payload.files).files.filter(
+        (file) => file.text.length <= MAX_PLAIN_BYTES
+      ),
       imagesExcluded: Math.max(0, Math.min(10000, Math.floor(Number(payload.imagesExcluded) || 0))),
     };
   }
@@ -433,6 +512,7 @@
   return {
     SHARE_BASE_URL,
     MAX_SHARE_URL_LENGTH,
+    MAX_APP_URL_LENGTH,
     stripEmbeddedImages,
     escapeHtml,
     safeReportFilename,
@@ -440,9 +520,13 @@
     renderMarkdown,
     buildPayload,
     createShareUrl,
+    createAppUrl,
     parseShareParts,
+    parseAppParts,
     shareNeedsPassword,
     hasShare,
+    hasApp,
     openShare,
+    openApp,
   };
 });
