@@ -22,7 +22,13 @@
 - Records a bug in the user's signed-in tab after the user invokes it:
   screenshot (visible area, full page, or element), annotation and blur
   editor, console errors, failed network requests, and a step trail.
-- Produces a ready-to-paste Markdown bug report ("Copy report").
+- One click on "Check everything" runs accessibility, performance, SEO
+  and broken-link checks together (plus visual diff against a saved
+  baseline for the same site) and counts as a single advanced report.
+  "Open in app" is the primary path to detailed stats in the BugPacket
+  app; "Copy report" is the quick Markdown copy. Re-exporting the same
+  report (app, copy, share link, HTML, ZIP, tracker, agent) never
+  counts twice.
 - Captures and basic Markdown reports are free without a monthly
   limit. Advanced QA checks and sharing (including "Send to agent"
   through a local MCP bridge on 127.0.0.1) are included free up to
