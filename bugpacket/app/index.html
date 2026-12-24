@@ -164,6 +164,8 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
 .detail-head h2{margin:0}
 .detail-src{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px;word-break:break-word}
 .sample-note{border:1px dashed #a78bfa;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 16px}
+.sample-badge{display:inline-block;border:1.5px solid var(--violet);color:var(--violet-deep);background:var(--violet-soft);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:900;letter-spacing:.12em}
+html[data-theme="dark"] .sample-badge{color:#c4b5fd}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .pill.good,.pill.pass,.pill.ok{background:#dcfce7;color:#166534}
 .pill.needs-improvement,.pill.warn,.pill.redirect,.pill.unknown,.pill.placeholder{background:#fef3c7;color:#92400e}
@@ -1371,9 +1373,13 @@ function renderDetails(){
     }
     var head=el('div','detail-head');
     head.appendChild(el('h2',null,DETAIL_TITLES[view]));
-    var statePill=pill(isSample?'neutral':'ok');
-    statePill.textContent=isSample?'Sample preview':'Your result';
-    head.appendChild(statePill);
+    if(isSample){
+      head.appendChild(el('span','sample-badge','SAMPLE'));
+    }else{
+      var statePill=pill('ok');
+      statePill.textContent='Your result';
+      head.appendChild(statePill);
+    }
     box.appendChild(head);
     if(isSample){
       box.appendChild(el('p','sample-note','Sample data — open a result file above (or drop one on the Dashboard) and this section shows your real grades, counts and fixes instead.'));
