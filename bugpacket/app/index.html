@@ -372,7 +372,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <p class="sub">Turn a bug you can reproduce into evidence a developer can act on: annotated screenshot, destructive blur, console and network logs, reproduction steps, and page context from your real logged-in Chrome tab.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page where the bug happens and sign in as usual.</li><li>Open BugPacket and start evidence capture.</li><li>Reproduce the bug, annotate the screenshot, and blur anything private. Known secret patterns in logs and URLs are redacted automatically, but always check before sharing.</li><li>Copy the report, download the evidence bundle, or send it to your tracker or AI agent.</li></ol><a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
       </div>
     </section>
 
@@ -393,7 +393,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <p class="sub">Compare a saved baseline screenshot with the page now, locally in Chrome. Changed areas are highlighted so layout shifts, missing banners and styling regressions are easy to spot.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and choose <strong>Visual diff → Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Choose <strong>Compare now</strong> and review the changed percentage and regions.</li><li>Download the diff image or copy the visual-diff report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
       </div>
       <div class="detail" id="detail-visual-diff" data-detail="visual-diff" aria-live="polite"></div>
     </section>
@@ -415,7 +415,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <p class="sub">Check the page metadata search engines and social previews rely on: title, description, canonical URL, robots directives, headings, image alt coverage, Open Graph and structured data.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → SEO meta</strong>, or use <strong>Check everything</strong>.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Copy the result or attach it to the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label></div></section>
       </div>
       <div class="detail" id="detail-seo" data-detail="seo" aria-live="polite"></div>
     </section>
