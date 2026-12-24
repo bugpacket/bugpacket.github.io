@@ -233,6 +233,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 #view-share.recipient #share-guide .card p,#view-share.recipient #share-guide .card li{font-size:13px}
 #view-share.recipient #share-guide .grid{margin:14px 0;gap:12px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.big.nodata{color:#9aa3b2!important;font-weight:600}
 </style>
 </head>
 <body>
@@ -301,22 +302,22 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div class="dash-summary" aria-label="Key metrics">
         <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Issues found — open Accessibility">
           <span class="card-top"><span class="kicker">Issues found</span><span id="dash-issues-badge" hidden></span></span>
-          <strong class="big" id="dash-issues-count">NO DATA</strong>
+          <strong class="big nodata" id="dash-issues-count">NO DATA</strong>
           <p id="dash-issues-note">Open a report or use Open in app in the extension to see your issues.</p>
         </button>
         <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Accessibility — open Accessibility">
           <span class="card-top"><span class="kicker">Accessibility</span><span id="dash-a11y-badge" hidden></span></span>
-          <strong class="big" id="dash-a11y-count">NO DATA</strong>
+          <strong class="big nodata" id="dash-a11y-count">NO DATA</strong>
           <p id="dash-a11y-note">Run the accessibility check, then open the result here.</p>
         </button>
         <button class="dash-card" type="button" data-go-view="performance" aria-label="Performance — open Performance">
           <span class="card-top"><span class="kicker">Performance · LCP</span><span id="dash-perf-badge" hidden></span></span>
-          <strong class="big" id="dash-perf-value">NO DATA</strong>
+          <strong class="big nodata" id="dash-perf-value">NO DATA</strong>
           <p id="dash-perf-note">Run Check everything, then open the result here.</p>
         </button>
         <button class="dash-card" type="button" data-go-view="broken-links" aria-label="Broken links and SEO — open Broken Links">
           <span class="card-top"><span class="kicker">Broken links / SEO</span><span id="dash-links-badge" hidden></span></span>
-          <strong class="big" id="dash-links-count">NO DATA</strong>
+          <strong class="big nodata" id="dash-links-count">NO DATA</strong>
           <p id="dash-links-note">Run the page checks, then open the result here.</p>
         </button>
       </div>
@@ -1541,40 +1542,40 @@ function renderDashboardHome(openedCount,sections,total){
   if(links)parts2.push(['broken links',links.counts.broken]);
   if(perf)parts2.push(['performance',(perf.issues||[]).length]);
   if(parts2.length){
-    $('dash-issues-count').textContent=String(parts2.reduce(function(sum,x){return sum+x[1];},0));
+    $('dash-issues-count').textContent=String(parts2.reduce(function(sum,x){return sum+x[1];$('dash-issues-count').classList.remove('nodata');},0));
     $('dash-issues-note').textContent=parts2.map(function(x){return x[0]+' '+x[1];}).join(' · ')
       +(parts2.length<4?' · other checks not opened yet':'');
   }else{
-    $('dash-issues-count').textContent='NO DATA';
+    $('dash-issues-count').textContent='NO DATA';$('dash-issues-count').classList.add('nodata');
     $('dash-issues-note').textContent='Open a report or use Open in app in the extension to see your issues.';
   }
   setDashBadge('dash-issues-badge',parts2.length===4);
   if(a11y){
-    $('dash-a11y-count').textContent=String(a11y.counts.violationNodes);
+    $('dash-a11y-count').textContent=String(a11y.counts.violationNodes);$('dash-a11y-count').classList.remove('nodata');
     $('dash-a11y-note').textContent='violation element'+(a11y.counts.violationNodes===1?'':'s')+' · '+(a11y.counts.critical+a11y.counts.serious)+' critical + serious';
   }else{
-    $('dash-a11y-count').textContent='NO DATA';
+    $('dash-a11y-count').textContent='NO DATA';$('dash-a11y-count').classList.add('nodata');
     $('dash-a11y-note').textContent='Run the accessibility check, then open the result here.';
   }
   setDashBadge('dash-a11y-badge',!!a11y);
   if(perf){
     var lcp=(perf.metrics||[])[2]||{};
-    $('dash-perf-value').textContent=lcp.value||'n/a';
+    $('dash-perf-value').textContent=lcp.value||'n/a';$('dash-perf-value').classList.remove('nodata');
     $('dash-perf-note').textContent='Largest Contentful Paint'+(lcp.grade&&lcp.grade!=='unknown'?' · '+lcp.grade.replace(/-/g,' '):'');
   }else{
-    $('dash-perf-value').textContent='NO DATA';
+    $('dash-perf-value').textContent='NO DATA';$('dash-perf-value').classList.add('nodata');
     $('dash-perf-note').textContent='Run Check everything, then open the result here.';
   }
   setDashBadge('dash-perf-badge',!!perf);
   if(links){
-    $('dash-links-count').textContent=String(links.counts.broken);
+    $('dash-links-count').textContent=String(links.counts.broken);$('dash-links-count').classList.remove('nodata');
     $('dash-links-note').textContent='broken link'+(links.counts.broken===1?'':'s')
       +(seo?' · SEO '+seo.counts.fail+' fail, '+seo.counts.warn+' warning'+(seo.counts.warn===1?'':'s'):' · SEO not opened yet');
   }else if(seo){
-    $('dash-links-count').textContent=String(seo.counts.fail);
+    $('dash-links-count').textContent=String(seo.counts.fail);$('dash-links-count').classList.remove('nodata');
     $('dash-links-note').textContent='SEO failure'+(seo.counts.fail===1?'':'s')+', '+seo.counts.warn+' warning'+(seo.counts.warn===1?'':'s')+' · broken links not opened yet';
   }else{
-    $('dash-links-count').textContent='NO DATA';
+    $('dash-links-count').textContent='NO DATA';$('dash-links-count').classList.add('nodata');
     $('dash-links-note').textContent='Run the page checks, then open the result here.';
   }
   setDashBadge('dash-links-badge',!!(links&&seo));
