@@ -197,7 +197,9 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 @media(max-width:720px){.bar-row{grid-template-columns:1fr auto}.bar-track{grid-column:1/-1;order:3}.detail-table th,.detail-table td{padding:9px 10px}}
 /* ---- dashboard home ---- */
 .dash-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 6px;align-items:stretch}
-.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:132px;text-align:left;color:var(--ink);width:100%;font:inherit;cursor:pointer}
+.dash-card:hover{border-color:var(--violet)}
+.dash-card .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dash-card .kicker{margin:0}
 .dash-card strong.big{font-size:28px;line-height:1.15;letter-spacing:-.03em}
 .dash-card strong.big.name{font-size:19px;line-height:1.3;word-break:break-word}
@@ -296,35 +298,34 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="dashboard-title" tabindex="-1">Dashboard</h1>
       <p class="sub">Your BugPacket home — reports opened on this device and their inspection results, in one place. The Chrome extension is the companion that captures and inspects in your logged-in tab; nothing is uploaded unless you share it.</p>
 
-      <div class="dash-summary" aria-label="Summary">
-        <section class="dash-card" aria-label="Open reports">
-          <p class="kicker">Open reports</p>
-          <strong class="big" id="dash-open-count">0</strong>
-          <p id="dash-open-note">No report open yet on this device.</p>
-          <div class="actions"><label class="btn secondary">Open a report<input class="file-input" id="files" type="file" multiple accept=".md,.txt,.json" aria-label="Open report files"></label></div>
-        </section>
-        <section class="dash-card" aria-label="Inspection results">
-          <p class="kicker">Inspection results</p>
-          <strong class="big" id="dash-check-count">0</strong>
-          <div class="cat-chips" id="dash-cat-chips"></div>
-          <p id="dash-check-note">Run Check everything in the extension, then open the result here.</p>
-        </section>
-        <section class="dash-card" aria-label="Combined report">
-          <p class="kicker">Combined report</p>
-          <strong class="big name" id="dash-combined-title">Nothing open</strong>
-          <p id="dash-combined-note">Open report files and they combine into one Markdown report here.</p>
-        </section>
-        <section class="dash-card" aria-label="Detailed results">
-          <p class="kicker">Detailed results</p>
-          <strong class="big" id="dash-detail-count">0</strong>
-          <p id="dash-detail-note">Inspection screens show SAMPLE until you open a real result.</p>
-        </section>
+      <div class="dash-summary" aria-label="Key metrics">
+        <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Issues found — open Accessibility">
+          <span class="card-top"><span class="kicker">Issues found</span><span id="dash-issues-badge" hidden></span></span>
+          <strong class="big" id="dash-issues-count">NO DATA</strong>
+          <p id="dash-issues-note">Open a report or use Open in app in the extension to see your issues.</p>
+        </button>
+        <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Accessibility — open Accessibility">
+          <span class="card-top"><span class="kicker">Accessibility</span><span id="dash-a11y-badge" hidden></span></span>
+          <strong class="big" id="dash-a11y-count">NO DATA</strong>
+          <p id="dash-a11y-note">Run the accessibility check, then open the result here.</p>
+        </button>
+        <button class="dash-card" type="button" data-go-view="performance" aria-label="Performance — open Performance">
+          <span class="card-top"><span class="kicker">Performance · LCP</span><span id="dash-perf-badge" hidden></span></span>
+          <strong class="big" id="dash-perf-value">NO DATA</strong>
+          <p id="dash-perf-note">Run Check everything, then open the result here.</p>
+        </button>
+        <button class="dash-card" type="button" data-go-view="broken-links" aria-label="Broken links and SEO — open Broken Links">
+          <span class="card-top"><span class="kicker">Broken links / SEO</span><span id="dash-links-badge" hidden></span></span>
+          <strong class="big" id="dash-links-count">NO DATA</strong>
+          <p id="dash-links-note">Run the page checks, then open the result here.</p>
+        </button>
       </div>
 
       <div class="dash-section-head"><h2>Quick actions</h2><p>Page-check views show SAMPLE until you open a real result.</p></div>
       <div class="quick-grid" id="dash-quick" aria-label="Quick actions"></div>
 
       <div class="actions">
+        <label class="btn secondary">Open a report<input class="file-input" id="files" type="file" multiple accept=".md,.txt,.json" aria-label="Open report files"></label>
         <button id="sample-report" class="secondary" type="button">View sample report</button>
         <button id="copy" class="secondary" type="button" disabled>Copy combined report</button>
         <button id="download-html-dash" class="secondary" type="button" data-download-html disabled>Download HTML report</button>
@@ -340,7 +341,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </div>
       <div class="dash-section-head" id="dash-list-head" hidden><h2>Open on this device</h2><p id="dash-list-note"></p></div>
       <div id="list" aria-live="polite"></div>
-      <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section. It is counted in Open reports above.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
+      <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
         <h2>Get started</h2>
         <p>Install the extension, record &amp; capture, then open or copy your report.</p>
@@ -1525,27 +1526,58 @@ function fmtBytes(n){
   if(n>=1024)return Math.round(n/1024)+' KB';
   return n+' B';
 }
+function setDashBadge(id,hasData){
+  var b=$(id);if(!b)return;
+  b.hidden=!hasData;
+  if(hasData){b.className='pill ok';b.textContent='Your result';}
+}
 function renderDashboardHome(openedCount,sections,total){
   var details=currentDetails();
-  var checkViews=Object.keys(DETAIL_RENDERERS).filter(function(v){return details[v];});
-  var oc=$('dash-open-count');if(!oc)return;
-  oc.textContent=String(openedCount);
-  $('dash-open-note').textContent=openedCount?
-    (parts.length+' file'+(parts.length===1?'':'s')+' open locally'+(sharedPayload?' · 1 shared report':'')+' · '+fmtBytes(total)):
-    'No report open yet on this device.';
-  $('dash-check-count').textContent=String(checkViews.length);
-  var chips=$('dash-cat-chips');chips.textContent='';
-  ['Capture','Accessibility','Visual Diff','Performance','SEO','Broken Links'].forEach(function(cat){
-    var n=parts.filter(function(p){return classify(p)===cat;}).length;
-    var chip=el('span','cat-chip');chip.appendChild(el('span',null,cat));
-    var b=document.createElement('b');b.textContent=String(n);chip.appendChild(b);
-    chips.appendChild(chip);
-  });
-  $('dash-check-note').textContent=checkViews.length?
-    ('Detailed results ready: '+checkViews.map(function(v){return DETAIL_TITLES[v].replace(' result','');}).join(', ')+'.'):
-    'Run Check everything in the extension, then open the result here.';
-  var ct=$('dash-combined-title');if(ct){ct.textContent=parts.length?parts.length+' file'+(parts.length===1?'':'s')+' combined':'Nothing open';$('dash-combined-note').textContent=parts.length?'Copy or download the combined report below.':'Open report files and they combine into one Markdown report here.';}
-  var dc=$('dash-detail-count');if(dc){dc.textContent=String(checkViews.length);$('dash-detail-note').textContent=checkViews.length?('Ready: '+checkViews.map(function(v){return DETAIL_TITLES[v].replace(' result','');}).join(', ')+'.'):'Inspection screens show SAMPLE until you open a real result.';}
+  if(!$('dash-issues-count'))return;
+  var a11y=details.accessibility,perf=details.performance,seo=details.seo,links=details['broken-links'];
+  var parts2=[];
+  if(a11y)parts2.push(['Accessibility',a11y.counts.violationNodes]);
+  if(seo)parts2.push(['SEO',seo.counts.fail+seo.counts.warn]);
+  if(links)parts2.push(['broken links',links.counts.broken]);
+  if(perf)parts2.push(['performance',(perf.issues||[]).length]);
+  if(parts2.length){
+    $('dash-issues-count').textContent=String(parts2.reduce(function(sum,x){return sum+x[1];},0));
+    $('dash-issues-note').textContent=parts2.map(function(x){return x[0]+' '+x[1];}).join(' · ')
+      +(parts2.length<4?' · other checks not opened yet':'');
+  }else{
+    $('dash-issues-count').textContent='NO DATA';
+    $('dash-issues-note').textContent='Open a report or use Open in app in the extension to see your issues.';
+  }
+  setDashBadge('dash-issues-badge',parts2.length===4);
+  if(a11y){
+    $('dash-a11y-count').textContent=String(a11y.counts.violationNodes);
+    $('dash-a11y-note').textContent='violation element'+(a11y.counts.violationNodes===1?'':'s')+' · '+(a11y.counts.critical+a11y.counts.serious)+' critical + serious';
+  }else{
+    $('dash-a11y-count').textContent='NO DATA';
+    $('dash-a11y-note').textContent='Run the accessibility check, then open the result here.';
+  }
+  setDashBadge('dash-a11y-badge',!!a11y);
+  if(perf){
+    var lcp=(perf.metrics||[])[2]||{};
+    $('dash-perf-value').textContent=lcp.value||'n/a';
+    $('dash-perf-note').textContent='Largest Contentful Paint'+(lcp.grade&&lcp.grade!=='unknown'?' · '+lcp.grade.replace(/-/g,' '):'');
+  }else{
+    $('dash-perf-value').textContent='NO DATA';
+    $('dash-perf-note').textContent='Run Check everything, then open the result here.';
+  }
+  setDashBadge('dash-perf-badge',!!perf);
+  if(links){
+    $('dash-links-count').textContent=String(links.counts.broken);
+    $('dash-links-note').textContent='broken link'+(links.counts.broken===1?'':'s')
+      +(seo?' · SEO '+seo.counts.fail+' fail, '+seo.counts.warn+' warning'+(seo.counts.warn===1?'':'s'):' · SEO not opened yet');
+  }else if(seo){
+    $('dash-links-count').textContent=String(seo.counts.fail);
+    $('dash-links-note').textContent='SEO failure'+(seo.counts.fail===1?'':'s')+', '+seo.counts.warn+' warning'+(seo.counts.warn===1?'':'s')+' · broken links not opened yet';
+  }else{
+    $('dash-links-count').textContent='NO DATA';
+    $('dash-links-note').textContent='Run the page checks, then open the result here.';
+  }
+  setDashBadge('dash-links-badge',!!(links&&seo));
   if(wsUser){
     var pc=$('plan-current');if(pc)pc.textContent='Signed in as '+(wsUser.display_name||wsUser.email)+' — '+(wsUser.plan==='pro'?'Pro: advanced checks and sharing are unlimited.':'Free: unlimited captures, 15 advanced reports/month.');
     var pu=$('plan-upgrade');if(pu)pu.hidden=wsUser.plan==='pro';
@@ -2037,7 +2069,7 @@ function renderAccount(){
   }
   $('ws-main').hidden=!wsUser;
   $('ws-invite-pending').hidden=!wsPendingInvite;
-  if(typeof render==='function'&&document.getElementById('dash-open-count'))render();
+  if(typeof render==='function'&&document.getElementById('dash-issues-count'))render();
 }
 function loadGoogleSignIn(){
   if(!acct||!acct.isAccountEnabled()||wsUser)return;
