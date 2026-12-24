@@ -1,7 +1,4 @@
 <!doctype html>
-<!-- DRAFT: BugPacket landing redesigned in the Ondalume identity system.
-     Copy/facts carried over from ~/workspace/bugpacket-launch/landing/index.html.
-     Screenshots are referenced relatively from the existing landing folder for preview only. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -247,7 +244,7 @@
     .foot-base{
       margin-top:44px;padding-top:22px;border-top:1px solid #1e293b;
       display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-      font-size:13px;color:#64748b;
+      font-size:13px;color:#94a3b8;
     }
 
     @media(max-width:1020px){.steps{grid-template-columns:1fr 1fr}.pain-inner{grid-template-columns:1fr 1fr}}
@@ -320,6 +317,8 @@
     table{min-width:640px}
     th,td{padding:14px 16px}
   }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  .nav-signin{padding:10px 2px}
 </style>
 <!-- data-seo-geo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -458,7 +457,7 @@
       <a href="#privacy">Privacy</a>
       <a href="#compare">Compare</a>
       <a href="#pricing">Pricing</a>
-      <a class="nav-signin" href="app/">Sign in</a>
+      <a class="nav-signin" href="app/#view=workspace">Sign in</a>
       <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
     </nav>
   </div>
@@ -621,7 +620,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>What matters</th><th>BugPacket</th><th>Jam</th><th>Marker.io</th></tr></thead>
+          <thead><tr><th scope="col">What matters</th><th scope="col">BugPacket</th><th scope="col">Jam</th><th scope="col">Marker.io</th></tr></thead>
           <tbody>
             <tr><td>Where evidence lives</td><td class="ours">On your computer until you send it or explicitly share it to a workspace</td><td>Jam cloud</td><td>Marker.io cloud / tracker sync</td></tr>
             <tr><td>Console + network</td><td class="ours">Free unlimited captures · advanced checks/sharing 15/mo, unlimited in Pro</td><td>Included, Free tier limits apply</td><td>Higher-priced plans</td></tr>
@@ -658,7 +657,6 @@
             <li>Share link, offline HTML, Evidence ZIP, tracker issue &amp; AI-agent (MCP) send — within the 15</li>
             <li>BugPacket app home with Google sign-in — dashboard, team workspace, reports, sharing, profile, settings, plan</li>
           </ul>
-          <!-- TODO: replace href with the Chrome Web Store listing URL at launch. -->
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
         </article>
         <article class="price-card pro">
@@ -676,7 +674,7 @@
           <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Get BugPacket Pro</a>
         </article>
       </div>
-      <p class="price-note">Checkout by Polar, our merchant of record. Sign in with Google in the BugPacket app and Pro links to your account automatically — or paste the emailed license key instead.</p>
+      <p class="price-note">Checkout by Polar, our merchant of record. Sign in with Google in the <a href="app/" style="color:var(--violet);font-weight:600;text-decoration:underline">BugPacket app</a> and Pro links to your account automatically — or paste the emailed license key instead.</p>
     </div>
   </section>
 
@@ -692,7 +690,7 @@
         <details><summary>Do I need an account?</summary><p>Not to capture — capture starts with no signup. Sign in with Google in the BugPacket app when you want the app home for reports, profile, settings and plan, plus a team workspace to share and triage together. Each person keeps their own plan; there is no per-seat billing. An account is never a gate in front of capture.</p></details>
         <details><summary>Can it capture staging or customer accounts?</summary><p>Yes — that's the point. It runs in your signed-in tab after you invoke it. Review and redact before sharing.</p></details>
         <details><summary>Does it record passwords or form values?</summary><p>Never. Steps store element descriptors, not typed text. Network bodies and headers aren't recorded either.</p></details>
-        <details><summary>What counts toward the 15 free advanced reports?</summary><p>Captures and basic Markdown reports never count. Advanced checks and sharing are free up to 15/month — Check everything counts as one; a share link, HTML report, ZIP, tracker issue or AI-agent send counts as one each. Pro is unlimited.</p></details>
+        <details><summary>What counts toward the 15 free advanced reports?</summary><p>Captures and basic Markdown reports never count. Advanced checks and sharing are free up to 15/month — Check everything counts as one; a share link, HTML report, ZIP, tracker issue or AI-agent send counts as one each. Sharing to a team workspace does not count toward the 15. Pro is unlimited.</p></details>
         <details><summary>How does Pro payment work?</summary><p>Polar handles checkout (monthly or yearly). Sign in with Google in the BugPacket app and Pro links to your account automatically. As an alternative, paste the emailed license key into BugPacket (up to 3 devices). Only the account or key check is sent for validation — never evidence.</p></details>
         <details><summary>Can a cloud agent read my evidence?</summary><p>Not from your disk. Paste the Markdown, file the tracker issue, or upload the bundle. Or copy a share link: the text report rides encrypted in the link's #fragment (never sent to our server), but anyone with the full link can open it. You can also download a self-contained HTML report from the BugPacket app and attach it anywhere — it opens offline, contains no scripts, and includes the text report only.</p></details>
         <details><summary>Can I send reports to Slack or GitLab?</summary><p>Yes, without connecting an account or token. Copy the Markdown from the extension or BugPacket app and paste it into Slack or a new GitLab issue. Attach the offline HTML report or Evidence ZIP when the full packet matters. Direct prefilled issue creation for GitHub, Linear and Jira is included in the 15 free advanced reports/month and unlimited in Pro.</p></details>
@@ -734,7 +732,7 @@
           Ondalume
         </div>
         <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
-        <p style="margin-top:18px"><a href="https://postyourstartup.com/startup/bugpacket?ref=badge" target="_blank"><img src="https://postyourstartup.com/api/badge/bugpacket?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a></p>
+        <p style="margin-top:18px"><a href="https://postyourstartup.com/startup/bugpacket?ref=badge" target="_blank" rel="noopener"><img src="https://postyourstartup.com/api/badge/bugpacket?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a></p>
       </div>
       <div class="foot-col">
         <h4>BugPacket</h4>
@@ -747,8 +745,7 @@
         <h4>Company</h4>
         <a href="/">About Ondalume</a>
         <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
-        <a href="mailto:support@ondalume.com">Support</a>
-        <a href="mailto:support@ondalume.com">support@ondalume.com</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
       </div>
     </div>
     <div class="foot-base">
