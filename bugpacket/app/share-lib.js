@@ -14,8 +14,11 @@
 // - Without a server a link cannot expire or be revoked. Treat it like
 //   sending the report itself. A server-backed expiring link is a
 //   possible future Pro feature, not something this link pretends to be.
-// - Screenshots/images are never embedded (URLs are far too small);
-//   use the evidence .zip bundle for images.
+// - Screenshots/images are never embedded in share links (URLs are
+//   far too small); use the evidence .zip bundle for images. The
+//   direct #app= handoff may carry the accessibility highlight
+//   screenshot (compressed, size-capped) so it is visible in the app
+//   without an automatic download.
 (function (root, factory) {
   const api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -36,6 +39,7 @@
   const MAX_CIPHER_CHARS = 16000;
   const MAX_APP_CIPHER_CHARS = 260000;
   const MAX_PLAIN_BYTES = 2000000;
+  const MAX_APP_IMAGE_CHARS = 220000;
 
   function b64urlEncode(bytes) {
     let bin = "";
@@ -85,9 +89,39 @@
     return { files: out, removed };
   }
 
-  function buildPayload(input) {
+  // App-handoff images only (never share links): a small allowlist of
+  // kinds and raster data URLs, hard-capped so a crafted payload
+  // cannot smuggle arbitrary/oversized content into the app page.
+  function sanitizeImages(images) {
+    if (!Array.isArray(images)) return { images: [], removed: 0 };
+    let removed = 0;
+    const out = [];
+    let total = 0;
+    for (const image of images.slice(0, 3)) {
+      const kind = String(image?.kind || "");
+      const dataUrl = String(image?.dataUrl || "");
+      const name = String(image?.name || "image.png").split(/[\\/]/).pop().slice(0, 200);
+      if (
+        kind !== "accessibility-highlight" ||
+        !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(dataUrl) ||
+        dataUrl.length > MAX_APP_IMAGE_CHARS ||
+        total + dataUrl.length > MAX_APP_IMAGE_CHARS
+      ) {
+        removed++;
+        continue;
+      }
+      total += dataUrl.length;
+      out.push({ name, kind, dataUrl });
+    }
+    return { images: out, removed };
+  }
+
+  function buildPayload(input, opts) {
     const { text, removed } = stripEmbeddedImages(input?.markdown);
     const extra = sanitizeFiles(input?.files);
+    const images = opts?.allowImages
+      ? sanitizeImages(input?.images)
+      : { images: [], removed: Array.isArray(input?.images) ? input.images.length : 0 };
     return {
       v: 1,
       kind: "bugpacket-report",
@@ -98,7 +132,8 @@
         : Date.now(),
       markdown: text,
       files: extra.files,
-      imagesExcluded: removed + extra.removed,
+      images: images.images,
+      imagesExcluded: removed + extra.removed + images.removed,
     };
   }
 
@@ -172,6 +207,7 @@
   async function createAppUrl(input, baseUrl) {
     return createFragmentUrl({ ...input, password: "" }, baseUrl, {
       fragment: "app",
+      allowImages: true,
       maxLength: MAX_APP_URL_LENGTH,
       tooLargeCode: "app_too_large",
       emptyCode: "app_empty",
@@ -184,7 +220,7 @@
   }
 
   async function createFragmentUrl(input, baseUrl, opts) {
-    const payload = buildPayload(input);
+    const payload = buildPayload(input, { allowImages: !!opts.allowImages });
     if (!payload.markdown.trim() && !payload.files.length) {
       const err = new Error(opts.emptyMessage);
       err.code = opts.emptyCode;
@@ -222,7 +258,7 @@
       err.length = url.length;
       throw err;
     }
-    return { url, mode: password ? "password" : "key", imagesExcluded: payload.imagesExcluded, length: url.length };
+    return { url, mode: password ? "password" : "key", imagesExcluded: payload.imagesExcluded, imagesIncluded: payload.images.length, length: url.length };
   }
 
   function parseFragmentParts(hash, fragment) {
@@ -356,6 +392,8 @@
       files: sanitizeFiles(payload.files).files.filter(
         (file) => file.text.length <= MAX_PLAIN_BYTES
       ),
+      // Images ride only on the direct app handoff, never share links.
+      images: fragment === "app" ? sanitizeImages(payload.images).images : [],
       imagesExcluded: Math.max(0, Math.min(10000, Math.floor(Number(payload.imagesExcluded) || 0))),
     };
   }
@@ -514,6 +552,8 @@
     MAX_SHARE_URL_LENGTH,
     MAX_APP_URL_LENGTH,
     stripEmbeddedImages,
+    sanitizeImages,
+    MAX_APP_IMAGE_CHARS,
     escapeHtml,
     safeReportFilename,
     standaloneHtmlReport,

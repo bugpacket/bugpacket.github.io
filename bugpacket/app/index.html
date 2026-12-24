@@ -192,6 +192,9 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 .bar-row{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;gap:12px;align-items:center;font-size:13px;margin:8px 0}
 .bar-track{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--violet-deep),var(--violet));border-radius:999px}
+.detail-figure{margin:0 0 18px}
+.detail-figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.detail-figure figcaption{color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
 .region-map{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;aspect-ratio:16/10;margin:0 0 18px;overflow:hidden}
 .region-box{position:absolute;border:2px solid #e11d8f;background:rgba(225,29,143,.18);border-radius:4px;min-width:6px;min-height:6px}
 @media(max-width:720px){.bar-row{grid-template-columns:1fr auto}.bar-track{grid-column:1/-1;order:3}.detail-table th,.detail-table td{padding:9px 10px}}
@@ -390,7 +393,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and tap <strong>Check everything</strong> — accessibility runs with performance, SEO and broken links as one advanced report.</li><li>Review the highlighted issues and suggested fixes.</li><li>Tap <strong>Open in app</strong> to see the detailed result here; Copy report still includes it in the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard. As a fallback, choose <strong>accessibility.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose accessibility result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the detailed result — highlight screenshot, impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard. As a fallback, choose <strong>accessibility.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json,image/png,image/jpeg" data-file-picker aria-label="Choose accessibility result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-accessibility" data-detail="accessibility" aria-live="polite"></div>
     </section>
@@ -716,6 +719,7 @@ var PROFILE_KEY='bugpacket.app.profile.v1';
 var VIEW_KEY='bugpacket.app.view.v1';
 var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','seo','broken-links','share','workspace','settings','profile','plan-license','support'];
 var parts=[];
+var detailImages={}; /* e.g. accessibility highlight screenshot from Open in app */
 var sharedMarkdown='';
 var sharedPayload=null;
 var recipientMode=false;
@@ -1354,6 +1358,20 @@ function renderLinksDetail(box,d){
 }
 function renderA11yDetail(box,d){
   var c=d.counts;
+  var shot=detailImages['accessibility-highlight'];
+  if(shot&&d.source!=='sample'){
+    var fig=el('figure','detail-figure');
+    var img=document.createElement('img');
+    img.src=shot.dataUrl;
+    img.alt='Screenshot of the checked page with accessibility violation elements outlined in red';
+    img.loading='lazy';
+    var cap=el('figcaption',null,'Violation elements outlined in red (visible area at check time). ');
+    var dl=el('a',null,'Download image');
+    dl.href=shot.dataUrl;dl.setAttribute('download',shot.name||'accessibility-highlight.png');
+    cap.appendChild(dl);
+    fig.append(img,cap);
+    box.appendChild(fig);
+  }
   box.appendChild(statGrid([
     {label:'violation elements',value:String(c.violationNodes)},
     {label:'rules violated',value:String(c.violationRules)},
@@ -1750,6 +1768,21 @@ async function addFiles(fileList,sourceView){
   if(parts.length+files.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return;}
   for(var i=0;i<files.length;i++){
     var f=files[i];
+    if(/^image\/(png|jpeg|webp)$/i.test(f.type||'')||/\.(png|jpe?g|webp)$/i.test(f.name)){
+      if(f.size>5000000){rejected.push(f.name+' (over 5 MB)');continue;}
+      try{
+        var dataUrl=await new Promise(function(resolve,reject){
+          var reader=new FileReader();
+          reader.onload=function(){resolve(reader.result);};
+          reader.onerror=reject;
+          reader.readAsDataURL(f);
+        });
+        detailImages['accessibility-highlight']={name:f.name.slice(0,200),kind:'accessibility-highlight',dataUrl:dataUrl};
+        renderDetails();showView('accessibility',false);
+        toast('Highlight screenshot added to the Accessibility screen.');
+      }catch(e){rejected.push(f.name+' (could not be read)');}
+      continue;
+    }
     if(!/\.(md|txt|json)$/i.test(f.name)){rejected.push(f.name+' (use .md, .txt or .json)');continue;}
     if(f.size>5000000){rejected.push(f.name+' (over 5 MB)');continue;}
     var text;
@@ -1757,9 +1790,9 @@ async function addFiles(fileList,sourceView){
     if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
     newParts.push({name:f.name.slice(0,200),text:text,size:f.size});
   }
-  var added=addReportParts(newParts,sourceView);
+  var added=newParts.length?addReportParts(newParts,sourceView):0;
   if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
-  if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
+  if(!added&&!newParts.length&&!rejected.length&&!detailImages['accessibility-highlight'])toast('Choose a BugPacket .md, .txt or .json file.');
 }
 /* Direct extension handoff (#app=...): the user's own report, opened
    exactly like dropped files — detailed stats, combined report and
@@ -1774,8 +1807,12 @@ async function openAppReport(){
     var newParts=files.map(function(f){
       return{name:f.name,text:f.text,size:new Blob([f.text]).size};
     });
+    (payload.images||[]).forEach(function(image){
+      if(image&&image.kind&&image.dataUrl)detailImages[image.kind]=image;
+    });
     var added=addReportParts(newParts,'dashboard',
-      'Report opened from the extension — detailed stats are ready.');
+      'Report opened from the extension — detailed stats are ready.'+
+      (detailImages['accessibility-highlight']?' The accessibility highlight screenshot is on the Accessibility screen.':''));
     try{history.replaceState({view:currentView},'','#view='+currentView);}catch(e){}
     if(!added)toast('That report could not be opened here. Save the evidence .zip in the extension and drop its files instead.',9000);
   }catch(err){
