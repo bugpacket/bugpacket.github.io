@@ -157,6 +157,37 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
 .nav-account button{min-height:38px;padding:8px 14px;font-size:13px}
 @media(max-width:860px){.nav-account{margin:8px 0 0;padding:12px 4px 4px;border-left:0;border-top:1px solid var(--line);justify-content:space-between}}
 .text-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:650}
+/* ---- inspection detail results ---- */
+.detail{margin:24px 0}
+.detail-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.detail-head h2{margin:0}
+.detail-src{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px;word-break:break-word}
+.sample-note{border:1px dashed #a78bfa;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:0 0 16px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.good,.pill.pass,.pill.ok{background:#dcfce7;color:#166534}
+.pill.needs-improvement,.pill.warn,.pill.redirect,.pill.unknown,.pill.placeholder{background:#fef3c7;color:#92400e}
+.pill.poor,.pill.fail,.pill.broken,.pill.critical,.pill.serious{background:#fee2e2;color:#991b1b}
+.pill.moderate{background:#ffedd5;color:#9a3412}
+.pill.minor,.pill.skipped,.pill.neutral{background:var(--soft);color:var(--muted)}
+html[data-theme="dark"] .pill.good,html[data-theme="dark"] .pill.pass,html[data-theme="dark"] .pill.ok{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .pill.needs-improvement,html[data-theme="dark"] .pill.warn,html[data-theme="dark"] .pill.redirect,html[data-theme="dark"] .pill.unknown,html[data-theme="dark"] .pill.placeholder{background:#451a03;color:#fde68a}
+html[data-theme="dark"] .pill.poor,html[data-theme="dark"] .pill.fail,html[data-theme="dark"] .pill.broken,html[data-theme="dark"] .pill.critical,html[data-theme="dark"] .pill.serious{background:#450a0a;color:#fecaca}
+html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
+.detail-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 18px}
+.detail-table th,.detail-table td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;vertical-align:top;word-break:break-word}
+.detail-table th{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--soft)}
+.detail-table tr:last-child td{border-bottom:0}
+.check-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.check-list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
+.check-list .row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.check-list code,.detail code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:12px;word-break:break-all}
+.check-list .sub-line{color:var(--muted);margin-top:6px}
+.bar-row{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;gap:12px;align-items:center;font-size:13px;margin:8px 0}
+.bar-track{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--violet-deep),var(--violet));border-radius:999px}
+.region-map{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;aspect-ratio:16/10;margin:0 0 18px;overflow:hidden}
+.region-box{position:absolute;border:2px solid #e11d8f;background:rgba(225,29,143,.18);border-radius:4px;min-width:6px;min-height:6px}
+@media(max-width:720px){.bar-row{grid-template-columns:1fr auto}.bar-track{grid-column:1/-1;order:3}.detail-table th,.detail-table td{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -280,8 +311,9 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
       <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and choose <strong>Accessibility → Check this page</strong>, or use <strong>Check everything</strong>.</li><li>Review the highlighted issues and suggested fixes.</li><li>Copy the accessibility report or include it in the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>accessibility.md</strong> or <strong>accessibility.json</strong> on the Dashboard to combine it with capture evidence, then copy or share the combined report.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>accessibility.json</strong> (or .md) and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
+      <div class="detail" id="detail-accessibility" data-detail="accessibility" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-visual-diff" data-view-panel="visual-diff" aria-labelledby="visual-diff-title" hidden>
@@ -290,8 +322,9 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
       <p class="sub">Compare a saved baseline screenshot with the page now, locally in Chrome. Changed areas are highlighted so layout shifts, missing banners and styling regressions are easy to spot.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and choose <strong>Visual diff → Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Choose <strong>Compare now</strong> and review the changed percentage and regions.</li><li>Download the diff image or copy the visual-diff report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>visual-diff.md</strong> or <strong>visual-diff.json</strong> on the Dashboard. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
       </div>
+      <div class="detail" id="detail-visual-diff" data-detail="visual-diff" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-performance" data-view-panel="performance" aria-labelledby="performance-title" hidden>
@@ -300,8 +333,9 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
       <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the packet for your developer or AI agent.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine performance results with the rest of the evidence.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the detailed metrics, grades, resource weight and issues appear below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
+      <div class="detail" id="detail-performance" data-detail="performance" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-seo" data-view-panel="seo" aria-labelledby="seo-title" hidden>
@@ -310,8 +344,9 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
       <p class="sub">Check the page metadata search engines and social previews rely on: title, description, canonical URL, robots directives, headings, image alt coverage, Open Graph and structured data.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → SEO meta</strong>, or use <strong>Check everything</strong>.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Copy the result or attach it to the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard, then copy the combined report for whoever maintains the page.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard</button></div></section>
       </div>
+      <div class="detail" id="detail-seo" data-detail="seo" aria-live="polite"></div>
     </section>
 
     <section class="view" id="view-broken-links" data-view-panel="broken-links" aria-labelledby="broken-links-title" hidden>
@@ -320,8 +355,9 @@ input[type="email"]{width:100%;padding:11px 14px;border:1px solid var(--line);bo
       <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
       <div class="grid two">
         <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>page-checks.md</strong> or <strong>page-checks.json</strong> on the Dashboard to combine link results with capture and other checks.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the broken/redirect/unknown breakdown with each link appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input type="file" multiple accept=".md,.txt,.json" hidden data-file-picker></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
+      <div class="detail" id="detail-broken-links" data-detail="broken-links" aria-live="polite"></div>
     </section>
 
     <!-- Share -->
@@ -748,6 +784,603 @@ $('profile-clear').addEventListener('click',function(){
   renderProfile();
 });
 
+/* ---------- inspection detail results ----------
+   Result files opened anywhere in the app are also parsed here so each
+   inspection view shows the real numbers, not just the guide. JSON is
+   the primary source (extension result kinds); Markdown sections are
+   parsed as a fallback. Everything from a file is rendered with
+   textContent only — never as raw HTML. */
+/* detail-parse:start */
+var DETAIL_KINDS={
+  'bugpacket-accessibility':'accessibility',
+  'bugpacket-visual-diff':'visual-diff',
+  'bugpacket-performance':'performance',
+  'bugpacket-seo':'seo',
+  'bugpacket-links':'broken-links'
+};
+var DETAIL_FIXES={
+  accessibility:['Fix critical/serious violations first — they block real users.','Add labels to form controls and alt text to informative images.','Check color contrast of text against its background (WCAG AA).'],
+  performance:['Shrink or defer the largest resources to improve LCP.','Reserve space for images/ads to reduce layout shift (CLS).','Split long JavaScript tasks so the page stays responsive.'],
+  seo:['Give the page a unique title (30–60 chars) and meta description.','Use exactly one h1 and keep heading levels in order.','Add Open Graph tags so shared links show a proper preview.'],
+  'broken-links':['Update or remove broken links; check redirects land on live pages.','Fix in-page anchors that point to missing sections.'],
+  'visual-diff':['Review the highlighted regions — confirm each change was intended.','Re-save the baseline once the new design is approved.']
+};
+function dStr(v,max){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,max||300);}
+function dNum(v){return typeof v==='number'&&isFinite(v)?v:null;}
+function dArr(v,max){return Array.isArray(v)?v.slice(0,max||100):[];}
+function dBytes(b){if(b==null)return'n/a';if(b>=1048576)return(b/1048576).toFixed(2)+' MB';if(b>=1024)return Math.round(b/1024)+' KB';return b+' B';}
+function dMs(v){return v==null?'n/a':Math.round(v)+' ms';}
+function dWhen(ts){var n=dNum(ts);if(!n)return'';try{return new Date(n).toLocaleString();}catch(e){return'';}}
+
+function normalizeDetail(view,r,source,format){
+  if(!r||typeof r!=='object')return null;
+  var base={view:view,source:source,format:format,title:dStr(r.title,200),url:dStr(r.url,500),capturedAt:dNum(r.capturedAt),fixes:[]};
+  if(view==='performance'){
+    var m=r.metrics||{},g=r.grades||{},res=r.resources||{},lt=r.longTasks||{};
+    base.metrics=[
+      {label:'TTFB',value:dMs(dNum(m.ttfbMs)),grade:dStr(g.ttfb,30)||'unknown'},
+      {label:'First Contentful Paint',value:dMs(dNum(m.firstContentfulPaintMs)),grade:dStr(g.fcp,30)||'unknown'},
+      {label:'Largest Contentful Paint',value:dMs(dNum(m.largestContentfulPaintMs)),grade:dStr(g.lcp,30)||'unknown'},
+      {label:'Cumulative Layout Shift',value:m.cumulativeLayoutShift==null?'n/a':String(m.cumulativeLayoutShift),grade:dStr(g.cls,30)||'unknown'},
+      {label:'DOMContentLoaded',value:dMs(dNum(m.domContentLoadedMs)),grade:''},
+      {label:'Load event',value:dMs(dNum(m.loadEventMs)),grade:''}
+    ];
+    base.stats=[
+      {label:'resources transferred',value:String(dNum(res.count)||0)+' · '+dBytes(dNum(res.transferSizeBytes))},
+      {label:'long tasks (>50 ms)',value:String(dNum(lt.count)||0)+' · total '+dMs(dNum(lt.totalMs))+' · max '+dMs(dNum(lt.maxMs))},
+      {label:'DOM nodes',value:m.domNodes==null?'n/a':String(m.domNodes)},
+      {label:'JS heap used',value:dBytes(dNum(m.jsHeapUsedBytes))},
+      {label:'document transfer',value:dBytes(dNum(m.transferSizeBytes))}
+    ];
+    base.issues=dArr(r.issues,30).map(function(i){return dStr(i,300);}).filter(Boolean);
+    base.byType=Object.keys(res.byType||{}).slice(0,12).map(function(k){
+      var v=res.byType[k]||{};return{type:dStr(k,40),count:dNum(v.count)||0,bytes:dNum(v.transferSizeBytes)||0};
+    }).sort(function(a,b){return b.bytes-a.bytes;});
+    base.largest=dArr(res.largest,10).map(function(x){
+      return{name:dStr(x&&x.name,200),type:dStr(x&&x.type,40),bytes:dNum(x&&x.transferSizeBytes)||0,durationMs:dNum(x&&x.durationMs)};
+    });
+    if(base.issues.length)base.fixes=DETAIL_FIXES.performance.slice();
+  }else if(view==='seo'){
+    var c=r.counts||{};
+    base.counts={pass:dNum(c.pass)||0,warn:dNum(c.warn)||0,fail:dNum(c.fail)||0};
+    base.checks=dArr(r.checks,60).map(function(x){
+      var st=['pass','warn','fail'].indexOf(x&&x.status)>=0?x.status:'warn';
+      return{id:dStr(x&&x.id,60),status:st,detail:dStr(x&&x.detail,400)};
+    });
+    var f=r.fields||{};
+    base.stats=[
+      {label:'title characters',value:String(base.title.length)},
+      {label:'meta description',value:f.metaDescription?String(dStr(f.metaDescription,400).length)+' chars':'missing'},
+      {label:'h1 count',value:f.h1Count==null?'n/a':String(f.h1Count)},
+      {label:'images missing alt',value:(f.imagesMissingAlt==null?'n/a':f.imagesMissingAlt)+' / '+(f.imageCount==null?'n/a':f.imageCount)},
+      {label:'canonical',value:dStr(f.canonical,200)||'none'},
+      {label:'lang',value:dStr(f.lang,20)||'missing'}
+    ];
+    if(base.counts.warn||base.counts.fail)base.fixes=DETAIL_FIXES.seo.slice();
+  }else if(view==='broken-links'){
+    var lc=r.counts||{};
+    base.counts={total:dNum(lc.total)||0,checked:dNum(lc.checked)||0,ok:dNum(lc.ok)||0,redirect:dNum(lc.redirect)||0,broken:dNum(lc.broken)||0,unknown:dNum(lc.unknown)||0,placeholder:dNum(lc.placeholder)||0,skipped:dNum(lc.skipped)||0};
+    base.truncated=!!r.truncated;
+    base.links=dArr(r.links,200).map(function(x){
+      var res2=['ok','redirect','broken','unknown','placeholder','skipped'].indexOf(x&&x.result)>=0?x.result:'unknown';
+      return{href:dStr(x&&x.href,500),text:dStr(x&&x.text,120),status:dNum(x&&x.status),finalUrl:dStr(x&&x.finalUrl,500),error:dStr(x&&x.error,120),result:res2};
+    });
+    if(base.counts.broken)base.fixes=DETAIL_FIXES['broken-links'].slice();
+  }else if(view==='accessibility'){
+    var ac=r.counts||{},bi=ac.byImpact||{};
+    base.engine=dStr(r.engine,60);
+    base.viewport=(r.viewport&&dNum(r.viewport.width))?Math.round(r.viewport.width)+'×'+Math.round(r.viewport.height):'';
+    base.counts={violationRules:dNum(ac.violationRules)||0,violationNodes:dNum(ac.violationNodes)||0,
+      critical:dNum(bi.critical)||0,serious:dNum(bi.serious)||0,moderate:dNum(bi.moderate)||0,minor:dNum(bi.minor)||0,
+      incompleteRules:dNum(ac.incompleteRules)||0,incompleteNodes:dNum(ac.incompleteNodes)||0,passes:dNum(ac.passes)||0};
+    var mapRule=function(x){
+      return{id:dStr(x&&x.id,80),impact:['critical','serious','moderate','minor'].indexOf(x&&x.impact)>=0?x.impact:'minor',
+        help:dStr(x&&(x.help||x.description||x.id),300),description:dStr(x&&x.description,400),
+        helpUrl:/^https:\/\//.test(String(x&&x.helpUrl||''))?dStr(x.helpUrl,300):'',
+        tags:dArr(x&&x.tags,10).map(function(t){return dStr(t,40);}),
+        nodeCount:dNum(x&&x.nodeCount)||0,truncatedNodes:dNum(x&&x.truncatedNodes)||0,
+        nodes:dArr(x&&x.nodes,10).map(function(n){
+          return{target:dStr(n&&n.target,300),html:dStr(n&&n.html,300),
+            fix:dStr(n&&(n.failureSummary||(n.messages&&n.messages[0])),500)};
+        })};
+    };
+    base.violations=dArr(r.violations,50).map(mapRule);
+    base.incomplete=dArr(r.incomplete,50).map(mapRule);
+    if(base.counts.violationNodes)base.fixes=DETAIL_FIXES.accessibility.slice();
+  }else if(view==='visual-diff'){
+    base.before={title:dStr(r.beforeTitle,200),url:dStr(r.beforeUrl,500),at:dNum(r.beforeAt)};
+    base.after={title:dStr(r.afterTitle,200),url:dStr(r.afterUrl,500),at:dNum(r.afterAt)};
+    base.title=base.after.title;base.url=base.after.url;base.capturedAt=base.after.at;
+    base.changedPercent=dStr(r.changedPercent,20)||(dNum(r.changedRatio)!=null?(Math.round(r.changedRatio*1000)/10)+'%':'n/a');
+    base.changedPixels=dNum(r.changedPixels)||0;
+    base.totalPixels=dNum(r.totalPixels)||0;
+    base.sizeChanged=!!r.sizeChanged;
+    base.threshold=dNum(r.threshold);
+    base.beforeSize=(r.beforeSize&&dNum(r.beforeSize.width))?Math.round(r.beforeSize.width)+'×'+Math.round(r.beforeSize.height):'n/a';
+    base.afterSize=(r.afterSize&&dNum(r.afterSize.width))?Math.round(r.afterSize.width)+'×'+Math.round(r.afterSize.height):'n/a';
+    base.viewport=(r.viewport&&dNum(r.viewport.width))?Math.round(r.viewport.width)+'×'+Math.round(r.viewport.height):'';
+    base.regions=dArr(r.regions,30).map(function(x){
+      return{x:dNum(x&&x.x)||0,y:dNum(x&&x.y)||0,width:dNum(x&&x.width)||0,height:dNum(x&&x.height)||0,
+        leftPct:dNum(x&&x.leftPct),topPct:dNum(x&&x.topPct),widthPct:dNum(x&&x.widthPct),heightPct:dNum(x&&x.heightPct),
+        changedPixels:dNum(x&&x.changedPixels)||0};
+    });
+    if(base.changedPixels)base.fixes=DETAIL_FIXES['visual-diff'].slice();
+  }else return null;
+  return base;
+}
+
+function collectJsonDetails(node,source,out,depth){
+  if(!node||typeof node!=='object'||depth>6)return;
+  if(Array.isArray(node)){node.slice(0,50).forEach(function(n){collectJsonDetails(n,source,out,depth+1);});return;}
+  var view=DETAIL_KINDS[node.kind];
+  if(view){
+    var d=normalizeDetail(view,node,source,'JSON');
+    if(d)out[view]=d;
+    return;
+  }
+  if(node.kind==='bugpacket-page-checks'&&node.sections){
+    ['performance','seo','links'].forEach(function(k){
+      if(node.sections[k])collectJsonDetails(node.sections[k],source,out,depth+1);
+    });
+    return;
+  }
+  ['accessibility','visualDiff','pageChecks','sections','result','data'].forEach(function(k){
+    if(node[k]&&typeof node[k]==='object')collectJsonDetails(node[k],source,out,depth+1);
+  });
+}
+
+/* Markdown fallback: split into ## sections and pull the structured
+   lines the extension writes (tables, checklists, rule headings). */
+function mdSections(text){
+  var sections=[],current=null;
+  String(text||'').split(/\r?\n/).forEach(function(line){
+    var h=line.match(/^##\s+(.+)$/);
+    if(h){current={heading:h[1].trim(),lines:[]};sections.push(current);}
+    else if(current)current.lines.push(line);
+  });
+  return sections;
+}
+function mdMeta(lines){
+  var meta={title:'',url:''};
+  lines.forEach(function(line){
+    var p=line.match(/^- \*\*Page:\*\*\s*(.+)$/);if(p)meta.title=dStr(p[1],200);
+    var u=line.match(/^- \*\*URL:\*\*\s*(.+)$/);if(u)meta.url=dStr(u[1],500);
+  });
+  return meta;
+}
+function parseMarkdownDetails(text,source){
+  var out={};
+  mdSections(text).forEach(function(sec){
+    var h=sec.heading.toLowerCase(),lines=sec.lines,meta=mdMeta(lines);
+    if(/performance check/.test(h)){
+      var metrics=[],issues=[],largest=[],inIssues=false,inLargest=false,stats=[];
+      lines.forEach(function(line){
+        if(/^### Issues/.test(line)){inIssues=true;inLargest=false;return;}
+        if(/^### Largest resources/.test(line)){inLargest=true;inIssues=false;return;}
+        if(/^###/.test(line)){inIssues=inLargest=false;return;}
+        var row=line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|$/);
+        if(row&&row[1]!=='Metric'&&!/^-+$/.test(row[1])){
+          if(/resources|long tasks|dom nodes/i.test(row[1]))stats.push({label:row[1].toLowerCase(),value:row[2]});
+          else metrics.push({label:row[1],value:row[2],grade:row[3]||''});
+          return;
+        }
+        var li=line.match(/^- (.+)$/);
+        if(li&&inIssues)issues.push(dStr(li[1],300));
+        if(li&&inLargest)largest.push({name:dStr(li[1],260),type:'',bytes:null,durationMs:null});
+      });
+      out.performance={view:'performance',source:source,format:'Markdown',title:meta.title,url:meta.url,capturedAt:null,
+        metrics:metrics,stats:stats,issues:issues,byType:[],largest:largest,
+        fixes:issues.length?DETAIL_FIXES.performance.slice():[]};
+    }else if(/seo meta check/.test(h)){
+      var checks=[],counts={pass:0,warn:0,fail:0};
+      lines.forEach(function(line){
+        var m=line.match(/^- (✅|⚠️|❌)\s*\*\*(.+?)\*\*\s*—\s*(.+)$/);
+        if(m){var st=m[1]==='✅'?'pass':m[1]==='❌'?'fail':'warn';counts[st]++;checks.push({id:dStr(m[2],60),status:st,detail:dStr(m[3],400)});}
+      });
+      out.seo={view:'seo',source:source,format:'Markdown',title:meta.title,url:meta.url,capturedAt:null,
+        counts:counts,checks:checks,stats:[],fixes:(counts.warn||counts.fail)?DETAIL_FIXES.seo.slice():[]};
+    }else if(/broken-link check/.test(h)){
+      var counts2={total:0,checked:0,ok:0,redirect:0,broken:0,unknown:0,placeholder:0,skipped:0},links=[],mode='';
+      lines.forEach(function(line){
+        var r=line.match(/(\d+) checked of (\d+).*?(\d+) ok, (\d+) redirect, (\d+) broken, (\d+) unknown, (\d+) placeholder, (\d+) skipped/);
+        if(r)counts2={checked:+r[1],total:+r[2],ok:+r[3],redirect:+r[4],broken:+r[5],unknown:+r[6],placeholder:+r[7],skipped:+r[8]};
+        if(/^### Broken/.test(line))mode='broken';
+        else if(/^### Could not verify/.test(line))mode='unknown';
+        else if(/^###/.test(line))mode='';
+        var li=line.match(/^- (.+)$/);
+        if(li&&mode)links.push({href:dStr(li[1],500),text:'',status:null,finalUrl:'',error:'',result:mode});
+      });
+      out['broken-links']={view:'broken-links',source:source,format:'Markdown',title:meta.title,url:meta.url,capturedAt:null,
+        counts:counts2,links:links,truncated:/Only the first 50/.test(lines.join('\n')),
+        fixes:counts2.broken?DETAIL_FIXES['broken-links'].slice():[]};
+    }else if(/accessibility check/.test(h)){
+      var violations=[],incomplete=[],mode2='violations',current=null;
+      var resultLine=lines.filter(function(l){return /^- \*\*Result:\*\*/.test(l);})[0]||'';
+      var totalNodes=(resultLine.match(/(\d+) violations?/)||[])[1];
+      lines.forEach(function(line){
+        if(/^### Violations/.test(line)){mode2='violations';return;}
+        if(/^### Needs manual review/.test(line)){mode2='incomplete';current=null;return;}
+        var rh=line.match(/^#### \[(critical|serious|moderate|minor)\] (.+?) \(`(.+?)`, (\d+) elements?\)/);
+        if(rh){current={impact:rh[1],help:dStr(rh[2],300),id:dStr(rh[3],80),nodeCount:+rh[4],description:'',helpUrl:'',tags:[],truncatedNodes:0,nodes:[]};
+          (mode2==='incomplete'?incomplete:violations).push(current);return;}
+        if(current){
+          var tgt=line.match(/^- `(.+)`$/);
+          if(tgt){current.nodes.push({target:dStr(tgt[1],300),html:'',fix:''});return;}
+          var html=line.match(/^\s+- HTML: `(.+)`$/);
+          if(html&&current.nodes.length)current.nodes[current.nodes.length-1].html=dStr(html[1],300);
+          var fix=line.match(/^\s+- Fix: (.+)$/);
+          if(fix&&current.nodes.length)current.nodes[current.nodes.length-1].fix=dStr(fix[1],500);
+          var help=line.match(/^- Rule help: (https:\/\/\S+)$/);
+          if(help)current.helpUrl=dStr(help[1],300);
+        }
+      });
+      var byImpact={critical:0,serious:0,moderate:0,minor:0};
+      violations.forEach(function(v){byImpact[v.impact]+=v.nodeCount;});
+      out.accessibility={view:'accessibility',source:source,format:'Markdown',title:meta.title,url:meta.url,capturedAt:null,engine:'',viewport:'',
+        counts:{violationRules:violations.length,violationNodes:totalNodes?+totalNodes:violations.reduce(function(s,v){return s+v.nodeCount;},0),
+          critical:byImpact.critical,serious:byImpact.serious,moderate:byImpact.moderate,minor:byImpact.minor,
+          incompleteRules:incomplete.length,incompleteNodes:incomplete.reduce(function(s,v){return s+v.nodeCount;},0),passes:0},
+        violations:violations,incomplete:incomplete,
+        fixes:violations.length?DETAIL_FIXES.accessibility.slice():[]};
+    }else if(/visual diff/.test(h)){
+      var regions=[],changedPercent='n/a',sizeLine='',methodLine='';
+      var before={title:'',url:'',at:null},after={title:'',url:'',at:null};
+      lines.forEach(function(line){
+        var b=line.match(/^- \*\*Before:\*\* (.+?) — (\S+)/);if(b)before={title:dStr(b[1],200),url:dStr(b[2],500),at:null};
+        var a=line.match(/^- \*\*After:\*\* (.+?) — (\S+)/);if(a)after={title:dStr(a[1],200),url:dStr(a[2],500),at:null};
+        var s=line.match(/^- \*\*Size:\*\* (.+)$/);if(s)sizeLine=dStr(s[1],200);
+        var res=line.match(/^- \*\*Result:\*\* (.+)$/);
+        if(res){var pct=res[1].match(/([\d.]+%|<0\.1%)/);if(pct)changedPercent=pct[1];}
+        var mth=line.match(/tolerance (\d+)\/255/);if(mth)methodLine=mth[1];
+        var rg=line.match(/^\d+\. x=(\d+), y=(\d+), (\d+)×(\d+)px \(left ([\d.]+)%, top ([\d.]+)%, w ([\d.]+)%, h ([\d.]+)%\)/);
+        if(rg)regions.push({x:+rg[1],y:+rg[2],width:+rg[3],height:+rg[4],leftPct:+rg[5],topPct:+rg[6],widthPct:+rg[7],heightPct:+rg[8],changedPixels:0});
+      });
+      out['visual-diff']={view:'visual-diff',source:source,format:'Markdown',title:after.title,url:after.url,capturedAt:null,
+        before:before,after:after,changedPercent:changedPercent,changedPixels:changedPercent==='0%'?0:1,totalPixels:0,
+        sizeChanged:/changed/.test(sizeLine),threshold:methodLine?+methodLine:null,
+        beforeSize:sizeLine.split('→')[0]?dStr(sizeLine.split('→')[0],60):'n/a',
+        afterSize:sizeLine.split('→')[1]?dStr(sizeLine.split('→')[1],60):'n/a',viewport:'',regions:regions,
+        fixes:changedPercent!=='0%'?DETAIL_FIXES['visual-diff'].slice():[]};
+    }
+  });
+  return out;
+}
+
+function extractDetailsFromText(name,text){
+  var out={};
+  var trimmed=String(text||'').trim();
+  if(/\.json$/i.test(name||'')||trimmed.charAt(0)==='{'){
+    try{collectJsonDetails(JSON.parse(trimmed),name,out,0);}catch(e){/* fall through to markdown */}
+  }
+  if(!Object.keys(out).length){
+    var md=parseMarkdownDetails(text,name);
+    Object.keys(md).forEach(function(k){out[k]=md[k];});
+  }
+  return out;
+}
+
+/* Sample data shown (clearly labelled) until a real result is opened,
+   so each inspection view demonstrates the detail it will display. */
+var DETAIL_SAMPLES={
+  performance:{kind:'bugpacket-performance',title:'Sample checkout page',url:'https://example.com/checkout',capturedAt:Date.now(),
+    metrics:{ttfbMs:420,firstContentfulPaintMs:1250,largestContentfulPaintMs:2860,cumulativeLayoutShift:0.14,domContentLoadedMs:1610,loadEventMs:2430,transferSizeBytes:48200,domNodes:1840,jsHeapUsedBytes:24117248},
+    grades:{ttfb:'good',fcp:'good',lcp:'needs-improvement',cls:'needs-improvement'},
+    resources:{count:64,transferSizeBytes:1932736,byType:{script:{count:18,transferSize:912000},image:{count:22,transferSize:640000},stylesheet:{count:6,transferSize:148000},font:{count:4,transferSize:112000},other:{count:14,transferSize:120736}},
+      largest:[{name:'https://example.com/app.bundle.js',type:'script',transferSize:486000,duration:612},{name:'https://example.com/hero.jpg',type:'image',transferSize:312000,duration:388}]},
+    longTasks:{count:6,totalMs:842,maxMs:264},
+    issues:['LCP 2860ms needs improvement (>2500ms)','CLS 0.14 needs improvement (>0.1)','6 long tasks (>50ms) totalling 842ms may block interaction']},
+  seo:{kind:'bugpacket-seo',title:'Sample — Checkout',url:'https://example.com/checkout',capturedAt:Date.now(),
+    counts:{pass:9,warn:3,fail:1},
+    checks:[
+      {id:'title',status:'pass',detail:'Title 18 chars: "Sample — Checkout"'},
+      {id:'meta-description',status:'fail',detail:'Missing meta description'},
+      {id:'canonical',status:'pass',detail:'Canonical: https://example.com/checkout'},
+      {id:'viewport',status:'pass',detail:'Viewport meta present'},
+      {id:'h1',status:'warn',detail:'2 <h1> elements (aim for 1)'},
+      {id:'image-alt',status:'warn',detail:'3/14 images missing alt text'},
+      {id:'open-graph',status:'warn',detail:'Open Graph incomplete (2/3: title, description, image)'},
+      {id:'structured-data',status:'pass',detail:'1 JSON-LD block(s)'}],
+    fields:{metaDescription:'',canonical:'https://example.com/checkout',robots:'',lang:'en',h1Count:2,imageCount:14,imagesMissingAlt:3}},
+  'broken-links':{kind:'bugpacket-links',title:'Sample checkout page',url:'https://example.com/checkout',capturedAt:Date.now(),truncated:false,
+    counts:{total:42,checked:42,ok:36,redirect:2,broken:2,unknown:1,placeholder:1,skipped:0},
+    links:[
+      {href:'https://example.com/old-promo',text:'Spring promo',status:404,finalUrl:'',error:'',result:'broken'},
+      {href:'https://example.com/help#refunds',text:'Refund policy',status:null,finalUrl:'',error:'',result:'broken'},
+      {href:'http://example.com/pricing',text:'Pricing',status:301,finalUrl:'https://example.com/pricing',error:'',result:'redirect'},
+      {href:'https://partner.example.net/offer',text:'Partner offer',status:null,finalUrl:'',error:'CORS blocked',result:'unknown'}]},
+  accessibility:{kind:'bugpacket-accessibility',engine:'axe-core 4.10.3',title:'Sample checkout page',url:'https://example.com/checkout',
+    viewport:{width:1440,height:900},capturedAt:Date.now(),
+    counts:{violationRules:3,violationNodes:7,byImpact:{critical:1,serious:3,moderate:2,minor:1},incompleteRules:1,incompleteNodes:2,passes:41},
+    violations:[
+      {id:'button-name',impact:'critical',help:'Buttons must have discernible text',description:'Ensures buttons have discernible text',helpUrl:'https://dequeuniversity.com/rules/axe/4.10/button-name',tags:['wcag2a','wcag412'],nodeCount:1,truncatedNodes:0,
+        nodes:[{target:'#pay-button',html:'<button id="pay-button"></button>',failureSummary:'Fix: Element does not have inner text that is visible to screen readers'}]},
+      {id:'color-contrast',impact:'serious',help:'Elements must meet minimum color contrast ratio thresholds',description:'',helpUrl:'',tags:['wcag2aa'],nodeCount:3,truncatedNodes:0,
+        nodes:[{target:'.hint-text',html:'<p class="hint-text">Card number</p>',failureSummary:'Fix: Element has insufficient color contrast of 3.1:1'}]},
+      {id:'image-alt',impact:'moderate',help:'Images must have alternate text',description:'',helpUrl:'',tags:['wcag2a'],nodeCount:2,truncatedNodes:0,
+        nodes:[{target:'img.promo',html:'<img class="promo" src="<redacted-url>">',failureSummary:'Fix: Element does not have an alt attribute'}]}],
+    incomplete:[
+      {id:'color-contrast',impact:'serious',help:'Elements must meet minimum color contrast ratio thresholds',description:'',helpUrl:'',tags:[],nodeCount:2,truncatedNodes:0,nodes:[]}]},
+  'visual-diff':{kind:'bugpacket-visual-diff',beforeTitle:'Sample checkout page',beforeUrl:'https://example.com/checkout',beforeAt:Date.now()-86400000,
+    afterTitle:'Sample checkout page',afterUrl:'https://example.com/checkout',afterAt:Date.now(),
+    viewport:{width:1440,height:900},width:1440,height:900,sizeChanged:false,
+    beforeSize:{width:1440,height:900},afterSize:{width:1440,height:900},
+    totalPixels:1296000,changedPixels:48210,changedRatio:0.0372,threshold:16,changedPercent:'3.7%',
+    regions:[
+      {x:120,y:96,width:520,height:180,leftPct:8.3,topPct:10.7,widthPct:36.1,heightPct:20,changedPixels:30120},
+      {x:980,y:640,width:300,height:120,leftPct:68.1,topPct:71.1,widthPct:20.8,heightPct:13.3,changedPixels:12040}]}
+};
+/* detail-parse:end */
+if(typeof window!=='undefined')window.BugPacketAppDetail={extractDetailsFromText:extractDetailsFromText,parseMarkdownDetails:parseMarkdownDetails,normalizeDetail:normalizeDetail,samples:DETAIL_SAMPLES};
+
+function el(tag,className,text){
+  var node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!=null)node.textContent=text;
+  return node;
+}
+function pill(status){
+  var label={'needs-improvement':'needs improvement'}[status]||status;
+  return el('span','pill '+String(status||'neutral').replace(/[^a-z-]/g,''),label);
+}
+function statGrid(stats){
+  var grid=el('div','stats');
+  stats.forEach(function(s){
+    var card=el('div','stat');
+    card.append(el('strong',null,s.value),el('span',null,s.label));
+    grid.appendChild(card);
+  });
+  return grid;
+}
+function detailTable(headers,rows){
+  var table=el('table','detail-table');
+  var thead=el('thead'),tr=el('tr');
+  headers.forEach(function(h){tr.appendChild(el('th',null,h));});
+  thead.appendChild(tr);table.appendChild(thead);
+  var tbody=el('tbody');
+  rows.forEach(function(cells){
+    var row=el('tr');
+    cells.forEach(function(c){
+      var td=el('td');
+      if(c&&typeof c==='object'&&c.nodeType)td.appendChild(c);
+      else td.textContent=c==null?'':String(c);
+      row.appendChild(td);
+    });
+    tbody.appendChild(row);
+  });
+  table.appendChild(tbody);
+  return table;
+}
+function fixesCard(d){
+  if(!d.fixes||!d.fixes.length)return null;
+  var card=el('section','card');
+  card.appendChild(el('h2',null,'Suggested fixes'));
+  var ul=el('ul');
+  d.fixes.forEach(function(f){ul.appendChild(el('li',null,f));});
+  card.appendChild(ul);
+  return card;
+}
+function issuesCard(title,items){
+  var card=el('section','card');
+  card.appendChild(el('h2',null,title));
+  if(items.length){
+    var ul=el('ul');
+    items.forEach(function(i){ul.appendChild(el('li',null,i));});
+    card.appendChild(ul);
+  }else card.appendChild(el('p',null,'No issues over the built-in thresholds in this result.'));
+  return card;
+}
+
+function renderPerformanceDetail(box,d){
+  box.appendChild(statGrid([
+    {label:'LCP grade',value:(d.metrics[2]||{}).value||'n/a'},
+    {label:'layout shift (CLS)',value:(d.metrics[3]||{}).value||'n/a'},
+    {label:'resources',value:(d.stats[0]||{}).value||'n/a'},
+    {label:'issues found',value:String(d.issues.length)}
+  ]));
+  box.appendChild(el('h2',null,'Metrics from this load'));
+  box.appendChild(detailTable(['Metric','Value','Grade'],d.metrics.map(function(m){
+    return[m.label,m.value,m.grade?pill(m.grade):'—'];
+  })));
+  if(d.stats.length)box.appendChild(detailTable(['Detail','Value'],d.stats.map(function(s){return[s.label,s.value];})));
+  box.appendChild(issuesCard('Issues',d.issues));
+  if(d.byType&&d.byType.length){
+    var card=el('section','card');if(card.style)card.style.marginTop='18px';
+    card.appendChild(el('h2',null,'Resource weight by type'));
+    var max=Math.max.apply(null,d.byType.map(function(t){return t.bytes;}).concat([1]));
+    d.byType.forEach(function(t){
+      var row=el('div','bar-row');
+      row.appendChild(el('span',null,t.type+' · '+t.count));
+      var track=el('div','bar-track'),fill=el('div','bar-fill');
+      if(fill.style)fill.style.width=Math.max(2,Math.round(t.bytes/max*100))+'%';
+      track.appendChild(fill);row.appendChild(track);
+      row.appendChild(el('span',null,dBytes(t.bytes)));
+      card.appendChild(row);
+    });
+    box.appendChild(card);
+  }
+  if(d.largest&&d.largest.length){
+    box.appendChild(el('h2',null,'Largest resources'));
+    box.appendChild(detailTable(['Resource','Type','Size','Duration'],d.largest.map(function(x){
+      return[x.name,x.type||'—',x.bytes==null?'—':dBytes(x.bytes),x.durationMs==null?'—':dMs(x.durationMs)];
+    })));
+  }
+}
+function renderSeoDetail(box,d){
+  box.appendChild(statGrid([
+    {label:'checks passed',value:String(d.counts.pass)},
+    {label:'warnings',value:String(d.counts.warn)},
+    {label:'failures',value:String(d.counts.fail)},
+    {label:'checks run',value:String(d.checks.length)}
+  ]));
+  box.appendChild(el('h2',null,'Check by check'));
+  var list=el('ul','check-list');
+  d.checks.forEach(function(c){
+    var li=el('li'),row=el('div','row');
+    row.append(pill(c.status),el('strong',null,c.id));
+    li.append(row,el('div','sub-line',c.detail));
+    list.appendChild(li);
+  });
+  box.appendChild(list);
+  if(d.stats&&d.stats.length)box.appendChild(detailTable(['Field','Value'],d.stats.map(function(s){return[s.label,s.value];})));
+}
+function renderLinksDetail(box,d){
+  var c=d.counts;
+  box.appendChild(statGrid([
+    {label:'links checked',value:c.checked+' / '+c.total},
+    {label:'broken',value:String(c.broken)},
+    {label:'redirects',value:String(c.redirect)},
+    {label:'could not verify',value:String(c.unknown)}
+  ]));
+  box.appendChild(detailTable(['Result','Count'],[
+    [pill('ok'),String(c.ok)],[pill('redirect'),String(c.redirect)],[pill('broken'),String(c.broken)],
+    [pill('unknown'),String(c.unknown)],[pill('placeholder'),String(c.placeholder)],[pill('skipped'),String(c.skipped)]
+  ]));
+  var notable=d.links.filter(function(l){return l.result!=='ok';});
+  box.appendChild(el('h2',null,notable.length?'Links that need a look':'All checked links are OK'));
+  if(notable.length){
+    box.appendChild(detailTable(['Result','Link','Status / note'],notable.map(function(l){
+      var note=l.status?'HTTP '+l.status:(l.result==='broken'?'missing anchor target':'');
+      if(l.finalUrl)note+=(note?' → ':'')+l.finalUrl;
+      if(l.error)note+=(note?' · ':'')+l.error;
+      return[pill(l.result),(l.text?l.text+' — ':'')+l.href,note||'—'];
+    })));
+  }
+  if(d.truncated)box.appendChild(el('p','meta','Only the first 50 unique links were requested; the rest were not checked. Unknown means CORS/network blocked verification — not proof of breakage.'));
+}
+function renderA11yDetail(box,d){
+  var c=d.counts;
+  box.appendChild(statGrid([
+    {label:'violation elements',value:String(c.violationNodes)},
+    {label:'rules violated',value:String(c.violationRules)},
+    {label:'critical + serious',value:String(c.critical+c.serious)},
+    {label:'rules passed',value:String(c.passes)}
+  ]));
+  box.appendChild(detailTable(['Impact','Elements'],[
+    [pill('critical'),String(c.critical)],[pill('serious'),String(c.serious)],
+    [pill('moderate'),String(c.moderate)],[pill('minor'),String(c.minor)],
+    ['Needs manual review',c.incompleteNodes+' element(s) across '+c.incompleteRules+' rule(s)']
+  ]));
+  function ruleList(title,rules){
+    box.appendChild(el('h2',null,title));
+    if(!rules.length){box.appendChild(el('p','meta','None in this result. Automated checks catch only part of WCAG — not a compliance guarantee.'));return;}
+    var list=el('ul','check-list');
+    rules.forEach(function(r){
+      var li=el('li'),row=el('div','row');
+      row.append(pill(r.impact),el('strong',null,r.help),el('code',null,r.id),
+        el('span','meta',r.nodeCount+' element'+(r.nodeCount===1?'':'s')+(r.tags.length?' · '+r.tags.join(', '):'')));
+      li.appendChild(row);
+      if(r.description&&r.description!==r.help)li.appendChild(el('div','sub-line',r.description));
+      r.nodes.forEach(function(n){
+        var line=el('div','sub-line');
+        line.appendChild(el('code',null,n.target||'(no target)'));
+        li.appendChild(line);
+        if(n.html){var h=el('div','sub-line');h.appendChild(el('code',null,n.html));li.appendChild(h);}
+        if(n.fix)li.appendChild(el('div','sub-line',n.fix));
+      });
+      if(r.truncatedNodes)li.appendChild(el('div','sub-line','… and '+r.truncatedNodes+' more elements (see accessibility.json in the bundle).'));
+      if(r.helpUrl){
+        var a=el('a',null,'Rule help');a.href=r.helpUrl;a.rel='noopener noreferrer';a.target='_blank';
+        var wrap=el('div','sub-line');wrap.appendChild(a);li.appendChild(wrap);
+      }
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  }
+  ruleList('Violations',d.violations);
+  if(d.incomplete.length)ruleList('Needs manual review',d.incomplete);
+}
+function renderVisualDetail(box,d){
+  box.appendChild(statGrid([
+    {label:'pixels changed',value:d.changedPercent},
+    {label:'changed regions',value:String(d.regions.length)},
+    {label:'image size',value:d.beforeSize+' → '+d.afterSize},
+    {label:'tolerance',value:d.threshold==null?'n/a':d.threshold+'/255'}
+  ]));
+  box.appendChild(detailTable(['','Before','After'],[
+    ['Page',d.before.title||'(untitled)',d.after.title||'(untitled)'],
+    ['URL',d.before.url||'—',d.after.url||'—'],
+    ['Captured',dWhen(d.before.at)||'—',dWhen(d.after.at)||'—']
+  ]));
+  if(d.sizeChanged)box.appendChild(el('p','warn','Image size changed — the non-overlapping area counts as changed.'));
+  if(d.regions.length){
+    box.appendChild(el('h2',null,'Where it changed'));
+    var map=el('div','region-map');
+    map.setAttribute('role','img');
+    map.setAttribute('aria-label',d.regions.length+' changed region(s), largest first in the table below.');
+    d.regions.forEach(function(r){
+      if(r.leftPct==null)return;
+      var b=el('div','region-box');
+      if(b.style){
+        b.style.left=Math.min(98,r.leftPct)+'%';b.style.top=Math.min(95,r.topPct)+'%';
+        b.style.width=Math.max(1,r.widthPct)+'%';b.style.height=Math.max(2,r.heightPct)+'%';
+      }
+      map.appendChild(b);
+    });
+    box.appendChild(map);
+    box.appendChild(detailTable(['#','Position','Size','Share of page'],d.regions.map(function(r,i){
+      return[String(i+1),'x='+r.x+', y='+r.y,r.width+'×'+r.height+' px',
+        r.widthPct==null?'—':('left '+r.leftPct+'%, top '+r.topPct+'%, w '+r.widthPct+'%, h '+r.heightPct+'%')];
+    })));
+  }else{
+    box.appendChild(el('p','meta',d.changedPixels?
+      'Changed pixels are scattered (no region above the noise floor) — often a clock, animation, or caret rather than a layout change.':
+      'No visual changes detected within tolerance.'));
+  }
+  if(d.totalPixels)box.appendChild(el('p','meta',d.changedPixels.toLocaleString()+' of '+d.totalPixels.toLocaleString()+' pixels changed. Pixel diffs also fire on animations, clocks, ads and lazy-loaded content — treat regions as pointers, not proof of a regression.'));
+}
+var DETAIL_RENDERERS={
+  accessibility:renderA11yDetail,'visual-diff':renderVisualDetail,performance:renderPerformanceDetail,
+  seo:renderSeoDetail,'broken-links':renderLinksDetail
+};
+var DETAIL_TITLES={
+  accessibility:'Accessibility result','visual-diff':'Visual diff result',performance:'Performance result',
+  seo:'SEO result','broken-links':'Broken-link result'
+};
+function currentDetails(){
+  var out={};
+  parts.forEach(function(part){
+    var found=extractDetailsFromText(part.name,part.text);
+    Object.keys(found).forEach(function(view){
+      /* JSON beats Markdown for the same view; later files win within a format. */
+      if(!out[view]||found[view].format==='JSON'||out[view].format!=='JSON')out[view]=found[view];
+    });
+  });
+  return out;
+}
+function renderDetails(){
+  var found=currentDetails();
+  Object.keys(DETAIL_RENDERERS).forEach(function(view){
+    var box=$('detail-'+view);
+    if(!box)return;
+    box.textContent='';
+    var d=found[view],isSample=false;
+    if(!d){
+      d=normalizeDetail(view,DETAIL_SAMPLES[view],'sample','Sample');
+      isSample=true;
+    }
+    var head=el('div','detail-head');
+    head.appendChild(el('h2',null,DETAIL_TITLES[view]));
+    var statePill=pill(isSample?'neutral':'ok');
+    statePill.textContent=isSample?'Sample preview':'Your result';
+    head.appendChild(statePill);
+    box.appendChild(head);
+    if(isSample){
+      box.appendChild(el('p','sample-note','Sample data — open a result file above (or drop one on the Dashboard) and this section shows your real grades, counts and fixes instead.'));
+    }else{
+      var srcBits=['From '+d.source+' ('+d.format+')'];
+      if(d.title)srcBits.push(d.title);
+      if(d.url)srcBits.push(d.url);
+      if(d.capturedAt)srcBits.push('checked '+dWhen(d.capturedAt));
+      if(d.engine)srcBits.push(d.engine);
+      if(d.viewport)srcBits.push('viewport '+d.viewport);
+      box.appendChild(el('p','detail-src',srcBits.join(' · ')));
+    }
+    DETAIL_RENDERERS[view](box,d);
+    var fixes=fixesCard(d);
+    if(fixes){if(fixes.style)fixes.style.marginTop='18px';box.appendChild(fixes);}
+  });
+}
+
 /* ---------- packets ---------- */
 function classify(part){
   var hay=(part.name+'\n'+part.text.slice(0,4000)).toLowerCase();
@@ -813,8 +1446,9 @@ function render(){
     ('Ready to share '+parts.length+' report file'+(parts.length===1?'':'s')+' opened on this device ('+Object.keys(sections).join(', ')+'). Screenshots and binary evidence are not included in a share link — export an Evidence ZIP from the extension for images.'):
     'Open a report to choose how you want to share it.';
   renderPreview();
+  renderDetails();
 }
-async function addFiles(fileList){
+async function addFiles(fileList,sourceView){
   var files=Array.from(fileList||[]);
   var added=0,rejected=[];
   var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
@@ -829,7 +1463,14 @@ async function addFiles(fileList){
     parts.push({name:f.name.slice(0,200),text:text,size:f.size});existingBytes+=f.size;
     added++;
   }
-  if(added){render();showView('dashboard',false);toast(added===1?'Packet opened on this device.':added+' packet files opened on this device.');}
+  if(added){
+    render();
+    /* Stay on the inspection view the file was opened from when it now
+       has a real result to show; otherwise land on the Dashboard. */
+    var stay=sourceView&&DETAIL_RENDERERS[sourceView]&&currentDetails()[sourceView];
+    showView(stay?sourceView:'dashboard',false);
+    toast(added===1?'Packet opened on this device.':added+' packet files opened on this device.');
+  }
   if(rejected.length)toast('Not opened: '+rejected.join(', '));
   if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
 }
@@ -837,7 +1478,11 @@ async function addFiles(fileList){
   $(id).addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
 });
 document.querySelectorAll('[data-file-picker]').forEach(function(input){
-  input.addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
+  input.addEventListener('change',function(e){
+    var panel=input.closest('[data-view-panel]');
+    addFiles(e.target.files,panel?panel.getAttribute('data-view-panel'):'');
+    e.target.value='';
+  });
 });
 var drop=$('drop');
 ['dragenter','dragover'].forEach(function(name){
