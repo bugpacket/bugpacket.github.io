@@ -103,10 +103,15 @@
     }
     .lede{margin-top:24px;font-size:clamp(16.5px,2.2vw,19px);color:var(--ink-2);max-width:54ch}
     .lede b{color:var(--ink)}
-    .hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-    .hero-actions .btn-primary{padding:15px 30px;font-size:16px;box-shadow:var(--shadow)}
-    .hero-actions .btn-ghost{padding:11px 20px;font-size:14px;color:var(--ink-2);background:transparent;border-color:transparent}
-    .hero-actions .btn-ghost:hover{color:var(--ink);border-color:#d6d3cd}
+    /* one primary action; everything else is a plain text link below it */
+    .hero-actions{margin-top:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:100%}
+    .hero-actions .btn-primary{padding:17px 38px;font-size:17px;letter-spacing:-.01em;box-shadow:var(--shadow);max-width:100%}
+    .hero-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;max-width:100%}
+    .hero-link{
+      color:var(--violet);font-size:15px;font-weight:600;line-height:1.45;padding:8px 2px;max-width:100%;
+      text-decoration:underline;text-decoration-color:var(--violet-soft);text-underline-offset:4px;
+    }
+    .hero-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
     .hero-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
     .proof-row{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:24px;font-size:14px;font-weight:600;color:var(--ink-2)}
     .proof-row span{padding-left:20px;position:relative}
@@ -259,7 +264,8 @@
     @media(max-width:560px){
       .steps,.pain-inner{grid-template-columns:1fr}
       .step .shot{height:260px}
-      .hero-actions .btn{flex:1}
+      .hero-actions{align-items:stretch}
+      .hero-actions .btn-primary{width:100%}
       .chip{font-size:12px;padding:7px 10px}
       th,td{padding:15px}
     }
@@ -289,7 +295,7 @@
     .lede{font-size:17px;line-height:1.65}
     .eyebrow{font-size:11px;letter-spacing:.1em;padding:6px 12px;border-radius:18px}
     .hero-actions{gap:12px}
-    .hero-actions .btn{flex:1 1 100%;width:100%}
+    .hero-actions .btn-primary{width:100%}
     .card{padding:24px 22px}
     .principle{gap:14px}
     .foot-grid{gap:28px}
@@ -319,6 +325,16 @@
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   .nav-signin{padding:10px 2px}
+  /* narrow phones: CTA takes the full column and wraps instead of clipping */
+  @media(max-width:360px){
+    .hero-actions{width:100%}
+    .hero-actions .btn-primary{
+      width:100%;padding:16px 20px;font-size:16.5px;line-height:1.35;
+      white-space:normal;overflow-wrap:break-word;
+    }
+    .hero-secondary{width:100%;gap:2px 18px}
+    .hero-link{overflow-wrap:break-word}
+  }
 </style>
 <!-- data-seo-geo -->
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -492,8 +508,10 @@
         <p class="lede">Capture the <b>screenshot, console &amp; network logs, and exact steps</b> in your real, logged-in Chrome — then check <b>accessibility, visual changes, performance, SEO and broken links</b> in one click. Organize and share from the <b>BugPacket app</b>, your home for reports, profile, settings and plan; the extension is the capture companion in your tab. <b>Capture data is not uploaded</b> — only what you explicitly share to a team workspace is stored on our server.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
-          <a class="btn btn-ghost" href="app/">Open the BugPacket app</a>
-          <a class="btn btn-ghost" href="app/#sample">View sample report</a>
+          <div class="hero-secondary">
+            <a class="hero-link" href="app/">Open the BugPacket app</a>
+            <a class="hero-link" href="app/#sample">View sample report</a>
+          </div>
         </div>
         <p class="hero-note">Free unlimited captures · Advanced checks &amp; sharing 15/month free · No signup to capture</p>
         <div class="proof-row" aria-label="Product principles">
