@@ -308,7 +308,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Accessibility — open Accessibility">
           <span class="card-top"><span class="kicker">Accessibility</span><span id="dash-a11y-badge" hidden></span></span>
           <strong class="big nodata" id="dash-a11y-count">NO DATA</strong>
-          <p id="dash-a11y-note">Run the accessibility check, then open the result here.</p>
+          <p id="dash-a11y-note">Run Check everything in the extension, then open the result here.</p>
         </button>
         <button class="dash-card" type="button" data-go-view="performance" aria-label="Performance — open Performance">
           <span class="card-top"><span class="kicker">Performance · LCP</span><span id="dash-perf-badge" hidden></span></span>
@@ -318,11 +318,11 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <button class="dash-card" type="button" data-go-view="broken-links" aria-label="Broken links and SEO — open Broken Links">
           <span class="card-top"><span class="kicker">Broken links / SEO</span><span id="dash-links-badge" hidden></span></span>
           <strong class="big nodata" id="dash-links-count">NO DATA</strong>
-          <p id="dash-links-note">Run the page checks, then open the result here.</p>
+          <p id="dash-links-note">Run Check everything in the extension, then open the result here.</p>
         </button>
       </div>
 
-      <div class="dash-section-head"><h2>Quick actions</h2><p>Page-check views show SAMPLE until you open a real result.</p></div>
+      <div class="dash-section-head"><h2>Quick actions</h2><p>Check views show SAMPLE until you Open in app from the extension or open a real result. Visual Diff is optional — it needs a saved baseline.</p></div>
       <div class="quick-grid" id="dash-quick" aria-label="Quick actions"></div>
 
       <div class="actions">
@@ -336,7 +336,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div id="drop" class="drop compact">
         <div>
           <strong>Drop your extension report here</strong>
-          <p class="meta">Put the report file from the BugPacket extension here (e.g. page-checks.json) to see detailed stats, combine reports, and copy or download them — or use <strong>Open in app</strong> in the extension popup to send it here directly. Markdown, text or JSON · read only in this browser, never uploaded.</p>
+          <p class="meta">Use <strong>Open in app</strong> in the extension popup to send your report here directly — detailed stats, combined report and sharing are ready. Or drop the report files here (e.g. evidence.md, page-checks.json) as a fallback. Markdown, text or JSON · read only in this browser, never uploaded.</p>
         </div>
         <label class="btn secondary">Choose files<input class="file-input" id="files-drop" type="file" multiple accept=".md,.txt,.json" aria-label="Choose report files to open"></label>
       </div>
@@ -345,11 +345,11 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <section class="card" id="shared-open-banner" hidden style="margin-top:18px"><h2>Shared report open</h2><p>A shared report is open in the Share section.</p><button class="secondary" type="button" data-go-view="share">View shared report</button></section>
       <section class="card" id="empty-state" style="margin-top:18px">
         <h2>Get started</h2>
-        <p>Install the extension, record &amp; capture, then open or copy your report.</p>
+        <p>Install the extension, record, check everything, then open it in this app.</p>
         <ol>
           <li><strong>Record this bug</strong> — <a href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">install the free Chrome extension</a> (no signup), open the page where the bug happens, and capture it in your logged-in tab.</li>
-          <li><strong>Check everything</strong> — run the one-click page checks in the extension to add accessibility, performance, SEO and link results.</li>
-          <li><strong>Copy report</strong> — copy it straight from the extension, or open the downloaded report file here by dropping it above. Files are read only in this browser; nothing is uploaded.</li>
+          <li><strong>Check everything</strong> — one click in the extension adds accessibility, performance, SEO and broken-link results (visual diff joins in when a baseline exists) and counts as one advanced report.</li>
+          <li><strong>Open in app</strong> — tap it in the extension to see key metrics and detailed stats here, then share or download from this app. Copy report stays available in the extension for a quick Markdown copy. Nothing is uploaded.</li>
         </ol>
       </section>
 
@@ -361,9 +361,9 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </div>
 
       <div class="grid" id="dashboard-steps" hidden>
-        <section class="card"><h2>1. Capture with the companion</h2><p>Use the Chrome extension in your logged-in tab: screenshot, console &amp; network logs, steps, and one-click page checks.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
-        <section class="card"><h2>2. Open a report here</h2><p>Drop evidence, accessibility, visual-diff, page-check or JSON files in the drop area above. They are read locally in this browser.</p></section>
-        <section class="card"><h2>3. Send it onward</h2><p>Copy the combined Markdown for GitHub, Linear, Jira, Slack, GitLab, or your local AI agent via the MCP bridge — or download one self-contained HTML file that opens offline.</p><button class="secondary" type="button" data-go-view="share">Share guide</button></section>
+        <section class="card"><h2>1. Capture with the companion</h2><p>Use the Chrome extension in your logged-in tab: Record this bug for screenshot, console &amp; network logs and steps, then Check everything for accessibility, performance, SEO and broken links.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
+        <section class="card"><h2>2. Open in app</h2><p>Tap Open in app in the extension and the report lands here with its inspection JSON — no file drop needed. Dropping evidence or JSON files above still works as a fallback; they are read locally in this browser.</p></section>
+        <section class="card"><h2>3. Send it onward</h2><p>Create a share link in the Share section, share to your team workspace, download one self-contained HTML file, or copy the combined Markdown for GitHub, Linear, Jira, Slack, GitLab, or your local AI agent via the MCP bridge. Re-exporting the same report does not count again.</p><button class="secondary" type="button" data-go-view="share">Share guide</button></section>
       </div>
 
       <div id="dashboard-preview" hidden>
@@ -379,8 +379,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="capture-title" tabindex="-1">Capture</h1>
       <p class="sub">Turn a bug you can reproduce into evidence a developer can act on: annotated screenshot, destructive blur, console and network logs, reproduction steps, and page context from your real logged-in Chrome tab.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page where the bug happens and sign in as usual.</li><li>Open BugPacket and start evidence capture.</li><li>Reproduce the bug, annotate the screenshot, and blur anything private. Known secret patterns in logs and URLs are redacted automatically, but always check before sharing.</li><li>Copy the report, download the evidence bundle, or send it to your tracker or AI agent.</li></ol><a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a></section>
-        <section class="card"><h2>Open the result here</h2><p>Drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose evidence result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page where the bug happens and sign in as usual.</li><li>Open BugPacket and start evidence capture.</li><li>Reproduce the bug, annotate the screenshot, and blur anything private. Known secret patterns in logs and URLs are redacted automatically, but always check before sharing.</li><li>Tap <strong>Open in app</strong> to see the report here — or Copy report for a quick Markdown copy, download the evidence bundle, or send it to your tracker or AI agent.</li></ol><a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the report opens here directly. As a fallback, drop <strong>evidence.md</strong> or the JSON from an evidence bundle on the Dashboard. This page previews and combines files locally; it does not capture your tab by itself.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose evidence result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
     </section>
 
@@ -389,8 +389,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="accessibility-title" tabindex="-1">Accessibility</h1>
       <p class="sub">Check the current page for common WCAG issues such as missing labels, contrast problems, heading structure and keyboard traps. Automated checks catch only part of accessibility — they do not guarantee compliance.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and choose <strong>Accessibility → Check this page</strong>, or use <strong>Check everything</strong>.</li><li>Review the highlighted issues and suggested fixes.</li><li>Copy the accessibility report or include it in the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>accessibility.json</strong> (or .md) and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose accessibility result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page to check in Chrome.</li><li>Open BugPacket and tap <strong>Check everything</strong> — accessibility runs with performance, SEO and broken links as one advanced report.</li><li>Review the highlighted issues and suggested fixes.</li><li>Tap <strong>Open in app</strong> to see the detailed result here; Copy report still includes it in the evidence packet.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the detailed result — impact counts, rules, elements and fixes — appears below. It also joins the combined report on the Dashboard. As a fallback, choose <strong>accessibility.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose accessibility result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-accessibility" data-detail="accessibility" aria-live="polite"></div>
     </section>
@@ -400,8 +400,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="visual-diff-title" tabindex="-1">Visual Diff</h1>
       <p class="sub">Compare a saved baseline screenshot with the page now, locally in Chrome. Changed areas are highlighted so layout shifts, missing banners and styling regressions are easy to spot.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and choose <strong>Visual diff → Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Choose <strong>Compare now</strong> and review the changed percentage and regions.</li><li>Download the diff image or copy the visual-diff report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>visual-diff.json</strong> (or .md) and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose visual-diff result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open BugPacket on the page and expand the folded <strong>Visual diff</strong> section, then tap <strong>Save baseline</strong>.</li><li>Deploy, refresh, resize, or open the comparison page.</li><li>Tap <strong>Compare now</strong> in that section — or run <strong>Check everything</strong>, which includes visual diff when a baseline exists — and review the changed percentage and regions.</li><li>Tap <strong>Open in app</strong> for the detailed result here; download the diff image or copy the visual-diff report if you need them.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the changed percentage, region map and coordinates appear below. Screenshots and diff images travel in the evidence .zip, not in a text share link. As a fallback, choose <strong>visual-diff.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose visual-diff result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-visual-diff" data-detail="visual-diff" aria-live="polite"></div>
     </section>
@@ -411,8 +411,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="performance-title" tabindex="-1">Performance</h1>
       <p class="sub">See how the page you actually loaded performed: timing, layout shift, long tasks, resource weight and the largest resources. It is a real-load snapshot from your browser, not a lab benchmark.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Performance</strong>, or use <strong>Check everything</strong>.</li><li>Review the grades and suggested fixes.</li><li>Copy the result into the report for your developer or AI agent.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the detailed metrics, grades, resource weight and issues appear below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Load the page normally in Chrome.</li><li>Open BugPacket and tap <strong>Check everything</strong> — performance runs with accessibility, SEO and broken links as one advanced report.</li><li>Review the grades and suggested fixes.</li><li>Tap <strong>Open in app</strong> to see the detailed result here, then share it with your developer or AI agent.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the detailed metrics, grades, resource weight and issues appear below. As a fallback, choose <strong>page-checks.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-performance" data-detail="performance" aria-live="polite"></div>
     </section>
@@ -422,8 +422,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="seo-title" tabindex="-1">SEO</h1>
       <p class="sub">Check the page metadata search engines and social previews rely on: title, description, canonical URL, robots directives, headings, image alt coverage, Open Graph and structured data.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → SEO meta</strong>, or use <strong>Check everything</strong>.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Copy the result or attach it to the evidence packet.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and every pass/warn/fail check with its detail appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose SEO page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and tap <strong>Check everything</strong> — SEO runs with accessibility, performance and broken links as one advanced report.</li><li>Fix pass/warn/fail items using the suggested fixes.</li><li>Tap <strong>Open in app</strong> to see the detailed result here; Copy report still attaches it to the evidence packet.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and every pass/warn/fail check with its detail appears below. As a fallback, choose <strong>page-checks.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose SEO page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-seo" data-detail="seo" aria-live="polite"></div>
     </section>
@@ -433,8 +433,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="broken-links-title" tabindex="-1">Broken Links</h1>
       <p class="sub">Check up to 50 unique links on the current page, plus same-page anchors. Because this check requests the page's links, BugPacket tells you before it runs; links it cannot verify are reported as unknown, not assumed broken.</p>
       <div class="grid two">
-        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and choose <strong>Page checks → Broken links</strong>, or use <strong>Check everything</strong>.</li><li>Review broken, redirected and unknown links.</li><li>Copy the result into the report.</li></ol></section>
-        <section class="card"><h2>Open the result here</h2><p>Choose <strong>page-checks.json</strong> (or .md) and the broken/redirect/unknown breakdown with each link appears below.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose broken-link page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
+        <section class="card"><h2>Run it in the extension</h2><ol><li>Open the page in Chrome.</li><li>Open BugPacket and tap <strong>Check everything</strong> — broken links run with accessibility, performance and SEO as one advanced report.</li><li>Review broken, redirected and unknown links.</li><li>Tap <strong>Open in app</strong> to see the detailed result here; Copy report still includes it in the report.</li></ol></section>
+        <section class="card"><h2>Open the result here</h2><p>Tap <strong>Open in app</strong> in the extension and the broken/redirect/unknown breakdown with each link appears below. As a fallback, choose <strong>page-checks.json</strong> (or .md) here.</p><div class="actions"><label class="btn secondary">Choose result files<input class="file-input" type="file" multiple accept=".md,.txt,.json" data-file-picker aria-label="Choose broken-link page-check result files"></label><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy combined report</button></div></section>
       </div>
       <div class="detail" id="detail-broken-links" data-detail="broken-links" aria-live="polite"></div>
     </section>
@@ -443,7 +443,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <section class="view" id="view-share" data-view-panel="share" aria-labelledby="share-title" hidden>
       <span class="badge">Share</span>
       <h1 id="share-title" tabindex="-1">Share</h1>
-      <p class="sub" id="share-intro">Create a share link below from the report open on this device, or from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
+      <p class="sub" id="share-intro">Create a share link below from the report open on this device — Open in app in the extension brings it here — or tap <strong>Copy share link</strong> in the extension popup. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
 
       <section id="shared" class="card" hidden aria-live="polite">
         <span class="badge">Shared report · opened locally</span>
@@ -466,7 +466,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <section class="card" id="share-create-card" style="margin:24px 0">
         <h2>Create a share link</h2>
         <p id="share-included">Open a report to choose how you want to share it.</p>
-        <p class="meta" id="share-disabled-reason" role="status">Copy and Download HTML are unavailable until you open a report on the Dashboard. Share-link creation is unavailable too.</p>
+        <p class="meta" id="share-disabled-reason" role="status">Share-link creation, Copy and Download HTML are unavailable until you open a report on the Dashboard — use Open in app in the extension, or drop the report files there.</p>
         <div class="field">
           <label for="share-create-password">Share-link password (optional)</label>
           <input id="share-create-password" type="password" autocomplete="new-password" spellcheck="false" placeholder="Leave empty for a one-click link" disabled>
@@ -481,7 +481,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <input id="share-link-output" type="text" readonly spellcheck="false" aria-describedby="share-create-status">
         </div>
         <p class="status" id="share-create-status" role="status"></p>
-        <p class="warn">Text report only — screenshots are not included in a share link; send the evidence .zip when images matter. Anyone with the full link can open it (with a password, they also need the password), and once sent, a link like this cannot be taken back or switched off, so treat it like sending the report itself. Check the report for customer names, emails, tokens or production data before sending. Creating a link in this app counts toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p>
+        <p class="warn">Text report only — screenshots are not included in a share link; send the evidence .zip when images matter. Anyone with the full link can open it (with a password, they also need the password), and once sent, a link like this cannot be taken back or switched off, so treat it like sending the report itself. Check the report for customer names, emails, tokens or production data before sending. Creating a link for a new report counts toward the 15 free advanced reports/month; re-exporting the same report does not count again, the sample report never counts, and signed-in Pro is unlimited here too.</p>
       </section>
 
       <div id="share-guide">
@@ -497,11 +497,11 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </section>
       <div class="grid">
         <section class="card"><h2>Markdown</h2><p>Fastest for chat, issues and AI prompts. Copy the combined report from this app or the extension.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy Markdown</button></section>
-        <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup; Pro includes the bundle.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
+        <section class="card"><h2>Evidence ZIP</h2><p>For screenshots, diff images and JSON. Export it from the extension popup — it counts within the 15 free advanced reports/month, re-exporting the same report does not count again, and Pro is unlimited.</p><button class="secondary" type="button" data-go-view="plan-license">See Plan &amp; License</button></section>
         <section class="card"><h2>Tracker or AI agent</h2><p>Create a GitHub, Linear or Jira issue from the extension, or send the report to your local AI agent through the MCP bridge.</p><button class="secondary" type="button" data-go-view="capture">Capture guide</button></section>
       </div>
       <div class="grid">
-        <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
+        <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. Downloading the HTML for a new report counts toward the 15 free advanced reports/month; re-exporting the same report does not count again, the sample report never counts, and signed-in Pro is unlimited here too.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
         <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full report matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
         <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard to open files</button></section>
       </div>
@@ -661,13 +661,13 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <section class="card">
           <p class="kicker">Free</p>
           <p class="plan">$0</p>
-          <p>Free unlimited captures and basic reports. Advanced QA checks and sharing included up to 15 reports/month.</p>
+          <p>Free unlimited captures and basic reports. Advanced QA checks and sharing included up to 15 reports/month — Check everything counts as one report, and re-exporting the same report does not count again.</p>
           <a class="btn" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
         </section>
         <section class="card">
           <p class="kicker">Pro</p>
           <p class="plan">$9.9<span style="font-size:16px;color:var(--muted)">/month or $99/year</span></p>
-          <p>Unlimited advanced checks and sharing — ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. After checkout, sign in with Google (the email you checked out with) and Pro connects automatically. Prefer not to sign in? The license key in your Polar email can be pasted in the extension popup instead (up to 3 devices).</p>
+          <p>Unlimited advanced checks and sharing in the extension and this app — share links, HTML reports, ZIP bundle, tracker issues, AI-agent handoff. Flat price, no per-seat charge. After checkout, sign in with Google (the email you checked out with) and Pro connects automatically. Prefer not to sign in? The license key in your Polar email can be pasted in the extension popup instead (up to 3 devices).</p>
           <div class="actions">
             <a class="btn" id="plan-upgrade" href="https://buy.polar.sh/polar_cl_AaoXWzT6vnJuDRP7uRLPc3zdrof3XfRiwiEQL1b33g7">Upgrade to Pro</a>
             <a class="btn secondary" href="../#pricing">See pricing</a>
@@ -794,8 +794,6 @@ function showView(name,focus,push){
       else if(!push&&location.hash!==target)history.replaceState({view:name},'',target);
     }catch(e){}
   }
-  var navDash=document.getElementById('nav-dashboard');
-  if(navDash){navDash.classList.toggle('active',name==='dashboard');if(name==='dashboard')navDash.setAttribute('aria-current','page');else navDash.removeAttribute('aria-current');}
   closeSidebar();
   var VIEW_TITLES={dashboard:'Dashboard',capture:'Capture',accessibility:'Accessibility','visual-diff':'Visual Diff',performance:'Performance',seo:'SEO','broken-links':'Broken Links',share:'Share',workspace:'Workspace',settings:'Settings',profile:'Profile','plan-license':'Plan & License',support:'Support'};
   document.title=(VIEW_TITLES[name]||'Dashboard')+' — BugPacket App';
@@ -1179,7 +1177,7 @@ var DETAIL_SAMPLES={
   seo:{kind:'bugpacket-seo',title:'Sample — Checkout',url:'https://example.com/checkout',capturedAt:Date.now(),
     counts:{pass:4,warn:3,fail:1},
     checks:[
-      {id:'title',status:'pass',detail:'Title 18 chars: "Sample — Checkout"'},
+      {id:'title',status:'pass',detail:'Title 17 chars: "Sample — Checkout"'},
       {id:'meta-description',status:'fail',detail:'Missing meta description'},
       {id:'canonical',status:'pass',detail:'Canonical: https://example.com/checkout'},
       {id:'viewport',status:'pass',detail:'Viewport meta present'},
@@ -1476,7 +1474,7 @@ function renderDetails(){
     }
     box.appendChild(head);
     if(isSample){
-      box.appendChild(el('p','sample-note','Sample data — open a result file above (or drop one on the Dashboard) and this section shows your real grades, counts and fixes instead.'));
+      box.appendChild(el('p','sample-note','Sample data — tap Open in app in the extension (or open a result file above) and this section shows your real grades, counts and fixes instead.'));
     }else{
       var srcBits=['From '+d.source+' ('+d.format+')'];
       if(d.title)srcBits.push(d.title);
@@ -1505,7 +1503,24 @@ function classify(part){
 }
 function combinedMarkdown(){
   if(!parts.length)return'';
-  var body=parts.map(function(p){return'# '+p.name+'\n\n'+p.text;}).join('\n\n---\n\n');
+  /* Open in app sends evidence.md (which already contains every check
+     section) plus the inspection JSON files for the detail views.
+     Concatenating the raw JSON too would duplicate the report and blow
+     past share-link size limits, so JSON parts join the combined text
+     only when no Markdown/text part is open. */
+  var hasText=parts.some(function(p){return!/\.json$/i.test(p.name);});
+  var body=parts.filter(function(p){return!(hasText&&/\.json$/i.test(p.name));})
+    .map(function(p){return'# '+p.name+'\n\n'+p.text;}).join('\n\n---\n\n');
+  /* Dropping a whole evidence .zip's files repeats each check section
+     (evidence.md already embeds accessibility/page-checks/visual-diff
+     Markdown). Keep the first copy of an exact duplicate ## section. */
+  var seenSections={};
+  body=body.split(/(?=^## )/m).filter(function(chunk){
+    if(!/^## /.test(chunk))return true;
+    var key=chunk.trim().replace(/\n---$/,'').trim();
+    if(seenSections[key])return false;
+    seenSections[key]=true;return true;
+  }).join('');
   var header=settings.includeProfileHeader?profileHeader():'';
   return header?header+'\n\n'+body:body;
 }
@@ -1517,7 +1532,7 @@ function renderPreview(){
 var QUICK_ACTIONS=[
   ['capture','Capture','Screenshot, logs, steps and blur from your logged-in tab.'],
   ['accessibility','Accessibility','WCAG issues, impact counts and fixes.'],
-  ['visual-diff','Visual Diff','Changed percentage and region map vs a baseline.'],
+  ['visual-diff','Visual Diff','Optional: changed percentage and region map vs a saved baseline.'],
   ['performance','Performance','LCP, CLS, resource weight and largest files.'],
   ['seo','SEO','Title, meta, canonical, Open Graph and alt coverage.'],
   ['broken-links','Broken Links','Checked, broken, redirected and unknown links.']
@@ -1535,31 +1550,34 @@ function setDashBadge(id,hasData){
 function renderDashboardHome(openedCount,sections,total){
   var details=currentDetails();
   if(!$('dash-issues-count'))return;
-  var a11y=details.accessibility,perf=details.performance,seo=details.seo,links=details['broken-links'];
+  var a11y=details.accessibility,perf=details.performance,seo=details.seo,links=details['broken-links'],visual=details['visual-diff'];
   var parts2=[];
   if(a11y)parts2.push(['Accessibility',a11y.counts.violationNodes]);
-  if(seo)parts2.push(['SEO',seo.counts.fail+seo.counts.warn]);
+  if(seo)parts2.push(['SEO warn+fail',seo.counts.fail+seo.counts.warn]);
   if(links)parts2.push(['broken links',links.counts.broken]);
   if(perf)parts2.push(['performance',(perf.issues||[]).length]);
+  if(visual)parts2.push(['visual diff regions',(visual.regions||[]).length]);
+  var coreChecks=[a11y,perf,seo,links].filter(Boolean).length;
   if(parts2.length){
-    $('dash-issues-count').textContent=String(parts2.reduce(function(sum,x){return sum+x[1];$('dash-issues-count').classList.remove('nodata');},0));
+    $('dash-issues-count').classList.remove('nodata');
+    $('dash-issues-count').textContent=String(parts2.reduce(function(sum,x){return sum+x[1];},0));
     $('dash-issues-note').textContent=parts2.map(function(x){return x[0]+' '+x[1];}).join(' · ')
-      +(parts2.length<4?' · other checks not opened yet':'');
+      +(coreChecks<4?' · other Check everything results not opened yet':'');
   }else{
     $('dash-issues-count').textContent='NO DATA';$('dash-issues-count').classList.add('nodata');
     $('dash-issues-note').textContent='Open a report or use Open in app in the extension to see your issues.';
   }
-  setDashBadge('dash-issues-badge',parts2.length===4);
+  setDashBadge('dash-issues-badge',coreChecks===4);
   if(a11y){
     $('dash-a11y-count').textContent=String(a11y.counts.violationNodes);$('dash-a11y-count').classList.remove('nodata');
     $('dash-a11y-note').textContent='violation element'+(a11y.counts.violationNodes===1?'':'s')+' · '+(a11y.counts.critical+a11y.counts.serious)+' critical + serious';
   }else{
     $('dash-a11y-count').textContent='NO DATA';$('dash-a11y-count').classList.add('nodata');
-    $('dash-a11y-note').textContent='Run the accessibility check, then open the result here.';
+    $('dash-a11y-note').textContent='Run Check everything in the extension, then open the result here.';
   }
   setDashBadge('dash-a11y-badge',!!a11y);
   if(perf){
-    var lcp=(perf.metrics||[])[2]||{};
+    var lcp=(perf.metrics||[]).filter(function(m){return /largest contentful/i.test(m.label||'');})[0]||{};
     $('dash-perf-value').textContent=lcp.value||'n/a';$('dash-perf-value').classList.remove('nodata');
     $('dash-perf-note').textContent='Largest Contentful Paint'+(lcp.grade&&lcp.grade!=='unknown'?' · '+lcp.grade.replace(/-/g,' '):'');
   }else{
@@ -1576,7 +1594,7 @@ function renderDashboardHome(openedCount,sections,total){
     $('dash-links-note').textContent='SEO failure'+(seo.counts.fail===1?'':'s')+', '+seo.counts.warn+' warning'+(seo.counts.warn===1?'':'s')+' · broken links not opened yet';
   }else{
     $('dash-links-count').textContent='NO DATA';$('dash-links-count').classList.add('nodata');
-    $('dash-links-note').textContent='Run the page checks, then open the result here.';
+    $('dash-links-note').textContent='Run Check everything in the extension, then open the result here.';
   }
   setDashBadge('dash-links-badge',!!(links&&seo));
   if(wsUser){
@@ -1594,7 +1612,7 @@ function renderDashboardHome(openedCount,sections,total){
     if(DETAIL_RENDERERS[q[0]]){
       if(details[q[0]]){var p=pill('ok');p.textContent='Your result';row.appendChild(p);}
       else row.appendChild(el('span','sample-badge','SAMPLE'));
-    }
+    }else row.appendChild(el('span','pill neutral','Extension'));
     card.appendChild(row);
     card.appendChild(el('span','quick-desc',q[2]));
     card.addEventListener('click',function(){showView(q[0],true,true);});
@@ -1622,6 +1640,14 @@ function render(){
     item.append(left,remove);
     list.appendChild(item);
   });
+  /* Sections detected = parsed inspection results + capture evidence.
+     Keyword-classifying whole files mislabels evidence.md (it contains
+     every check section) as whichever check is mentioned first. */
+  sections={};
+  var sectionLabels={accessibility:'Accessibility','visual-diff':'Visual Diff',performance:'Performance',seo:'SEO','broken-links':'Broken Links'};
+  Object.keys(currentDetails()).forEach(function(v){sections[sectionLabels[v]||v]=true;});
+  if(parts.some(function(part){return part.name==='evidence.md'||part.name==='sample-report.md'||/## (Console|Reproduction steps)/.test(part.text);}))sections.Capture=true;
+  if(parts.length&&!Object.keys(sections).length)sections.Report=true;
   var openedCount=parts.length+(sharedPayload?1:0);
   $('stat-packets').textContent=String(openedCount);
   $('nav-packet-count').textContent=String(openedCount);
@@ -1672,12 +1698,13 @@ function render(){
 function addReportParts(newParts,sourceView,openedMessage){
   var addedParts=[];
   var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
-  var rejected=[];
+  var rejected=[],duplicates=0;
   if(parts.length+newParts.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return 0;}
   newParts.forEach(function(part){
     if(!/\.(md|txt|json)$/i.test(part.name)){rejected.push(part.name+' (use .md, .txt or .json)');return;}
     if(part.size>5000000||existingBytes+part.size>10000000){rejected.push(part.name+' (over 5 MB)');return;}
     if(!part.text.trim()){rejected.push(part.name+' (empty)');return;}
+    if(parts.some(function(p){return p.name===part.name&&p.text===part.text;})){duplicates++;return;}
     parts.push(part);addedParts.push(part);existingBytes+=part.size;
   });
   var added=addedParts.length;
@@ -1713,6 +1740,7 @@ function addReportParts(newParts,sourceView,openedMessage){
         openedMsg);
     }
   }
+  if(!added&&duplicates&&!rejected.length){toast('That report is already open on this device.');return 1;}
   if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
   return added;
 }
@@ -1804,18 +1832,55 @@ var ADVANCED_USAGE_KEY='bugpacket.app.advancedUsage.v1';
 var FREE_ADVANCED_LIMIT=15;
 function advancedMonthKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function readAdvancedUsage(){
-  var usage=loadJSON(ADVANCED_USAGE_KEY,{month:advancedMonthKey(),count:0});
-  if(usage.month!==advancedMonthKey()||!(usage.count>=0))return{month:advancedMonthKey(),count:0};
-  return{month:usage.month,count:Math.floor(usage.count)};
+  var usage=loadJSON(ADVANCED_USAGE_KEY,{month:advancedMonthKey(),count:0,exports:[]});
+  if(usage.month!==advancedMonthKey()||!(usage.count>=0))return{month:advancedMonthKey(),count:0,exports:[]};
+  return{month:usage.month,count:Math.floor(usage.count),
+    exports:Array.isArray(usage.exports)?usage.exports.filter(function(k){return typeof k==='string';}).slice(-200):[]};
 }
-function downloadHtmlReport(title,markdown,metaLines){
+/* One report counts once however many ways it is exported from this
+   app (share link, HTML, ...), matching the extension. Identity is a
+   hash of the report text, kept only in this browser. Signed-in Pro
+   is unlimited here too; the sample report never counts. */
+function reportExportKey(markdown){
+  /* Identity ignores the optional profile header and per-file name
+     headings, so the same report exported with/without them (or
+     dropped under a different file name) still counts once. */
+  var text=String(markdown||'').replace(/^Reported by [^\n]*\n\n/,'')
+    .replace(/^# [^\n]+\.(md|txt|json)\n\n/gm,''),h1=5381,h2=52711;
+  for(var i=0;i<text.length;i++){var c=text.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0;}
+  return text.length+':'+h1.toString(36)+':'+h2.toString(36);
+}
+function sampleOnlyOpen(){return parts.length>0&&parts.every(function(p){return p.name==='sample-report.md';});}
+function advancedExportState(markdown,opts){
+  opts=opts||{};
+  var usage=readAdvancedUsage();
+  if(typeof wsUser!=='undefined'&&wsUser&&wsUser.plan==='pro')return{usage:usage,exempt:'pro',already:false,blocked:false};
+  if(opts.sampleOnly)return{usage:usage,exempt:'sample',already:false,blocked:false};
+  var key=reportExportKey(markdown);
+  var already=usage.exports.indexOf(key)>=0;
+  return{usage:usage,key:key,already:already,blocked:!already&&usage.count>=FREE_ADVANCED_LIMIT};
+}
+function recordAdvancedExport(state){
+  if(!state||state.exempt||state.already)return state?state.usage:readAdvancedUsage();
+  state.usage.count+=1;
+  state.usage.exports.push(state.key);
+  saveJSON(ADVANCED_USAGE_KEY,state.usage);
+  return state.usage;
+}
+function advancedExportNote(state){
+  if(state.exempt==='pro')return'Pro: unlimited advanced sharing.';
+  if(state.exempt==='sample')return'The sample report does not count toward the free allowance.';
+  return (state.already?'Same report — no extra count. ':'')+
+    (FREE_ADVANCED_LIMIT-state.usage.count)+' free advanced reports left in this app this month.';
+}
+function advancedCapToast(){
+  showView('plan-license',true);
+  toast('You have used 15 free advanced reports in this app this month. Basic captures and Markdown copies stay unlimited, re-exporting an already-counted report is still free, and Pro makes advanced sharing unlimited.',7000);
+}
+function downloadHtmlReport(title,markdown,metaLines,opts){
   if(!markdown){toast('Open a report first, then download the HTML file.');return;}
-  var advancedUsage=readAdvancedUsage();
-  if(advancedUsage.count>=FREE_ADVANCED_LIMIT){
-    showView('plan-license',true);
-    toast('You have used 15 free advanced reports in this app this month. Basic captures and Markdown copies stay unlimited; Pro makes advanced sharing unlimited in the extension.');
-    return;
-  }
+  var exportState=advancedExportState(markdown,opts);
+  if(exportState.blocked){advancedCapToast();return;}
   var blob=new Blob([standaloneHtmlReport(title,markdown,metaLines)],{type:'text/html;charset=utf-8'});
   var url=URL.createObjectURL(blob);
   var link=document.createElement('a');
@@ -1825,16 +1890,15 @@ function downloadHtmlReport(title,markdown,metaLines){
   link.click();
   link.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},1000);
-  advancedUsage.count+=1;
-  saveJSON(ADVANCED_USAGE_KEY,advancedUsage);
-  toast('HTML report downloaded — check it before forwarding. '+(FREE_ADVANCED_LIMIT-advancedUsage.count)+' free advanced reports left in this app this month.');
+  recordAdvancedExport(exportState);
+  toast('HTML report downloaded — check it before forwarding. '+advancedExportNote(exportState));
 }
 function downloadCombinedHtml(){
   if(!parts.length){showView('dashboard',true);toast('Open a report first, then download the HTML file.');return;}
   downloadHtmlReport('BugPacket report',combinedMarkdown(),[
     'Generated '+new Date().toLocaleString(),
     parts.length+' report file'+(parts.length===1?'':'s')+' combined on this device'
-  ]);
+  ],{sampleOnly:sampleOnlyOpen()});
 }
 document.querySelectorAll('[data-download-html]').forEach(function(btn){
   btn.addEventListener('click',downloadCombinedHtml);
@@ -1947,12 +2011,8 @@ async function createShareLink(){
     toast('Open a report first, then create a share link.');
     return;
   }
-  var advancedUsage=readAdvancedUsage();
-  if(advancedUsage.count>=FREE_ADVANCED_LIMIT){
-    showView('plan-license',true);
-    toast('You have used 15 free advanced reports in this app this month. Basic captures and Markdown copies stay unlimited; Pro makes advanced sharing unlimited in the extension.',7000);
-    return;
-  }
+  var exportState=advancedExportState(markdown,{sampleOnly:sampleOnlyOpen()});
+  if(exportState.blocked){advancedCapToast();return;}
   var password=pwEl?pwEl.value:'';
   btn.disabled=true;btn.textContent='Creating link…';
   try{
@@ -1961,8 +2021,7 @@ async function createShareLink(){
       markdown:markdown,title:meta.title,sourceUrl:meta.sourceUrl,password:password
     });
     createdShareLink=share.url;createdShareFor=markdown;createdShareMode=share.mode;
-    advancedUsage.count+=1;
-    saveJSON(ADVANCED_USAGE_KEY,advancedUsage);
+    recordAdvancedExport(exportState);
     if(pwEl)pwEl.value='';
     var out=$('share-link-output'),field=$('share-link-field'),copyBtn=$('share-link-copy');
     if(out)out.value=share.url;
@@ -1980,7 +2039,7 @@ async function createShareLink(){
       ' Screenshots are not included'+
       (share.imagesExcluded?' ('+share.imagesExcluded+' embedded image(s) left out — use the evidence .zip for images)':'')+
       '. Once sent, it cannot be taken back or switched off. '+
-      (FREE_ADVANCED_LIMIT-advancedUsage.count)+' free advanced reports left in this app this month.';
+      advancedExportNote(exportState);
     statusEl.textContent=msg;
     toast(copied?'Share link copied.':'Share link created — copy it from the field above.',7000);
     if(!copied&&out&&out.focus)out.focus();
@@ -2019,7 +2078,8 @@ function openSampleReport(){
     parts.push({name:'sample-report.md',text:sample,size:sample.length});
   }
   render();showView('dashboard',true,true);
-  toast('Sample report opened — copy or download it to see the output.');
+  if(location.hash==='#sample'){try{history.replaceState({view:'dashboard'},'','#view=dashboard');}catch(e){}}
+  toast('Sample report opened — copy, download or share it to see the output. It never counts toward the free allowance.');
 }
 $('sample-report').addEventListener('click',openSampleReport);
 
