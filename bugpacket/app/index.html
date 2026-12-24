@@ -222,6 +222,14 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 .drop.compact .btn{min-height:44px;padding:8px 14px;font-size:13px}
 @media(max-width:980px){.dash-summary{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.dash-summary{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr}.drop.compact{flex-direction:column;align-items:stretch;text-align:center}}
+/* ---- share link creation + recipient view ---- */
+#share-link-output{font-size:13px}
+.share-guide-label{border:1px dashed #a78bfa;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:28px 0 0;color:var(--muted)}
+#view-share.recipient #share-guide{opacity:.78}
+#view-share.recipient #share-guide .card{padding:14px 16px}
+#view-share.recipient #share-guide .card h2{font-size:16px}
+#view-share.recipient #share-guide .card p,#view-share.recipient #share-guide .card li{font-size:13px}
+#view-share.recipient #share-guide .grid{margin:14px 0;gap:12px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
@@ -286,7 +294,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <section class="view" id="view-dashboard" data-view-panel="dashboard" aria-labelledby="dashboard-title">
       <span class="badge">Local-first app · nothing uploaded</span>
       <h1 id="dashboard-title" tabindex="-1">Dashboard</h1>
-      <p class="sub">Your BugPacket home — reports opened on this device, inspection results, your team workspace and your plan, in one place. The Chrome extension is the companion that captures and inspects in your logged-in tab; nothing is uploaded unless you share it.</p>
+      <p class="sub">Your BugPacket home — reports opened on this device and their inspection results, in one place. The Chrome extension is the companion that captures and inspects in your logged-in tab; nothing is uploaded unless you share it.</p>
 
       <div class="dash-summary" aria-label="Summary">
         <section class="dash-card" aria-label="Open reports">
@@ -301,17 +309,15 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <div class="cat-chips" id="dash-cat-chips"></div>
           <p id="dash-check-note">Run Check everything in the extension, then open the result here.</p>
         </section>
-        <section class="dash-card" aria-label="Workspace">
-          <p class="kicker">Workspace</p>
-          <strong class="big name" id="dash-ws-title">Not signed in</strong>
-          <p id="dash-ws-note">Sign in with Google to share report summaries and triage with your team. Capture never needs an account.</p>
-          <div class="actions"><button class="secondary" type="button" data-go-view="workspace" id="dash-ws-action">Sign in / open workspace</button></div>
+        <section class="dash-card" aria-label="Combined report">
+          <p class="kicker">Combined report</p>
+          <strong class="big name" id="dash-combined-title">Nothing open</strong>
+          <p id="dash-combined-note">Open report files and they combine into one Markdown report here.</p>
         </section>
-        <section class="dash-card" aria-label="Plan">
-          <p class="kicker">Plan</p>
-          <strong class="big name" id="dash-plan-title">Free</strong>
-          <p id="dash-plan-note">Unlimited captures. Advanced checks and sharing: 15 free every month.</p>
-          <div class="actions"><button class="secondary" type="button" data-go-view="plan-license">View plan &amp; license</button></div>
+        <section class="dash-card" aria-label="Detailed results">
+          <p class="kicker">Detailed results</p>
+          <strong class="big" id="dash-detail-count">0</strong>
+          <p id="dash-detail-note">Inspection screens show SAMPLE until you open a real result.</p>
         </section>
       </div>
 
@@ -327,8 +333,8 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
 
       <div id="drop" class="drop compact">
         <div>
-          <strong>Drop report files here</strong>
-          <p class="meta">Markdown, text or JSON · read only in this browser</p>
+          <strong>Drop your extension report here</strong>
+          <p class="meta">Put the report file from the BugPacket extension here (e.g. page-checks.json) to see detailed stats, combine reports, and copy or download them. Markdown, text or JSON · read only in this browser, never uploaded.</p>
         </div>
         <label class="btn secondary">Choose files<input class="file-input" id="files-drop" type="file" multiple accept=".md,.txt,.json" aria-label="Choose report files to open"></label>
       </div>
@@ -435,7 +441,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
     <section class="view" id="view-share" data-view-panel="share" aria-labelledby="share-title" hidden>
       <span class="badge">Share</span>
       <h1 id="share-title" tabindex="-1">Share</h1>
-      <p class="sub" id="share-intro">Create a share link from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
+      <p class="sub" id="share-intro">Create a share link below from the report open on this device, or from the extension popup with <strong>More ways to share → Copy share link</strong>. The text report rides in the link itself, so Ondalume does not receive or store it. Anyone with the full link can open it — treat it like sending the report itself. An optional password can be sent separately.</p>
 
       <section id="shared" class="card" hidden aria-live="polite">
         <span class="badge">Shared report · opened locally</span>
@@ -455,10 +461,31 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <div class="actions"><button id="shared-copy" class="secondary" type="button" hidden>Copy report Markdown</button><button id="shared-download-html" class="secondary" type="button" hidden>Download HTML report</button></div>
       </section>
 
+      <section class="card" id="share-create-card" style="margin:24px 0">
+        <h2>Create a share link</h2>
+        <p id="share-included">Open a report to choose how you want to share it.</p>
+        <p class="meta" id="share-disabled-reason" role="status">Copy and Download HTML are unavailable until you open a report on the Dashboard. Share-link creation is unavailable too.</p>
+        <div class="field">
+          <label for="share-create-password">Share-link password (optional)</label>
+          <input id="share-create-password" type="password" autocomplete="new-password" spellcheck="false" placeholder="Leave empty for a one-click link" disabled>
+          <small>With a password, the recipient also needs the password — send it through a separate channel. Without one, anyone with the full link can open it. The password is not stored.</small>
+        </div>
+        <div class="actions">
+          <button id="share-create" type="button" disabled title="Open a report first" aria-describedby="share-disabled-reason">Create and copy share link</button>
+          <button id="share-link-copy" class="secondary" type="button" hidden>Copy link again</button>
+        </div>
+        <div class="field" id="share-link-field" hidden>
+          <label for="share-link-output">Your share link</label>
+          <input id="share-link-output" type="text" readonly spellcheck="false" aria-describedby="share-create-status">
+        </div>
+        <p class="status" id="share-create-status" role="status"></p>
+        <p class="warn">Text report only — screenshots are not included in a share link; send the evidence .zip when images matter. Anyone with the full link can open it (with a password, they also need the password), and once sent, a link like this cannot be taken back or switched off, so treat it like sending the report itself. Check the report for customer names, emails, tokens or production data before sending. Creating a link in this app counts toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p>
+      </section>
+
+      <div id="share-guide">
+      <p class="share-guide-label" id="share-guide-label" hidden>About BugPacket — the cards below are not part of the shared report above. Copying text from them is not copying the report; use <strong>Copy report Markdown</strong> on the report itself.</p>
       <section class="card" style="margin:24px 0">
         <h2>Before you share</h2>
-        <p id="share-included">Open a report to choose how you want to share it.</p>
-        <p class="meta" id="share-disabled-reason" role="status">Copy and Download HTML are unavailable until you open a report on the Dashboard.</p>
         <ul>
           <li>Check screenshots and logs for customer names, emails, tokens or production data.</li>
           <li>Use destructive blur in the extension for anything private. Known secret patterns in logs, URLs and accessibility snippets are redacted automatically — that helps, but it is not a substitute for checking.</li>
@@ -475,6 +502,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
         <section class="card"><h2>Offline HTML file</h2><p>Download one self-contained HTML report you can open offline or attach anywhere. It contains the text report only — no scripts, no external files, and no screenshots. Check it for sensitive details before sending. HTML downloads in this app count toward the 15 free advanced reports/month; Pro is unlimited in the extension.</p><button class="secondary" type="button" data-download-html disabled title="Open a report first">Download HTML report</button></section>
         <section class="card"><h2>Slack or GitLab</h2><p>No token or account connection needed: copy the Markdown, then paste it into a Slack channel or thread, or into a new GitLab issue in your project. Attach the HTML report or Evidence ZIP when the full report matters.</p><button class="secondary" type="button" data-copy-combined disabled title="Open a report first">Copy for Slack / GitLab</button></section>
         <section class="card"><h2>Images and full evidence</h2><p>Screenshots, diff images and JSON stay in the evidence bundle .zip from the extension. Send that file through your usual channel when images matter.</p><button class="secondary" type="button" data-go-view="dashboard">Go to Dashboard to open files</button></section>
+      </div>
       </div>
     </section>
 
@@ -688,6 +716,10 @@ var VIEWS=['dashboard','capture','accessibility','visual-diff','performance','se
 var parts=[];
 var sharedMarkdown='';
 var sharedPayload=null;
+var recipientMode=false;
+var createdShareLink='';
+var createdShareFor='';
+var createdShareMode='';
 
 function $(id){return document.getElementById(id);}
 var toastTimer=null;
@@ -1483,9 +1515,7 @@ var QUICK_ACTIONS=[
   ['visual-diff','Visual Diff','Changed percentage and region map vs a baseline.'],
   ['performance','Performance','LCP, CLS, resource weight and largest files.'],
   ['seo','SEO','Title, meta, canonical, Open Graph and alt coverage.'],
-  ['broken-links','Broken Links','Checked, broken, redirected and unknown links.'],
-  ['share','Share','Copy for trackers, Slack, agents, or a share link.'],
-  ['workspace','Workspace','Share summaries and triage together as a team.']
+  ['broken-links','Broken Links','Checked, broken, redirected and unknown links.']
 ];
 function fmtBytes(n){
   if(n>=1048576)return (n/1048576).toFixed(1)+' MB';
@@ -1511,25 +1541,12 @@ function renderDashboardHome(openedCount,sections,total){
   $('dash-check-note').textContent=checkViews.length?
     ('Detailed results ready: '+checkViews.map(function(v){return DETAIL_TITLES[v].replace(' result','');}).join(', ')+'.'):
     'Run Check everything in the extension, then open the result here.';
+  var ct=$('dash-combined-title');if(ct){ct.textContent=parts.length?parts.length+' file'+(parts.length===1?'':'s')+' combined':'Nothing open';$('dash-combined-note').textContent=parts.length?'Copy or download the combined report below.':'Open report files and they combine into one Markdown report here.';}
+  var dc=$('dash-detail-count');if(dc){dc.textContent=String(checkViews.length);$('dash-detail-note').textContent=checkViews.length?('Ready: '+checkViews.map(function(v){return DETAIL_TITLES[v].replace(' result','');}).join(', ')+'.'):'Inspection screens show SAMPLE until you open a real result.';}
   if(wsUser){
-    var openItems=wsItems.filter(function(i){return i.status==='open'||i.status==='triaged'||i.status==='in_progress';}).length;
-    $('dash-ws-title').textContent=wsCurrent?wsCurrent.name:(wsList.length?wsList[0].name:'No workspace yet');
-    $('dash-ws-note').textContent=wsCurrent?
-      ((wsMembers.length||1)+' member'+(wsMembers.length===1?'':'s')+' · '+openItems+' open item'+(openItems===1?'':'s')+' · signed in as '+(wsUser.display_name||wsUser.email)):
-      'Create your first workspace to start sharing with your team.';
-    $('dash-ws-action').textContent='Open workspace';
-    $('dash-plan-title').textContent=wsUser.plan==='pro'?'Pro':'Free';
-    $('dash-plan-note').textContent=wsUser.plan==='pro'?
-      'Advanced checks and sharing are unlimited on your account.':
-      'Unlimited captures. Advanced checks and sharing: 15 free every month.';
     var pc=$('plan-current');if(pc)pc.textContent='Signed in as '+(wsUser.display_name||wsUser.email)+' — '+(wsUser.plan==='pro'?'Pro: advanced checks and sharing are unlimited.':'Free: unlimited captures, 15 advanced reports/month.');
     var pu=$('plan-upgrade');if(pu)pu.hidden=wsUser.plan==='pro';
   }else{
-    $('dash-ws-title').textContent='Not signed in';
-    $('dash-ws-note').textContent='Sign in with Google to share report summaries and triage with your team. Capture never needs an account.';
-    $('dash-ws-action').textContent='Sign in / open workspace';
-    $('dash-plan-title').textContent='Free';
-    $('dash-plan-note').textContent='Unlimited captures. Advanced checks and sharing: 15 free every month. Sign in to see your plan.';
     var pc2=$('plan-current');if(pc2)pc2.textContent='Not signed in here — sign in to see the plan on your account. A license-key plan shows in the extension popup.';
     var pu2=$('plan-upgrade');if(pu2)pu2.hidden=false;
   }
@@ -1541,8 +1558,6 @@ function renderDashboardHome(openedCount,sections,total){
     if(DETAIL_RENDERERS[q[0]]){
       if(details[q[0]]){var p=pill('ok');p.textContent='Your result';row.appendChild(p);}
       else row.appendChild(el('span','sample-badge','SAMPLE'));
-    }else if(q[0]==='workspace'&&wsUser){
-      var wp=pill('ok');wp.textContent='Signed in';row.appendChild(wp);
     }
     card.appendChild(row);
     card.appendChild(el('span','quick-desc',q[2]));
@@ -1601,13 +1616,26 @@ function render(){
   $('share-included').textContent=parts.length?
     ('Ready to share '+parts.length+' report file'+(parts.length===1?'':'s')+' opened on this device ('+Object.keys(sections).join(', ')+'). Screenshots and binary evidence are not included in a share link — export an Evidence ZIP from the extension for images.'):
     'Open a report to choose how you want to share it.';
+  var createBtn=$('share-create'),createPw=$('share-create-password'),createCard=$('share-create-card');
+  if(createBtn){
+    createBtn.disabled=!parts.length;
+    createBtn.title=parts.length?'':'Open a report first';
+    if(parts.length)createBtn.removeAttribute('aria-describedby');else createBtn.setAttribute('aria-describedby','share-disabled-reason');
+  }
+  if(createPw)createPw.disabled=!parts.length;
+  /* A recipient who has no report of their own open does not need the
+     create card next to the shared report — it only invites confusion. */
+  if(createCard)createCard.hidden=recipientMode&&!parts.length;
+  if(createdShareLink&&createdShareFor!==combinedMarkdown()){
+    clearCreatedShareLink('The open report changed, so the previous link was cleared here. Create a new link for the current report.');
+  }
   renderPreview();
   renderDetails();
   renderDashboardHome(openedCount,sections,total);
 }
 async function addFiles(fileList,sourceView){
   var files=Array.from(fileList||[]);
-  var added=0,rejected=[];
+  var added=0,rejected=[],addedParts=[];
   var existingBytes=parts.reduce(function(s,p){return s+p.size;},0);
   if(parts.length+files.length>20){toast('Open at most 20 report files at a time — '+parts.length+' already open. Remove some first.',7000);return;}
   for(var i=0;i<files.length;i++){
@@ -1617,16 +1645,41 @@ async function addFiles(fileList,sourceView){
     var text;
     try{text=await f.text();}catch(e){rejected.push(f.name+' (could not be read)');continue;}
     if(!text.trim()){rejected.push(f.name+' (empty)');continue;}
-    parts.push({name:f.name.slice(0,200),text:text,size:f.size});existingBytes+=f.size;
+    var part={name:f.name.slice(0,200),text:text,size:f.size};
+    parts.push(part);addedParts.push(part);existingBytes+=f.size;
     added++;
   }
   if(added){
     render();
-    /* Stay on the inspection view the file was opened from when it now
-       has a real result to show; otherwise land on the Dashboard. */
-    var stay=sourceView&&DETAIL_RENDERERS[sourceView]&&currentDetails()[sourceView];
-    showView(stay?sourceView:'dashboard',false);
-    toast(added===1?'Report opened on this device.':added+' report files opened on this device.');
+    /* Land where the result actually is, and say so. A file for another
+       inspection category moves to that screen instead of silently
+       bouncing to the Dashboard; staying put and Dashboard landings
+       from an inspection screen are explained in the toast too. */
+    var VIEW_LABELS={accessibility:'Accessibility','visual-diff':'Visual Diff',performance:'Performance',seo:'SEO','broken-links':'Broken Links'};
+    var newViews={};
+    addedParts.forEach(function(p){
+      Object.keys(extractDetailsFromText(p.name,p.text)).forEach(function(v){newViews[v]=true;});
+    });
+    var views=Object.keys(newViews);
+    var openedMsg=added===1?'Report opened on this device.':added+' report files opened on this device.';
+    if(views.length===1&&sourceView&&sourceView!=='dashboard'&&views[0]!==sourceView){
+      showView(views[0],false);
+      toast(DETAIL_TITLES[views[0]]+' — moved to the '+VIEW_LABELS[views[0]]+' screen.');
+    }else if(views.length>1&&sourceView&&sourceView!=='dashboard'&&views.indexOf(sourceView)<0){
+      showView('dashboard',false);
+      var labels=views.map(function(v){return VIEW_LABELS[v];});
+      var labelList=labels.slice(0,-1).join(', ')+' and '+labels[labels.length-1];
+      toast((added===1?'Report opened — its results are on the ':
+        added+' report files opened — their results are on the ')+labelList+' screens.',7000);
+    }else if(sourceView&&DETAIL_RENDERERS[sourceView]&&currentDetails()[sourceView]){
+      showView(sourceView,false);
+      toast(openedMsg);
+    }else{
+      showView('dashboard',false);
+      toast(sourceView&&sourceView!=='dashboard'?
+        (added===1?'Report opened — showing it on the Dashboard.':added+' report files opened — showing them on the Dashboard.'):
+        openedMsg);
+    }
   }
   if(rejected.length)toast('Not opened: '+rejected.join(', '),9000);
   if(!added&&!rejected.length)toast('Choose a BugPacket .md, .txt or .json file.');
@@ -1716,6 +1769,18 @@ document.querySelectorAll('[data-download-html]').forEach(function(btn){
 });
 
 /* ---------- shared report ---------- */
+/* Recipient view: the shared report is the page's subject. The guide /
+   marketing cards below it shrink behind a clear "not part of the
+   report" label so they are not mistaken for — or copied as — the
+   report, and the create card hides when the recipient has no report
+   of their own open. */
+function setRecipientMode(){
+  recipientMode=true;
+  var view=$('view-share');if(view)view.classList.add('recipient');
+  var label=$('share-guide-label');if(label)label.hidden=false;
+  var intro=$('share-intro');if(intro)intro.hidden=true;
+  var card=$('share-create-card');if(card)card.hidden=!parts.length;
+}
 function renderSharedMeta(){
   if(!sharedPayload)return;
   var when=sharedPayload.createdAt?new Date(sharedPayload.createdAt).toLocaleString():'unknown time';
@@ -1741,6 +1806,7 @@ function showShared(payload){
   render();
 }
 async function openShared(password){
+  setRecipientMode();
   try{
     var payload=await window.BugPacketShare.openShare(location.hash,password);
     showShared(payload);
@@ -1776,6 +1842,102 @@ $('shared-download-html').addEventListener('click',function(){
   if(sharedPayload.imagesExcluded)meta.push(sharedPayload.imagesExcluded+' image(s) not included');
   downloadHtmlReport(sharedPayload.title||'Shared BugPacket report',
     header?header+'\n\n'+sharedMarkdown:sharedMarkdown,meta);
+});
+
+/* ---------- create a share link from the open report ----------
+   Same share-lib encoding as the extension popup, so links made here
+   open in the same recipient view. The combined Markdown of the
+   reports open on this device is the payload; screenshots stay in
+   the evidence .zip. Counts toward the same in-app free advanced
+   allowance as HTML downloads, only after a link is actually made. */
+function clearCreatedShareLink(note){
+  createdShareLink='';createdShareFor='';createdShareMode='';
+  var field=$('share-link-field'),out=$('share-link-output'),copyBtn=$('share-link-copy');
+  if(field)field.hidden=true;
+  if(out)out.value='';
+  if(copyBtn)copyBtn.hidden=true;
+  if(note){var st=$('share-create-status');if(st)st.textContent=note;}
+}
+function shareLinkMeta(){
+  var details=currentDetails(),title='',url='';
+  Object.keys(details).forEach(function(v){
+    if(!title&&details[v].title)title=details[v].title;
+    if(!url&&details[v].url)url=details[v].url;
+  });
+  if(!title)title=parts.length===1?parts[0].name.replace(/\.(md|txt|json)$/i,''):'BugPacket report';
+  return{title:title,sourceUrl:/^https?:\/\//i.test(url)?url:''};
+}
+async function createShareLink(){
+  var statusEl=$('share-create-status'),btn=$('share-create'),pwEl=$('share-create-password');
+  var markdown=combinedMarkdown();
+  if(!parts.length||!markdown.trim()){
+    statusEl.textContent='Open a report first, then create a share link.';
+    toast('Open a report first, then create a share link.');
+    return;
+  }
+  var advancedUsage=readAdvancedUsage();
+  if(advancedUsage.count>=FREE_ADVANCED_LIMIT){
+    showView('plan-license',true);
+    toast('You have used 15 free advanced reports in this app this month. Basic captures and Markdown copies stay unlimited; Pro makes advanced sharing unlimited in the extension.',7000);
+    return;
+  }
+  var password=pwEl?pwEl.value:'';
+  btn.disabled=true;btn.textContent='Creating link…';
+  try{
+    var meta=shareLinkMeta();
+    var share=await window.BugPacketShare.createShareUrl({
+      markdown:markdown,title:meta.title,sourceUrl:meta.sourceUrl,password:password
+    });
+    createdShareLink=share.url;createdShareFor=markdown;createdShareMode=share.mode;
+    advancedUsage.count+=1;
+    saveJSON(ADVANCED_USAGE_KEY,advancedUsage);
+    if(pwEl)pwEl.value='';
+    var out=$('share-link-output'),field=$('share-link-field'),copyBtn=$('share-link-copy');
+    if(out)out.value=share.url;
+    if(field)field.hidden=false;
+    if(copyBtn)copyBtn.hidden=false;
+    var copied=true;
+    try{await navigator.clipboard.writeText(share.url);}catch(e){copied=false;}
+    var msg=(copied?
+      (share.mode==='password'?
+        'Password-protected share link copied — send the password separately. Anyone with the link and the password can open it.':
+        'Share link copied — anyone with the full link can open it.'):
+      'Share link created — copy it from the field above. '+(share.mode==='password'?
+        'Send the password separately; anyone with the link and the password can open it.':
+        'Anyone with the full link can open it.'))+
+      ' Screenshots are not included'+
+      (share.imagesExcluded?' ('+share.imagesExcluded+' embedded image(s) left out — use the evidence .zip for images)':'')+
+      '. Once sent, it cannot be taken back or switched off. '+
+      (FREE_ADVANCED_LIMIT-advancedUsage.count)+' free advanced reports left in this app this month.';
+    statusEl.textContent=msg;
+    toast(copied?'Share link copied.':'Share link created — copy it from the field above.',7000);
+    if(!copied&&out&&out.focus)out.focus();
+  }catch(err){
+    clearCreatedShareLink('');
+    statusEl.textContent=(err&&err.message)||'The share link could not be created. Copy the report instead.';
+    toast(statusEl.textContent,7000);
+  }finally{
+    btn.disabled=!parts.length;
+    btn.textContent='Create and copy share link';
+  }
+}
+$('share-create').addEventListener('click',createShareLink);
+$('share-link-copy').addEventListener('click',async function(){
+  if(!createdShareLink)return;
+  try{
+    await navigator.clipboard.writeText(createdShareLink);
+    $('share-create-status').textContent=(createdShareMode==='password'?'Password-protected share link copied again — send the password separately. Anyone with the link and the password can open it.':'Share link copied again — anyone with the full link can open it.')+' Screenshots are not included, and once sent it cannot be taken back or switched off.';
+    toast('Share link copied.');
+  }catch(e){
+    $('share-create-status').textContent='Copy was blocked by the browser. Select the link in the field above and copy it manually.';
+    var out=$('share-link-output');if(out&&out.focus)out.focus();
+    toast('Copy was blocked — select the link in the field and copy it manually.',7000);
+  }
+});
+$('share-create-password').addEventListener('input',function(){
+  /* A link already made keeps the password it was made with; changing
+     the field afterwards would silently desync the two. */
+  if(createdShareLink)clearCreatedShareLink('Password changed, so the previous link was cleared here. Create a new link with the new password.');
 });
 
 /* ---------- sample report ---------- */
