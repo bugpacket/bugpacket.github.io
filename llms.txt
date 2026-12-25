@@ -80,10 +80,28 @@ the user must paste the report, file the tracker issue, or upload the
 bundle. A local agent paired through the MCP bridge can read evidence
 through the read-only tools listed above.
 
+## Blog
+
+- [Ondalume Blog](https://ondalume.com/blog/): Writing on bug reporting,
+  QA evidence, and handing evidence to developers and AI agents.
+- [Jam, Marker.io and BugHerd alternatives](https://ondalume.com/blog/jam-marker-bugherd-alternatives.html):
+  Published pricing compared (checked 2026-12-23) — Jam per-creator seats,
+  Marker.io console logs on the $149/mo Team plan, BugHerd member blocks;
+  BugPacket free unlimited captures, advanced free 15/mo, Pro $9.9/mo,
+  no video or guest widget.
+- [Why bug reports need console logs](https://ondalume.com/blog/why-bug-reports-need-console-logs.html):
+  What console errors, failed requests, steps and environment each tell a
+  developer, with a pre-send checklist.
+- [Give an AI agent real bug evidence](https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html):
+  Markdown, evidence bundle, or local MCP bridge (`npx bugpacket-mcp`,
+  loopback only, pairing token, read-only tools).
+
 ## Links
 
 - Ondalume: https://ondalume.com/
 - BugPacket: https://ondalume.com/bugpacket/
+- Blog: https://ondalume.com/blog/
+- Free bug report template: https://ondalume.com/bugpacket/bug-report-template.html
 - Privacy policy: https://ondalume.com/privacy.html
 - Support: support@ondalume.com
 - Feedback: https://tally.so/r/BEG6lN
