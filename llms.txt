@@ -96,6 +96,12 @@ through the read-only tools listed above.
   Markdown, evidence bundle, or local MCP bridge (`npx bugpacket-mcp`,
   loopback only, pairing token, read-only tools).
 
+## Comparisons
+
+- [BugPacket vs Jam](https://ondalume.com/bugpacket/compare/jam): Local-first bug evidence with no per-creator pricing; no video or instant replay. Free unlimited captures; advanced checks/sharing free 15/month incl. MCP, Pro $9.9/mo flat.
+- [BugPacket vs Marker.io](https://ondalume.com/bugpacket/compare/marker-io): Bug evidence with console/network logs in the free tier and no member seats; no guest widget. Free unlimited captures, advanced checks/sharing free 15/month, Pro $9.9/mo flat.
+- [BugPacket vs BugHerd](https://ondalume.com/bugpacket/compare/bugherd): Local-first bug evidence with a flat personal license and logs in the free tier; no client board or guest feedback. Free unlimited captures, advanced checks/sharing free 15/month, Pro $9.9/mo flat.
+
 ## Links
 
 - Ondalume: https://ondalume.com/
