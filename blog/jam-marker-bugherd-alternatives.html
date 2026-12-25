@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jam, Marker.io &amp; BugHerd Alternatives — What Bug Reporting Costs in 2026</title>
+  <meta name="description" content="Jam charges per creator, Marker.io puts console logs on its $149/mo Team plan, BugHerd prices by member block. A sourced comparison of the three — and where local-first BugPacket fits.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/jam-marker-bugherd-alternatives.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="Jam, Marker.io &amp; BugHerd Alternatives — What Bug Reporting Costs in 2026">
+  <meta property="og:description" content="Per-creator seats, member blocks, and logs behind a $149/month plan. Published pricing compared, with the trade-offs stated plainly.">
+  <meta property="og:url" content="https://ondalume.com/blog/jam-marker-bugherd-alternatives.html">
+  <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:section" content="Comparison">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jam, Marker.io &amp; BugHerd Alternatives — What Bug Reporting Costs">
+  <meta name="twitter:description" content="Published pricing compared: seats, member blocks, and where console logs sit in each plan.">
+  <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://ondalume.com/blog/jam-marker-bugherd-alternatives.html#article",
+        "headline": "Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs in 2026",
+        "description": "A sourced comparison of Jam, Marker.io and BugHerd published pricing — per-creator seats, member blocks, and which plan includes console logs — and where local-first BugPacket fits.",
+        "url": "https://ondalume.com/blog/jam-marker-bugherd-alternatives.html",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "isPartOf": { "@type": "Blog", "name": "Ondalume Blog", "url": "https://ondalume.com/blog/" },
+        "about": { "@type": "SoftwareApplication", "name": "BugPacket", "url": "https://ondalume.com/bugpacket/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Jam, Marker.io and BugHerd alternatives", "item": "https://ondalume.com/blog/jam-marker-bugherd-alternatives.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which bug reporting tool includes console logs for free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Jam includes console and network logs on its free plan (30 Jams a month, recordings up to 5 minutes). BugPacket includes console errors, failed network requests and recorded steps in its free, unlimited basic captures. On Marker.io, console logs start on the Team plan at $149/month billed yearly; on BugHerd they are a Premium-plan feature at $125/month billed yearly. Prices checked December 23, 2026." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the cheapest option for a five-person QA team?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on how much each person files. Jam Team is $14 per creator/month billed yearly, so five creators cost $70/month; Jam's free plan covers 5 creator seats and 30 Jams a month. BugPacket captures are free and unlimited, advanced checks and sharing are free for 15 reports a month, and Pro is $9.9/month per person who needs unlimited advanced reports — there are no seat blocks. Marker.io Starter is $39/month billed yearly for 3 members without console logs; BugHerd Standard is $42/month billed yearly for 5 members without console logs." }
+          },
+          {
+            "@type": "Question",
+            "name": "When is Jam, Marker.io or BugHerd the better choice than BugPacket?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Choose Jam if you need video recordings, instant replay, or Recording Links that customers can use without installing anything. Choose Marker.io or BugHerd if clients and stakeholders must report issues from your site through a widget, or your team works from a shared feedback board. BugPacket has no video, no guest widget and no client board; it fits internal QA where the screen is sensitive and evidence should not be uploaded to a third party." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Ondalume</a><span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Tool comparison</span>
+    </nav>
+
+    <article id="article">
+      <span class="tag">Comparison</span>
+      <h1>Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs in 2026</h1>
+      <p class="standfirst">The three best-known bug reporting tools price three different things: Jam charges per creator, Marker.io charges per member and keeps console logs for its Team plan, and BugHerd sells member blocks. Here is the published pricing side by side — and an honest account of where our own tool fits and where it doesn't.</p>
+      <div class="byline">
+        <span>By <strong>Ondalume</strong></span><span aria-hidden="true">·</span>
+        <time datetime="2026-12-25">December 25, 2026</time><span aria-hidden="true">·</span>
+        <span>9 min read</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">Disclosure, before anything else</p>
+        <p>We make BugPacket, one of the tools in this comparison. Every competitor price below comes from that vendor's own pricing page, checked on December 23, 2026, and linked at the end. Where a competitor is plainly better — video, client widgets, shared boards — we say so. If we got a number wrong, tell us at <a href="mailto:support@ondalume.com">support@ondalume.com</a> and we will fix it.</p>
+      </div>
+
+      <h2>The short answer</h2>
+      <p>These tools look similar in a screenshot and behave very differently on an invoice. The deciding questions are who files the bugs, whether you need console and network logs, and whether the evidence may leave the reporter's machine.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">BugPacket</th><th scope="col">Jam</th><th scope="col">Marker.io</th><th scope="col">BugHerd</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Built for</td>
+              <td>Internal QA capturing evidence in a logged-in browser</td>
+              <td>Recordings with developer context</td>
+              <td>Client and stakeholder feedback via a site widget</td>
+              <td>Client feedback pinned on pages, Figma and PDFs</td>
+            </tr>
+            <tr>
+              <td>Pricing model</td>
+              <td>Free captures; Pro $9.9/mo per person, no seat blocks</td>
+              <td>Per creator: Team $14/creator/mo, billed yearly</td>
+              <td>Per member: Starter $39/mo, Team $149/mo, billed yearly</td>
+              <td>Member blocks: Standard $42/mo (5), Premium $125/mo (25), billed yearly</td>
+            </tr>
+            <tr>
+              <td>Free plan</td>
+              <td>Unlimited captures and basic reports; advanced checks/sharing free 15/mo</td>
+              <td>30 Jams/mo, 5 creator seats, recordings up to 5 min</td>
+              <td>None — 15-day Team trial, up to 25 issues</td>
+              <td>None listed on the pricing page</td>
+            </tr>
+            <tr>
+              <td>Console &amp; network logs</td>
+              <td>Included in free captures</td>
+              <td>Included, including free plan</td>
+              <td>Team plan and up ($149/mo yearly)</td>
+              <td>Premium plan ($125/mo yearly)</td>
+            </tr>
+            <tr>
+              <td>Where evidence lives</td>
+              <td>On the reporter's machine until they send it; nothing uploaded by default</td>
+              <td>Uploaded to Jam, shared as a link</td>
+              <td>Uploaded to Marker.io</td>
+              <td>Uploaded to BugHerd</td>
+            </tr>
+            <tr>
+              <td>Video / replay</td>
+              <td>Not available</td>
+              <td>Recordings, Instant Replay, Recording Links</td>
+              <td>Session replay on Team plan</td>
+              <td>Video feedback on every plan; session replays on Premium</td>
+            </tr>
+            <tr>
+              <td>Guests without installing</td>
+              <td>Not available — reporters install the extension</td>
+              <td>Recording Links</td>
+              <td>Free, unlimited guests and reporters</td>
+              <td>Unlimited client users</td>
+            </tr>
+            <tr>
+              <td>AI agent handoff</td>
+              <td>Local MCP bridge, read-only</td>
+              <td>MCP available, including free plan</td>
+              <td>MCP on every plan</td>
+              <td>MCP (beta) on every plan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Jam: the strongest recorder, priced per creator</h2>
+      <p>Jam is the tool most people mean by "bug reporting extension," and for good reason: a recording or screenshot arrives with console logs, network requests, user actions and device details, and Instant Replay can rewind the moments before you noticed the bug. Its free plan is genuinely useful — 30 Jams a month, 5 creator seats, recordings up to 5 minutes, logs included.</p>
+      <p>The cost question appears when a whole team files bugs. Team is <strong>$14 per creator per month, billed yearly</strong>. Five creators are $70 a month; ten are $140. That is fair pricing for what Jam does, but it means every QA engineer, PM and support teammate who starts filing bugs adds a seat. Evidence is also uploaded to Jam and shared as a link, which matters when the screen is a client's staging admin or an internal tool with customer data on it.</p>
+      <p>If your workflow depends on video, instant replay, or sending a Recording Link to a customer who will never install an extension, Jam is the better fit and BugPacket will not replace it. We don't record video at all.</p>
+
+      <h2>Marker.io: excellent client widget, logs behind the Team plan</h2>
+      <p>Marker.io is built for collecting feedback from people outside your team: a widget on your site, guests and reporters free and unlimited, issues flowing into your tracker. If clients reporting bugs is the job, that design is hard to beat.</p>
+      <p>The catch for internal QA is where the developer evidence sits. On the published pricing, <strong>console logs, network requests, session replay and Jira start on the Team plan — $149/month billed yearly</strong> ($199 monthly), with 15 members included. Starter, at $39/month billed yearly for 3 members, covers screenshots and several trackers, but not the logs that tell a developer <em>why</em> the page broke. There is no free plan; the trial is 15 days on Team, up to 25 issues.</p>
+      <p>So the real comparison for a QA team is not "$39 versus $9.9." It is "$149 a month for logs, or logs included from the first free report." That gap is the main reason BugPacket exists.</p>
+
+      <h2>BugHerd: client feedback board, priced in member blocks</h2>
+      <p>BugHerd's strength is the review round: unlimited client users pin comments on live sites, Figma designs and PDFs, and everything lands on a customizable project board. Plans are member blocks — Standard $42/month billed yearly for 5 members, Studio $67 for 10, Premium $125 for 25, with extra members at $6.60/month each billed yearly.</p>
+      <p>For internal QA, two things stand out. First, <strong>console logs and session replays are Premium features</strong>, so the cheapest plan that includes logs is $125/month billed yearly. Second, the block structure means a six-person team pays for the 10-member tier. If your team works from the board and clients leave feedback, that money buys real value. If your own team does the reporting and the board is not the point, you are paying for a feedback platform to get a capture tool.</p>
+
+      <h2>Where BugPacket fits — and where it doesn't</h2>
+      <p>BugPacket does a narrower job. Your team captures a bug in the Chrome session they are already logged into — annotated screenshot with destructive blur, recorded steps, console errors, failed network requests, environment — and the evidence <strong>stays on that machine</strong> until the reporter pastes it into a tracker, shares it, or hands it to a local AI agent over MCP. There is no upload step to a third party, which is the point when the screen shows client data. One click on "Check everything" also runs accessibility, performance, SEO and broken-link checks on the same page.</p>
+      <p>Pricing follows that shape. Captures and basic Markdown reports are <strong>free without a monthly limit</strong>, logs included. Advanced checks and sharing are free for 15 reports a month. Pro is <strong>$9.9/month</strong> for the person who needs unlimited advanced reports — no seat blocks, and workspace seats are not billed. A five-person team where everyone files basic reports pays nothing; where two people run advanced checks all day, it pays for two Pros, not a tier.</p>
+      <p>And the honest boundaries: <strong>no video, no instant replay, no guest widget, no client board.</strong> Reporters install the extension. Share links carry the text report, not screenshots. If any of those are requirements, pick the tool above that does them well — they are good products, and pretending otherwise would make this page useless.</p>
+
+      <h2>How to choose in one minute</h2>
+      <ul>
+        <li><strong>Customers must report bugs without installing anything</strong> → Marker.io or BugHerd (widget), or Jam Recording Links.</li>
+        <li><strong>You need video or to catch a bug after it happened</strong> → Jam.</li>
+        <li><strong>Your team lives on a shared feedback board</strong> → BugHerd or Marker.io.</li>
+        <li><strong>Your own QA/PM/support team files bugs on sensitive, logged-in screens, and logs should not require a plan upgrade</strong> → BugPacket.</li>
+        <li><strong>Budget is zero and volume is small</strong> → Jam's free plan (30/month) or BugPacket's free captures (unlimited basic reports).</li>
+      </ul>
+      <p>Whichever you pick, make sure the report carries the evidence a developer needs to reproduce the bug without a follow-up round-trip. We wrote up what that evidence is — and why a screenshot alone is not enough — in <a href="why-bug-reports-need-console-logs.html">why bug reports need console logs, failed requests and reproduction steps</a>. If an AI agent will be fixing the bug, <a href="give-bug-evidence-to-ai-agent-mcp.html">here is how to hand it the evidence</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Which bug reporting tool includes console logs for free?</summary>
+          <p>Jam includes console and network logs on its free plan (30 Jams a month, recordings up to 5 minutes). BugPacket includes console errors, failed network requests and recorded steps in its free, unlimited basic captures. On Marker.io, console logs start on the Team plan at $149/month billed yearly; on BugHerd they are a Premium-plan feature at $125/month billed yearly.</p>
+        </details>
+        <details>
+          <summary>What is the cheapest option for a five-person QA team?</summary>
+          <p>It depends on volume. Jam Team is $14 per creator/month billed yearly, so five creators cost $70/month, while Jam's free plan covers 5 creator seats and 30 Jams a month. BugPacket captures are free and unlimited, advanced checks and sharing are free for 15 reports a month, and Pro is $9.9/month per person who needs unlimited advanced reports. Marker.io Starter is $39/month billed yearly for 3 members without console logs; BugHerd Standard is $42/month billed yearly for 5 members without console logs.</p>
+        </details>
+        <details>
+          <summary>When is Jam, Marker.io or BugHerd the better choice?</summary>
+          <p>Choose Jam for video, instant replay, or Recording Links customers can use without installing anything. Choose Marker.io or BugHerd when clients must report from your site through a widget, or your team works from a shared board. BugPacket has none of those; it fits internal QA where the screen is sensitive and evidence should not be uploaded.</p>
+        </details>
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>Jam pricing — free plan limits and Team per-creator price: <a href="https://jam.dev/pricing" rel="noopener">jam.dev/pricing</a></li>
+        <li>Marker.io pricing and plan contents, including logs on Team: <a href="https://marker.io/pricing" rel="noopener">marker.io/pricing</a> and <a href="https://help.marker.io/en/articles/14625673-plans-and-pricing" rel="noopener">Marker.io help center, "Plans and pricing"</a></li>
+        <li>BugHerd pricing, member blocks and Premium features: <a href="https://bugherd.com/pricing" rel="noopener">bugherd.com/pricing</a></li>
+        <li>All competitor prices checked December 23, 2026. Vendors change pricing; verify before you buy.</li>
+      </ul>
+
+      <div class="cta-box">
+        <h2>Try the local-first option free</h2>
+        <p>BugPacket captures are free and unlimited, logs included, no account needed. Advanced checks and sharing are free for 15 reports a month.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add BugPacket to Chrome — free</a>
+        <a class="btn btn-ghost" href="/bugpacket/#pricing">See pricing</a>
+      </div>
+    </article>
+
+    <section class="more-posts" aria-label="More posts">
+      <h2>Keep reading</h2>
+      <div class="post-grid" style="padding:0">
+        <article class="post-card">
+          <span class="tag">QA practice</span>
+          <h2><a href="why-bug-reports-need-console-logs.html">Why bug reports need console logs, failed requests and reproduction steps</a></h2>
+          <p>A screenshot shows the symptom, not the cause. What each piece of evidence tells a developer.</p>
+          <a class="read" href="why-bug-reports-need-console-logs.html">Read the guide →</a>
+        </article>
+        <article class="post-card">
+          <span class="tag">AI agents</span>
+          <h2><a href="give-bug-evidence-to-ai-agent-mcp.html">How to give an AI coding agent real bug evidence</a></h2>
+          <p>Markdown, a bundle, or a local MCP bridge — plus the security model that keeps evidence on your machine.</p>
+          <a class="read" href="give-bug-evidence-to-ai-agent-mcp.html">Read the walkthrough →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ondalume Blog — Bug Reporting, QA Evidence &amp; AI Agents</title>
+  <meta name="description" content="Practical writing on bug reporting and QA evidence: tool comparisons with real pricing, what makes a report reproducible, and how to hand bug evidence to AI coding agents.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="Ondalume Blog — Bug Reporting, QA Evidence &amp; AI Agents">
+  <meta property="og:description" content="Tool comparisons with real pricing, what makes a bug report reproducible, and how to hand bug evidence to AI coding agents.">
+  <meta property="og:url" content="https://ondalume.com/blog/">
+  <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ondalume Blog — Bug Reporting, QA Evidence &amp; AI Agents">
+  <meta name="twitter:description" content="Tool comparisons with real pricing, what makes a bug report reproducible, and how to hand bug evidence to AI coding agents.">
+  <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://ondalume.com/blog/#blog",
+        "url": "https://ondalume.com/blog/",
+        "name": "Ondalume Blog",
+        "description": "Practical writing on bug reporting, QA evidence, and handing that evidence to developers and AI agents.",
+        "inLanguage": "en",
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "blogPost": [
+          { "@type": "BlogPosting", "headline": "Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs in 2026", "url": "https://ondalume.com/blog/jam-marker-bugherd-alternatives.html", "datePublished": "2026-12-25" },
+          { "@type": "BlogPosting", "headline": "Why bug reports need console logs, failed requests and reproduction steps", "url": "https://ondalume.com/blog/why-bug-reports-need-console-logs.html", "datePublished": "2026-12-25" },
+          { "@type": "BlogPosting", "headline": "How to give an AI coding agent real bug evidence (MCP, Markdown and bundles)", "url": "https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html", "datePublished": "2026-12-25" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#posts">Skip to posts</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="blog-hero">
+    <div class="wrap">
+      <p class="kicker">Ondalume Blog</p>
+      <h1>Bug reports developers can actually reproduce.</h1>
+      <p class="lede">We build <a href="/bugpacket/" style="color:var(--violet);font-weight:600">BugPacket</a>, a local-first tool for capturing bug evidence from a real, logged-in Chrome session. This blog is where we write down what we learn: honest tool comparisons, the anatomy of a reproducible report, and how evidence should reach the AI agents now fixing the code.</p>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="wrap">
+      <div class="post-grid">
+        <article class="post-card">
+          <span class="tag">Comparison</span>
+          <h2><a href="jam-marker-bugherd-alternatives.html">Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs</a></h2>
+          <p>Per-creator seats, member blocks, and console logs locked behind a $149/month plan. We compared the published pricing of the three best-known tools — and where a local-first alternative fits, and where it doesn't.</p>
+          <div class="post-meta"><span>Dec 25, 2026</span><span>·</span><span>9 min read</span></div>
+          <a class="read" href="jam-marker-bugherd-alternatives.html">Read the comparison →</a>
+        </article>
+
+        <article class="post-card">
+          <span class="tag">QA practice</span>
+          <h2><a href="why-bug-reports-need-console-logs.html">Why bug reports need console logs, failed requests and reproduction steps</a></h2>
+          <p>A screenshot shows the symptom, not the cause. What each piece of evidence tells a developer, how to read a failed request, and a checklist that ends the "works on my machine" reply.</p>
+          <div class="post-meta"><span>Dec 25, 2026</span><span>·</span><span>8 min read</span></div>
+          <a class="read" href="why-bug-reports-need-console-logs.html">Read the guide →</a>
+        </article>
+
+        <article class="post-card">
+          <span class="tag">AI agents</span>
+          <h2><a href="give-bug-evidence-to-ai-agent-mcp.html">How to give an AI coding agent real bug evidence</a></h2>
+          <p>An agent that can't see the bug will guess at the fix. Three ways to hand over evidence — Markdown, a bundle, or a local MCP bridge — plus the security model that keeps it on your machine.</p>
+          <div class="post-meta"><span>Dec 25, 2026</span><span>·</span><span>8 min read</span></div>
+          <a class="read" href="give-bug-evidence-to-ai-agent-mcp.html">Read the walkthrough →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

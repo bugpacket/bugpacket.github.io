@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Give an AI Coding Agent Real Bug Evidence (MCP, Markdown &amp; Bundles)</title>
+  <meta name="description" content="An AI agent that can't see the bug guesses at the fix. Three ways to hand over reproducible evidence — paste Markdown, share a bundle, or use a local MCP bridge — and the security model behind each.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="How to Give an AI Coding Agent Real Bug Evidence (MCP, Markdown &amp; Bundles)">
+  <meta property="og:description" content="Paste Markdown, share a bundle, or pair a local MCP bridge. What evidence an agent needs, and how to keep it on your machine.">
+  <meta property="og:url" content="https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html">
+  <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:section" content="AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Give an AI Coding Agent Real Bug Evidence">
+  <meta name="twitter:description" content="An agent that can't see the bug guesses. Evidence handoff via Markdown, bundles and a local MCP bridge.">
+  <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html#article",
+        "headline": "How to give an AI coding agent real bug evidence (MCP, Markdown and bundles)",
+        "description": "Three ways to hand reproducible bug evidence to an AI coding agent — paste Markdown, share an evidence bundle, or pair a local MCP bridge — with setup steps, a security model, and an example prompt.",
+        "url": "https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "isPartOf": { "@type": "Blog", "name": "Ondalume Blog", "url": "https://ondalume.com/blog/" },
+        "about": { "@type": "SoftwareApplication", "name": "BugPacket", "url": "https://ondalume.com/bugpacket/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "How to give an AI coding agent real bug evidence", "item": "https://ondalume.com/blog/give-bug-evidence-to-ai-agent-mcp.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can an AI coding agent reproduce a browser bug by itself?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Usually not the one your user hit. The bug often lives in a logged-in session, a specific account state, or data the agent cannot access. What the agent needs is captured evidence — screenshot, console errors, failed requests, exact steps and environment — handed over in a form it can read: Markdown, an evidence bundle, or a local MCP bridge." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the BugPacket MCP bridge and is it safe?",
+            "acceptedAnswer": { "@type": "Answer", "text": "bugpacket-mcp is a local companion package (npx bugpacket-mcp) that lets a local MCP client such as Claude Code or Cursor read bug evidence you captured in Chrome. It binds only to 127.0.0.1, requires a pairing token, exposes read-only tools, and cannot trigger captures or control your browser. Evidence stays on your machine; nothing is uploaded." }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my agent runs in the cloud, not on my machine?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A cloud agent cannot read evidence from your disk or your localhost. Paste the Markdown report into the conversation, file it in your tracker, or upload the evidence bundle. Review the report first and blur anything sensitive in screenshots, as you would with any bug report you share." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Ondalume</a><span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">AI agents</span>
+    </nav>
+
+    <article id="article">
+      <span class="tag">AI agents</span>
+      <h1>How to give an AI coding agent real bug evidence</h1>
+      <p class="standfirst">An AI agent asked to fix a bug it cannot see will do what any of us would do: guess. The fix for guessing is evidence — the screenshot, console error, failed request and exact steps from the session where the bug actually happened — handed over in a form the agent can read. There are three ways to do that, from a paste to a local MCP bridge.</p>
+      <div class="byline">
+        <span>By <strong>Ondalume</strong></span><span aria-hidden="true">·</span>
+        <time datetime="2026-12-25">December 25, 2026</time><span aria-hidden="true">·</span>
+        <span>8 min read</span>
+      </div>
+
+      <h2>Why agents hit a wall on browser bugs</h2>
+      <p>Coding agents are good at reading code. Browser bugs, though, rarely live in the code alone — they live in a state: this account, on this plan, with this data, at this viewport, after these clicks. The agent cannot log in as your customer, cannot see the staging admin behind your VPN, and cannot know that the quote request returned <code>422</code> three seconds before the button went dead.</p>
+      <p>So the conversation goes: <em>"The checkout button doesn't work."</em> The agent searches the codebase, finds three plausible causes, and patches the most likely one. Sometimes that's right. Often it fixes a bug nobody had, while the real one — visible in one console error — survives. The bottleneck is not the model's intelligence. It is that nobody handed it the evidence. (What counts as evidence, and why each piece matters, is covered in <a href="why-bug-reports-need-console-logs.html">why bug reports need console logs, failed requests and reproduction steps</a>.)</p>
+
+      <h2>What an agent actually needs</h2>
+      <ul>
+        <li><strong>The error, verbatim.</strong> Console messages and stack traces are searchable text. An agent given <code>TypeError: Cannot read properties of undefined (reading 'discountId') at checkout.js:214</code> starts at the right file instead of the whole repo.</li>
+        <li><strong>Failed requests as data.</strong> Method, path, status, timing. A <code>422</code> on <code>POST /api/checkout/quote</code> tells the agent the payload contract broke before the UI did.</li>
+        <li><strong>Exact steps and environment.</strong> The click path, URL, browser, viewport and account conditions turn "sometimes" into a reproduction the agent can reason about — and a test it can write.</li>
+        <li><strong>The screenshot, annotated and blurred.</strong> Layout and state at the moment of failure, with customer data destructively removed before it goes anywhere.</li>
+        <li><strong>Expected vs. actual.</strong> The one part no capture tool can infer, and the part that defines "fixed."</li>
+      </ul>
+      <p>Format matters as much as content. Structured Markdown or JSON beats a paragraph of prose, because the agent can quote fields back, diff expected against actual, and cite the exact error it is fixing.</p>
+
+      <h2>Route 1: paste the Markdown report</h2>
+      <p>The simplest handoff works with every agent, cloud or local: capture the evidence as a Markdown report and paste it into the conversation or the tracker issue the agent is working from. No setup, no accounts, no new permissions. If you file by hand, our free <a href="/bugpacket/bug-report-template.html">bug report template</a> is shaped for exactly this. If you capture with <a href="/bugpacket/">BugPacket</a>, "Copy report" puts the whole packet — steps, console errors, failed requests, environment — on your clipboard.</p>
+      <p>The limit is the screenshot: pasted text carries the report, not the image. For many bugs the text is the diagnosis and the image is decoration. For layout bugs, use route 2 or 3.</p>
+
+      <h2>Route 2: share the evidence bundle</h2>
+      <p>An evidence bundle (a ZIP with the Markdown report, structured JSON, and the annotated screenshot) is the complete record: everything the agent needs, in files it can open. This suits cloud agents and async workflows — attach the bundle to the issue, and whoever picks it up, human or agent, starts from the same facts.</p>
+      <p>Two habits make bundles safe to share. Blur sensitive regions in the screenshot <em>before</em> exporting, with pixelation that destroys the underlying pixels rather than covering them. And keep bodies, headers, tokens and typed input values out of the capture entirely — method, status and timing carry the diagnostic value without the payload.</p>
+
+      <h2>Route 3: pair a local MCP bridge</h2>
+      <p>If your agent runs on your machine — Claude Code, Cursor, or any MCP stdio client — you can skip the copy-paste entirely. <code>bugpacket-mcp</code> is a small local companion package: the BugPacket extension sends captured evidence to it over a loopback WebSocket, and the agent reads that evidence through MCP tools whenever you ask.</p>
+      <p>Setup takes a minute. Run the bridge (Node.js 18+, no dependencies):</p>
+      <pre><code>npx bugpacket-mcp</code></pre>
+      <p>It prints a pairing token. In the BugPacket popup, open <strong>Agent bridge settings</strong>, paste the token, and connect. Then add the server to your MCP client config:</p>
+      <pre><code>{
+  "mcpServers": {
+    "bugpacket": {
+      "command": "npx",
+      "args": ["-y", "bugpacket-mcp"]
+    }
+  }
+}</code></pre>
+      <p>Reproduce the bug, click <strong>Send evidence to agent</strong>, and ask your agent to look. It gets three read-only tools:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Tool</th><th scope="col">What the agent receives</th></tr></thead>
+          <tbody>
+            <tr><td><code>get_latest_evidence</code></td><td>The latest package: issue Markdown, metadata JSON (report, environment, console/network logs, recorded steps), and the screenshot when included</td></tr>
+            <tr><td><code>list_evidence</code></td><td>Summaries of the last 10 packages, newest first</td></tr>
+            <tr><td><code>get_evidence_bundle_info</code></td><td>Summary for one package by id, or the latest by default</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The security model, plainly</h2>
+      <p>Handing browser evidence to an agent deserves a clear-eyed look at what can go wrong. The bridge is designed so the answer is "very little":</p>
+      <ul>
+        <li><strong>Loopback only.</strong> The WebSocket binds <code>127.0.0.1</code> and rejects non-loopback peers. Nothing is reachable from your network, and evidence is never uploaded to Ondalume.</li>
+        <li><strong>Pairing token required.</strong> The extension must present the token printed at startup; wrong tokens are rejected. Treat the token like a local password.</li>
+        <li><strong>Read-only, by design.</strong> The agent can read evidence you explicitly sent. It cannot trigger captures, click anything, or control your browser.</li>
+        <li><strong>Minimized at capture.</strong> Typed input values are never recorded, request/response bodies and headers are not captured, sensitive URL values are masked, and screenshots can be blurred before sending.</li>
+        <li><strong>Bounded storage.</strong> The last 10 packages are kept on your disk; older ones are deleted.</li>
+      </ul>
+      <p>The remaining risk is the honest one: evidence contains whatever was on your screen. Review before you send, as with any bug report. And note the boundary — a <em>cloud</em> agent cannot read your localhost or your disk. For cloud agents, routes 1 and 2 are the handoff; the bridge is for agents running beside you.</p>
+
+      <h2>A prompt that uses the evidence well</h2>
+      <pre><code>Read the latest BugPacket evidence. Before changing code:
+1. Restate the bug from the evidence: steps, expected vs. actual,
+   the first console error, and any failed requests.
+2. Name the most likely cause and the file(s) involved, citing
+   the evidence for each claim. Say what is still uncertain.
+3. Propose the smallest fix, plus a regression test that would
+   have caught this.</code></pre>
+      <p>Asking the agent to restate the evidence first is not ceremony. It forces the diagnosis to be grounded in the captured facts, and it gives you a cheap checkpoint: if the restatement is wrong, you correct one paragraph instead of reviewing a wrong patch.</p>
+
+      <h2>Where this fits</h2>
+      <p>Evidence handoff is one of the places bug reporting tools genuinely differ — some keep logs behind higher plans, some upload everything to their cloud, some offer MCP on every tier. We compared the published pricing and boundaries in <a href="jam-marker-bugherd-alternatives.html">Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs</a>. BugPacket's position is the local-first one: capture in your logged-in session, keep evidence on your machine, and hand it to a person or an agent only when you choose to.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can an AI coding agent reproduce a browser bug by itself?</summary>
+          <p>Usually not the one your user hit. The bug often lives in a logged-in session, a specific account state, or data the agent cannot access. What the agent needs is captured evidence — screenshot, console errors, failed requests, exact steps and environment — in a form it can read.</p>
+        </details>
+        <details>
+          <summary>What is the BugPacket MCP bridge and is it safe?</summary>
+          <p><code>bugpacket-mcp</code> is a local package (<code>npx bugpacket-mcp</code>) that lets a local MCP client read evidence you captured in Chrome. It binds only to <code>127.0.0.1</code>, requires a pairing token, exposes read-only tools, and cannot trigger captures or control your browser. Evidence stays on your machine.</p>
+        </details>
+        <details>
+          <summary>What if my agent runs in the cloud?</summary>
+          <p>A cloud agent cannot read your disk or localhost. Paste the Markdown report, file it in your tracker, or upload the evidence bundle — after reviewing it and blurring anything sensitive, as with any shared bug report.</p>
+        </details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Give your agent evidence, not guesses</h2>
+        <p>BugPacket captures the screenshot, steps, console errors and failed requests from your logged-in Chrome session. Free unlimited captures; agent handoff included in the free advanced reports.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add BugPacket to Chrome — free</a>
+        <a class="btn btn-ghost" href="/bugpacket/">How it works</a>
+      </div>
+    </article>
+
+    <section class="more-posts" aria-label="More posts">
+      <h2>Keep reading</h2>
+      <div class="post-grid" style="padding:0">
+        <article class="post-card">
+          <span class="tag">Comparison</span>
+          <h2><a href="jam-marker-bugherd-alternatives.html">Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs</a></h2>
+          <p>Per-creator seats, member blocks, and logs behind a $149/month plan — published pricing compared.</p>
+          <a class="read" href="jam-marker-bugherd-alternatives.html">Read the comparison →</a>
+        </article>
+        <article class="post-card">
+          <span class="tag">QA practice</span>
+          <h2><a href="why-bug-reports-need-console-logs.html">Why bug reports need console logs, failed requests and reproduction steps</a></h2>
+          <p>A screenshot shows the symptom, not the cause. What each piece of evidence tells a developer.</p>
+          <a class="read" href="why-bug-reports-need-console-logs.html">Read the guide →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

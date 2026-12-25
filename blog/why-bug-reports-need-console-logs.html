@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Bug Reports Need Console Logs, Failed Requests &amp; Reproduction Steps</title>
+  <meta name="description" content="A screenshot shows the symptom, not the cause. What console errors, failed network requests, steps and environment each tell a developer — with a weak vs. strong report example and a checklist.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/why-bug-reports-need-console-logs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="Why Bug Reports Need Console Logs, Failed Requests &amp; Reproduction Steps">
+  <meta property="og:description" content="What each piece of evidence tells a developer, how to read a failed request, and a checklist that ends the follow-up round-trip.">
+  <meta property="og:url" content="https://ondalume.com/blog/why-bug-reports-need-console-logs.html">
+  <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:section" content="QA practice">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Bug Reports Need Console Logs &amp; Failed Requests">
+  <meta name="twitter:description" content="A screenshot shows the symptom, not the cause. The anatomy of a reproducible bug report.">
+  <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://ondalume.com/blog/why-bug-reports-need-console-logs.html#article",
+        "headline": "Why bug reports need console logs, failed requests and reproduction steps",
+        "description": "What console errors, failed network requests, reproduction steps and environment details each tell a developer, with a weak vs. strong bug report example and a pre-send checklist.",
+        "url": "https://ondalume.com/blog/why-bug-reports-need-console-logs.html",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "isPartOf": { "@type": "Blog", "name": "Ondalume Blog", "url": "https://ondalume.com/blog/" },
+        "about": { "@type": "SoftwareApplication", "name": "BugPacket", "url": "https://ondalume.com/bugpacket/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Why bug reports need console logs", "item": "https://ondalume.com/blog/why-bug-reports-need-console-logs.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should a bug report include so a developer can reproduce it?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A specific title, exact steps to reproduce starting from a known state, expected versus actual results, the page URL, environment details (browser, operating system, viewport, time zone), relevant console errors, failed network requests with method, status and timing, and an annotated screenshot with sensitive data blurred. Account conditions such as plan or role matter when the bug depends on them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why isn't a screenshot enough?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A screenshot shows the symptom at one moment. It does not show which request failed, what error the page threw, what the reporter clicked to get there, or whether the bug depends on viewport, account role or data. The developer then has to ask follow-up questions or guess, which is where most bug-report time actually goes." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to attach console and network logs to a bug report?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Attach the minimum that explains the bug: error messages, and failed requests as method, URL, status and timing. Do not paste passwords, tokens, request or response bodies, or customer data. Redact screenshots before sharing, and prefer tools that mask sensitive URL values and never record typed input values." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Ondalume</a><span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">QA practice</span>
+    </nav>
+
+    <article id="article">
+      <span class="tag">QA practice</span>
+      <h1>Why bug reports need console logs, failed requests and reproduction steps</h1>
+      <p class="standfirst">Most bug reports fail in the same place: they show what the page looked like, not what the page did. A screenshot is the symptom. The console error, the failed request and the click path are the cause — and they are the difference between a fix that starts immediately and a thread of follow-up questions.</p>
+      <div class="byline">
+        <span>By <strong>Ondalume</strong></span><span aria-hidden="true">·</span>
+        <time datetime="2026-12-25">December 25, 2026</time><span aria-hidden="true">·</span>
+        <span>8 min read</span>
+      </div>
+
+      <h2>The round-trip is the real cost</h2>
+      <p>Ask developers where bug-fixing time goes and few will say "writing the fix." It goes to reproduction: opening the page, guessing the account state, clicking around, and replying <em>"works on my machine — what exactly did you do?"</em> Each round-trip costs a context switch for two people and, across time zones, often a full day.</p>
+      <p>A reproducible report removes that loop. It answers, up front, the five questions a developer would otherwise have to ask: <strong>where</strong> (URL and environment), <strong>how</strong> (exact steps), <strong>what should have happened</strong> (expected), <strong>what happened instead</strong> (actual), and <strong>what the page itself reported</strong> (console errors and failed requests). The last one is the piece most often missing — and the most valuable.</p>
+
+      <h2>What a console error tells you that a screenshot can't</h2>
+      <p>When a button does nothing, the screenshot shows a button. The console shows <em>why</em> nothing happened: a <code>TypeError</code> in the click handler, a failed module load, a framework warning that a component received <code>undefined</code> where it expected an object. The error message and its stack trace usually name the file and function involved, which turns "search the codebase for the checkout flow" into "open this file."</p>
+      <p>Two details matter when you attach console output:</p>
+      <ul>
+        <li><strong>The first error, not the loudest.</strong> Pages cascade: one failed script produces ten downstream errors. The earliest timestamped error is usually the cause; the rest are consequences. A report that preserves order saves the developer from chasing symptoms.</li>
+        <li><strong>Errors in context.</strong> An error alone is a clue; an error that appears right after step 3 of the reproduction path is a diagnosis. Timestamps aligned with the step trail are what make logs readable instead of a wall of red text.</li>
+      </ul>
+
+      <h2>Failed requests: the status code is the story</h2>
+      <p>Half of modern web bugs are not rendering bugs at all — the page is fine, the data never arrived. A failed network request, recorded as method, URL, status and timing, sorts the bug into the right team before anyone opens an editor:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">What failed</th><th scope="col">What it usually means</th><th scope="col">Who owns it</th></tr></thead>
+          <tbody>
+            <tr><td><code>401</code> / <code>403</code></td><td>Session expired, permission or role problem, token not sent</td><td>Auth / backend</td></tr>
+            <tr><td><code>404</code> on an API route</td><td>Wrong endpoint, environment mismatch, feature not deployed</td><td>Frontend config or backend routing</td></tr>
+            <tr><td><code>422</code> / <code>400</code> on submit</td><td>Validation rejected the payload — the form sent something the API refuses</td><td>Frontend payload or API contract</td></tr>
+            <tr><td><code>500</code> / <code>502</code> / <code>503</code></td><td>Server error or an upstream dependency down</td><td>Backend / infrastructure</td></tr>
+            <tr><td>CORS error, no status</td><td>The browser blocked the response before your code saw it</td><td>Backend headers / environment</td></tr>
+            <tr><td>Request pending, then timeout</td><td>Slow query, cold start, or a hanging dependency</td><td>Backend performance</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Note what is <em>not</em> needed: request and response bodies, headers, cookies. Method, path, status and duration carry almost all of the diagnostic value with none of the sensitive payload. The same applies to the URL — query values that look like tokens or IDs should be masked before the report leaves your machine.</p>
+
+      <h2>Steps and environment: making "sometimes" into "always"</h2>
+      <p>Intermittent bugs are usually deterministic bugs with an unrecorded condition. The step trail and environment are how that condition gets recorded:</p>
+      <ul>
+        <li><strong>Steps from a known state.</strong> "Open Settings → Billing → click Upgrade" reproduces; "the upgrade page is broken" does not. Include the starting point — logged in as which role, on which plan, with what data present.</li>
+        <li><strong>Viewport and device.</strong> A layout bug at 1280×720 may not exist at 1920×1080, and a tap target problem may only appear with touch. Browser, OS, viewport and zoom belong in every report.</li>
+        <li><strong>Time and time zone.</strong> "It failed at 14:03 KST" lets backend engineers find the exact server log line. Without a timestamp, they are searching a haystack.</li>
+        <li><strong>Expected vs. actual, in one sentence each.</strong> This is the part only the reporter can write, and the part no tool can infer. "Expected: invoice PDF downloads. Actual: spinner for 30s, then nothing."</li>
+      </ul>
+
+      <h2>Weak report, strong report</h2>
+      <p>The same bug, filed two ways. (Illustrative example.)</p>
+      <blockquote>"Checkout button broken, see screenshot. Urgent."</blockquote>
+      <pre><code>Title: Checkout "Pay" button does nothing after applying a coupon
+
+Steps:
+1. Log in as a Pro user, open /cart with 1 item
+2. Apply coupon SAVE10 (accepted, total updates)
+3. Click "Pay"
+
+Expected: Payment sheet opens.
+Actual: Nothing happens. No spinner, no error message.
+
+Console: TypeError: Cannot read properties of undefined
+  (reading 'discountId') at checkout.js:214
+Network: POST /api/checkout/quote → 422 (184ms)
+Environment: Chrome 131, macOS, 1440×900, Asia/Seoul, 14:03 KST</code></pre>
+      <p>The second version tells the developer where to look (<code>checkout.js:214</code>), what probably happened (the quote request was rejected, so <code>discountId</code> was never set), and how to reproduce it in under a minute. Nothing in it required the reporter to be an engineer — it required the evidence to be captured instead of remembered.</p>
+
+      <h2>Attach evidence, not secrets</h2>
+      <p>More evidence is not automatically better. A good report is generous with diagnostics and stingy with data:</p>
+      <ul>
+        <li>Never paste passwords, tokens, or full request/response bodies.</li>
+        <li>Blur names, emails, account numbers and typed form values in screenshots — destructively, so the pixels are gone, not covered by a removable layer.</li>
+        <li>Describe account conditions in general terms ("Pro plan, admin role") instead of identifying the customer.</li>
+        <li>Prefer capture tools that never record typed input values in the first place, so there is nothing to leak by accident.</li>
+      </ul>
+
+      <h2>The pre-send checklist</h2>
+      <ol>
+        <li>Title says what broke, where — not just "bug" or "error."</li>
+        <li>Steps start from a known state and another person could follow them.</li>
+        <li>Expected and actual results, one sentence each.</li>
+        <li>URL, browser, OS, viewport, time zone, timestamp.</li>
+        <li>Console errors in order, first error visible.</li>
+        <li>Failed requests with method, status and timing — no bodies, no tokens.</li>
+        <li>Screenshot annotated and blurred where it shows real data.</li>
+      </ol>
+      <p>If you file reports by hand, our free <a href="/bugpacket/bug-report-template.html">Markdown bug report template</a> has exactly these sections ready to copy into GitHub, Jira or Linear. If you would rather not assemble evidence manually, that assembly is what <a href="/bugpacket/">BugPacket</a> automates: it records the steps, console errors, failed requests and environment from your logged-in Chrome session, and you add the title and expected behavior. How the pricing of tools that do this compares is covered in <a href="jam-marker-bugherd-alternatives.html">our Jam, Marker.io and BugHerd comparison</a>; and if the fix will be written by an AI agent, <a href="give-bug-evidence-to-ai-agent-mcp.html">here is how to hand the evidence to one</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What should a bug report include so a developer can reproduce it?</summary>
+          <p>A specific title, exact steps from a known state, expected versus actual results, the page URL, environment details (browser, OS, viewport, time zone), relevant console errors, failed network requests with method, status and timing, and an annotated screenshot with sensitive data blurred.</p>
+        </details>
+        <details>
+          <summary>Why isn't a screenshot enough?</summary>
+          <p>A screenshot shows the symptom at one moment. It doesn't show which request failed, what error the page threw, what the reporter clicked to get there, or whether the bug depends on viewport, role or data. The developer then has to ask follow-up questions or guess — which is where most bug-report time actually goes.</p>
+        </details>
+        <details>
+          <summary>Is it safe to attach console and network logs?</summary>
+          <p>Attach the minimum that explains the bug: error messages, and failed requests as method, URL, status and timing. Don't paste passwords, tokens, bodies or customer data. Redact screenshots before sharing, and prefer tools that mask sensitive URL values and never record typed input values.</p>
+        </details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Capture the evidence, skip the round-trip</h2>
+        <p>BugPacket records steps, console errors, failed requests and environment from your real, logged-in Chrome session — free and unlimited for basic captures, no account needed.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add BugPacket to Chrome — free</a>
+        <a class="btn btn-ghost" href="/bugpacket/bug-report-template.html">Get the free template</a>
+      </div>
+    </article>
+
+    <section class="more-posts" aria-label="More posts">
+      <h2>Keep reading</h2>
+      <div class="post-grid" style="padding:0">
+        <article class="post-card">
+          <span class="tag">Comparison</span>
+          <h2><a href="jam-marker-bugherd-alternatives.html">Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs</a></h2>
+          <p>Per-creator seats, member blocks, and logs behind a $149/month plan — published pricing compared.</p>
+          <a class="read" href="jam-marker-bugherd-alternatives.html">Read the comparison →</a>
+        </article>
+        <article class="post-card">
+          <span class="tag">AI agents</span>
+          <h2><a href="give-bug-evidence-to-ai-agent-mcp.html">How to give an AI coding agent real bug evidence</a></h2>
+          <p>Markdown, a bundle, or a local MCP bridge — plus the security model that keeps evidence on your machine.</p>
+          <a class="read" href="give-bug-evidence-to-ai-agent-mcp.html">Read the walkthrough →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
