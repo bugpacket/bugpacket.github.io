@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BugPacket captures bugs and inspects accessibility, performance, SEO and broken links in one Check everything run (plus visual diff when a baseline exists) from your real, logged-in Chrome session — then turns the evidence into an actionable QA report. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
-  <title>BugPacket by Ondalume — Stop sending screenshots. Send evidence.</title>
+  <meta name="description" content="BugPacket, a local-first bug report Chrome extension, captures screenshots, console logs and steps in your logged-in session. Free unlimited captures.">
+  <title>BugPacket — Bug Report Chrome Extension With Console Logs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
@@ -194,6 +194,8 @@
     tr:last-child td{border-bottom:0}
     .ours{background:#f5f3ff;color:var(--violet);font-weight:600}
     .note{font-size:13px;color:var(--muted);margin-top:14px}
+    .note a{color:var(--violet);font-weight:600}
+    .note a:hover{text-decoration:underline}
 
     /* ---------- pricing ---------- */
     .pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:0 auto}
@@ -341,12 +343,12 @@
 <link rel="canonical" href="https://ondalume.com/bugpacket/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ondalume">
-<meta property="og:title" content="BugPacket by Ondalume — Stop sending screenshots. Send evidence.">
-<meta property="og:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, one-click Check everything page checks, Open in app results, and local AI-agent handoff. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
+<meta property="og:title" content="BugPacket — Bug Report Chrome Extension With Console Logs">
+<meta property="og:description" content="BugPacket, a local-first bug report Chrome extension, captures screenshots, console logs and steps in your logged-in session. Free unlimited captures.">
 <meta property="og:url" content="https://ondalume.com/bugpacket/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BugPacket by Ondalume — Stop sending screenshots. Send evidence.">
-<meta name="twitter:description" content="BugPacket captures reproducible bug evidence from your real, logged-in Chrome session — annotated screenshots, console and network logs, recorded steps, one-click Check everything page checks, Open in app results, and local AI-agent handoff. Capture data is not uploaded; only what you explicitly share to a team workspace is stored on our server.">
+<meta name="twitter:title" content="BugPacket — Bug Report Chrome Extension With Console Logs">
+<meta name="twitter:description" content="BugPacket, a local-first bug report Chrome extension, captures screenshots, console logs and steps in your logged-in session. Free unlimited captures.">
 <meta property="og:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
 <meta name="twitter:image" content="https://ondalume.com/bugpacket/assets/hero-packet.webp">
 <link rel="icon" type="image/png" href="assets/bugpacket-icon.png">
@@ -650,7 +652,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note">Competitor details from public pricing pages reviewed December 2026; check each vendor for current terms.</p>
+      <p class="note">Competitor details from public pricing pages reviewed December 2026; check each vendor for current terms. Detailed comparisons: <a href="/bugpacket/compare/jam">BugPacket vs Jam</a> · <a href="/bugpacket/compare/marker-io">BugPacket vs Marker.io</a> · <a href="/bugpacket/compare/bugherd">BugPacket vs BugHerd</a>.</p>
     </div>
   </section>
 
@@ -758,11 +760,19 @@
         <a href="#how">How it works</a>
         <a href="#privacy">Privacy</a>
         <a href="#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
         <a href="/privacy.html">Privacy policy</a>
+      </div>
+      <div class="foot-col">
+        <h4>Compare</h4>
+        <a href="/bugpacket/compare/jam">BugPacket vs Jam</a>
+        <a href="/bugpacket/compare/marker-io">BugPacket vs Marker.io</a>
+        <a href="/bugpacket/compare/bugherd">BugPacket vs BugHerd</a>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <a href="/">About Ondalume</a>
+        <a href="/blog/">Blog</a>
         <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
         <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
       </div>
