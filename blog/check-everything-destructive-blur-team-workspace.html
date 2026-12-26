@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Everything, Destructive Blur &amp; Team Workspace — Ondalume Blog</title>
+  <meta name="description" content="How BugPacket's Check everything, destructive screenshot blur and explicit team-workspace sharing work together: one click of QA checks, sensitive pixels removed locally, and triage without per-seat pricing.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="One click before you file: Check everything, blur it, then share to the workspace">
+  <meta property="og:description" content="One click of QA checks, destructive blur for sensitive screens, and explicit sharing to a team workspace — without uploading evidence by default or paying per seat.">
+  <meta property="og:url" content="https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html">
+  <meta property="og:image" content="https://ondalume.com/blog/assets/thumb-check-everything-destructive-blur-team-workspace.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BugPacket Check everything workflow: a blurred admin screen, QA checks passing, and sharing to a team workspace">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="article:section" content="Product">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Check everything, blur it, then share to the workspace">
+  <meta name="twitter:description" content="One click of QA checks, destructive blur, and explicit workspace sharing — evidence stays local until you send it.">
+  <meta name="twitter:image" content="https://ondalume.com/blog/assets/thumb-check-everything-destructive-blur-team-workspace.png">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html#article",
+        "headline": "One click before you file: Check everything, blur it, then share to the workspace",
+        "description": "How BugPacket's Check everything, destructive screenshot blur and explicit team-workspace sharing work together: one click of QA checks, sensitive pixels removed locally, and triage without per-seat pricing.",
+        "image": "https://ondalume.com/blog/assets/thumb-check-everything-destructive-blur-team-workspace.png",
+        "url": "https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "isPartOf": { "@type": "Blog", "name": "Ondalume Blog", "url": "https://ondalume.com/blog/" },
+        "about": { "@type": "SoftwareApplication", "name": "BugPacket", "url": "https://ondalume.com/bugpacket/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Check everything, blur, then share", "item": "https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Check everything include?",
+            "acceptedAnswer": { "@type": "Answer", "text": "One click runs BugPacket's advanced QA checks together — accessibility, performance, SEO and broken-link checks, plus a visual diff against a saved baseline for the same site — and attaches the results to the report, alongside the annotated screenshot, recorded steps, environment, and the console and network logs from the basic capture. It counts as a single advanced report." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the blur reversible?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The blur is destructive: the pixels underneath are removed from the image itself before it leaves your machine, rather than covered by a layer someone could remove later. Review the result before you send it, because there is nothing underneath to recover." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my bug evidence go?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nowhere by default. Reports are assembled locally in your browser. Evidence leaves your machine only when you send it to a tracker, hand it to a local AI agent, or explicitly share it to a team workspace; only workspace-shared items are stored on our server." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is free, and what does Pro cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Basic captures, including console and network logs, recorded steps and basic Markdown reports, are free and unlimited, with no account needed. Advanced checks and sharing are free for 15 reports a month. Pro is $9.9/month or $99/year per person, unlimited, with no per-seat billing; each teammate is on their own plan." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to capture a bug?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Capture never requires an account. Optional Google sign-in in the BugPacket app is what unlocks team workspaces, and it also links a Pro subscription to your account so there is no license key to re-enter." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does BugPacket record video or offer a client widget?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. There is no video or instant replay, no guest widget, and no client-facing project board; reporters install the Chrome extension. If clients need to file feedback from your site, Jam, Marker.io or BugHerd are the better fit." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Ondalume</a><span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Product</span>
+    </nav>
+    <article id="article">
+      <span class="tag">Product</span>
+      <h1>One click before you file: Check everything, blur it, then share to the workspace</h1>
+      <p class="standfirst">Most bug reports fail after the screenshot: the follow-up questions start, and the sensitive data in the image becomes a problem of its own. BugPacket's answer is a short sequence — run every QA check in one click, blur what must not leave the machine destructively, then share the result to a team workspace only when you decide to.</p>
+      <div class="byline">
+        <span>By <strong>Ondalume</strong></span><span aria-hidden="true">·</span>
+        <time datetime="2026-12-26">December 26, 2026</time><span aria-hidden="true">·</span>
+        <span>7 min read</span>
+      </div>
+      <figure class="article-hero"><img src="assets/thumb-check-everything-destructive-blur-team-workspace.png" alt="BugPacket Check everything workflow: a blurred admin screen, QA checks passing, and sharing to a team workspace" width="1200" height="630" fetchpriority="high"></figure>
+
+      <p>A screenshot shows the symptom — not which request failed, what the console complained about, or what the reporter clicked to get there. So the developer asks, the reporter goes back to the page, and a five-minute report becomes a thread. We covered <a href="why-bug-reports-need-console-logs.html">why bug reports need console logs, failed requests and reproduction steps</a> earlier; this post is about the workflow that assembles that evidence, and the two decisions that usually block it: sensitive screens, and where the report goes next.</p>
+      <p><a href="/bugpacket/">BugPacket</a> captures evidence from the Chrome session you are already logged into. Three pieces work as one motion, each removing a reason people file thin reports — or none at all.</p>
+
+      <h2>1. Check everything, in one click</h2>
+      <p>Running checks one by one is the kind of chore that gets skipped under time pressure. <strong>Check everything</strong> runs BugPacket's advanced QA checks together, in a single action, and attaches the results to the report you are already filing:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Check</th><th scope="col">What it answers for the person triaging</th></tr></thead>
+        <tbody>
+          <tr><td>Accessibility</td><td>Is this page usable with a keyboard and a screen reader, or is the visible bug one of several?</td></tr>
+          <tr><td>Performance</td><td>Is the page slow in a way that explains the report, or is the slowness beside the point?</td></tr>
+          <tr><td>SEO</td><td>Are the basics — titles, metadata, structure — intact on this page?</td></tr>
+          <tr><td>Broken links</td><td>Do the links on this page still go anywhere?</td></tr>
+          <tr><td>Visual diff</td><td>What changed visually against a saved baseline for the same site?</td></tr>
+        </tbody>
+      </table></div>
+      <p>These sit on top of the basic capture: console errors, failed network requests, recorded steps and environment are part of every capture, so the developer sees the error behind the screenshot. Basic captures are <strong>free and unlimited</strong>; advanced checks and sharing — Check everything included — are free for 15 reports a month. One run counts as a single advanced report, and re-exporting that report to the app, a copy, a share link or a tracker never counts it again.</p>
+      <p>The honest limit: these checks describe the page you are on, in the state you captured it — a fast, broad pass attached to a concrete bug, not a substitute for a full audit or a test suite.</p>
+
+      <h2>2. Blur it destructively, before it leaves</h2>
+      <p>The screens where bugs matter most are often the ones you cannot upload: a client's staging environment, an internal admin, a record with real names in it. The usual workaround — a rectangle drawn over the sensitive part — is weaker than it looks. If it is a layer or annotation object over an intact original, whoever receives the file may peel it back and read what was underneath.</p>
+      <p>BugPacket's blur is <strong>destructive</strong>: the pixels under the blur are removed from the image itself, so the file that leaves your machine no longer contains them. You annotate and blur locally, review the exact result, and only that result is sent. The trade-off, plainly: destructive means irreversible — blur the wrong region and you recapture.</p>
+      <div class="callout">
+        <p class="callout-title">Blur is one layer, not the whole privacy story</p>
+        <p>Typed input values are never recorded in the step trail, request and response bodies and headers are not captured, and sensitive URL values are masked. Blur handles what is visible on screen; those rules handle what a screenshot never shows. The full detail is in our <a href="/privacy.html">privacy policy</a>.</p>
+      </div>
+      <p>Illustrative example: a support engineer reproduces a totals bug on a customer's account page. The screenshot shows the wrong number; the customer's name, email and account identifier are blurred out of the pixels. The console error and failed request travel with the report, so engineering gets the cause without the customer data leaving in readable form.</p>
+
+      <h2>3. Share to the team workspace, explicitly</h2>
+      <p>If nothing is uploaded, how does the team triage? Sharing is an action, not a default. Capture data is not uploaded when you record a bug; when a report needs other eyes, you share it explicitly to the team workspace in the BugPacket app. Only workspace-shared items are stored on our server — everything else stays where it was captured.</p>
+      <p>Capture never requires an account; optional Google sign-in in the app unlocks workspaces and links Pro to your account, so there is no license key to re-enter. And there is no per-seat or member-block billing: each person is on their own plan, so cost does not step up when another QA, PM or support teammate starts filing. See <a href="jam-marker-bugherd-alternatives.html">our Jam, Marker.io and BugHerd comparison</a> for how seat pricing behaves elsewhere.</p>
+
+      <h2>The whole sequence, end to end</h2>
+      <ol>
+        <li><strong>Reproduce the bug</strong> in your logged-in Chrome session while BugPacket records the steps, console errors, failed requests and environment.</li>
+        <li><strong>Annotate and blur.</strong> Mark the broken element; blur names, emails, account numbers — destructively, so the pixels are gone.</li>
+        <li><strong>Click Check everything.</strong> Accessibility, performance, SEO, broken-link and visual-diff results attach to the same report, counted once.</li>
+        <li><strong>Open it in the app</strong> to review the detailed results, or copy the Markdown report straight into your tracker.</li>
+        <li><strong>Share to the workspace</strong> if the team needs to triage it together — an explicit step, taken when you are ready, with the blurred image you already approved.</li>
+      </ol>
+      <p>That combination is the point: one click answers the follow-up questions before they are asked, destructive blur makes sensitive screens fileable, and explicit sharing gives the team a place to triage without turning every capture into an upload.</p>
+
+      <h2>What it costs, plainly</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Captures and basic reports</td><td>Unlimited, logs and steps included, no account needed</td><td>Unlimited</td></tr>
+          <tr><td>Advanced checks and sharing</td><td>15 reports a month, Check everything included</td><td>Unlimited</td></tr>
+          <tr><td>Price</td><td>$0</td><td>$9.9/month or $99/year per person, no seat pricing</td></tr>
+        </tbody>
+      </table></div>
+      <p>Free is meant to be genuinely usable: file a handful of advanced reports a month and you may never need Pro, which exists for people who run checks and share all day. Details are in the <a href="/bugpacket/#pricing">pricing section</a>.</p>
+
+      <h2>Where this is not the right tool</h2>
+      <p>BugPacket has <strong>no video or instant replay</strong>, <strong>no guest widget</strong> for clients, and no client-facing project board. Reporters install the Chrome extension — right for an internal team, wrong for collecting client feedback. If that is your use case, Jam, Marker.io or BugHerd fit better.</p>
+      <p>BugPacket fits a narrower job: your own team files the bugs, the screens are sensitive, evidence stays local until someone sends it, and whoever fixes the bug — or <a href="give-bug-evidence-to-ai-agent-mcp.html">the AI agent you hand it to</a> — needs more than a screenshot.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What does Check everything include?</summary><p>One click runs BugPacket's advanced QA checks together — accessibility, performance, SEO and broken-link checks, plus a visual diff against a saved baseline for the same site — and attaches the results to the report, alongside the annotated screenshot, recorded steps, environment, and the console and network logs from the basic capture. It counts as a single advanced report.</p></details>
+        <details><summary>Is the blur reversible?</summary><p>No. The blur is destructive: the pixels underneath are removed from the image itself before it leaves your machine, rather than covered by a layer someone could remove later. Review the result before you send it, because there is nothing underneath to recover.</p></details>
+        <details><summary>Where does my bug evidence go?</summary><p>Nowhere by default. Reports are assembled locally in your browser. Evidence leaves your machine only when you send it to a tracker, hand it to a local AI agent, or explicitly share it to a team workspace; only workspace-shared items are stored on our server.</p></details>
+        <details><summary>What is free, and what does Pro cost?</summary><p>Basic captures, including console and network logs, recorded steps and basic Markdown reports, are free and unlimited, with no account needed. Advanced checks and sharing are free for 15 reports a month. Pro is $9.9/month or $99/year per person, unlimited, with no per-seat billing; each teammate is on their own plan.</p></details>
+        <details><summary>Do I need an account to capture a bug?</summary><p>No. Capture never requires an account. Optional Google sign-in in the BugPacket app is what unlocks team workspaces, and it also links a Pro subscription to your account so there is no license key to re-enter.</p></details>
+        <details><summary>Does BugPacket record video or offer a client widget?</summary><p>No. There is no video or instant replay, no guest widget, and no client-facing project board; reporters install the Chrome extension. If clients need to file feedback from your site, Jam, Marker.io or BugHerd are the better fit.</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Try the sequence on your next bug</h2>
+        <p>Free unlimited captures with logs included, no account needed. Advanced checks and sharing free 15/month; Pro $9.9/month, no seat pricing.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add BugPacket to Chrome — free</a>
+        <a class="btn btn-ghost" href="/bugpacket/">How it works</a>
+      </div>
+    </article>
+
+    <section class="more-posts" aria-label="More posts">
+      <h2>Keep reading</h2>
+      <div class="post-grid" style="padding:0">
+        <article class="post-card">
+          <a class="post-thumb" href="why-bug-reports-need-console-logs.html" tabindex="-1" aria-hidden="true"><img src="assets/thumb-why-bug-reports-need-console-logs.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <span class="tag">QA practice</span>
+          <h2><a href="why-bug-reports-need-console-logs.html">Why bug reports need console logs, failed requests and reproduction steps</a></h2>
+          <p>A screenshot shows the symptom, not the cause — the anatomy of a reproducible report.</p>
+          <a class="read" href="why-bug-reports-need-console-logs.html">Read the guide →</a>
+        </article>
+        <article class="post-card">
+          <a class="post-thumb" href="jam-marker-bugherd-alternatives.html" tabindex="-1" aria-hidden="true"><img src="assets/thumb-jam-marker-bugherd-alternatives.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <span class="tag">Comparison</span>
+          <h2><a href="jam-marker-bugherd-alternatives.html">Jam, Marker.io and BugHerd alternatives: what bug reporting actually costs</a></h2>
+          <p>Per-creator seats, member blocks, and logs behind a $149/month plan — published pricing compared.</p>
+          <a class="read" href="jam-marker-bugherd-alternatives.html">Read the comparison →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Compare</h4>
+        <a href="/bugpacket/compare/jam">BugPacket vs Jam</a>
+        <a href="/bugpacket/compare/marker-io">BugPacket vs Marker.io</a>
+        <a href="/bugpacket/compare/bugherd">BugPacket vs BugHerd</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
