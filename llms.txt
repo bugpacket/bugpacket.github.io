@@ -84,6 +84,12 @@ through the read-only tools listed above.
 
 - [Ondalume Blog](https://ondalume.com/blog/): Writing on bug reporting,
   QA evidence, and handing evidence to developers and AI agents.
+- [Check everything, blur, then share to the workspace](https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html):
+  One click runs accessibility, performance, SEO, broken-link and visual-diff
+  checks as a single advanced report; destructive blur removes sensitive
+  pixels locally; workspace sharing is explicit, only shared items are stored
+  server-side; free unlimited captures, advanced free 15/mo, Pro $9.9/mo or
+  $99/yr, no seat pricing, no video or guest widget.
 - [Jam, Marker.io and BugHerd alternatives](https://ondalume.com/blog/jam-marker-bugherd-alternatives.html):
   Published pricing compared (checked 2026-12-23) — Jam per-creator seats,
   Marker.io console logs on the $149/mo Team plan, BugHerd member blocks;
