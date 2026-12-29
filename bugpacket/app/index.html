@@ -329,7 +329,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
           <li><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg></span><strong>Saved reports</strong><small>Reopen anytime</small></li>
           <li><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3 20 3.5"/><path d="M16.5 7l3 3"/><path d="M13.8 9.7l2.2 2.2"/></svg></span><strong>License recovery</strong><small>Pro auto-connects</small></li>
         </ul>
-          <p class="sb-coupon"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2" stroke-dasharray="0.1 3.2"/></svg></span><span>Send feedback after sign-in — we'll email you a coupon for <strong>one month of Pro free</strong>.</span></p>
+          <p class="sb-coupon"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2" stroke-dasharray="0.1 3.2"/></svg></span><span>Sign up and get <strong>one month of Pro free</strong> — no card required, and no auto-charge when it ends.</span></p>
           <div class="actions"><button type="button" data-go-view="workspace">Sign in with Google — free</button></div>
           <p class="sb-note">Capture never needs an account.</p>
         </div>
@@ -340,7 +340,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       </section>
       <section class="card" id="welcome-panel" hidden style="margin-bottom:18px" aria-live="polite">
         <h2>Welcome to BugPacket 🎉</h2>
-        <p>Your free account is ready — team workspace, saved reports and automatic Pro connection are on. Tell us what works and what doesn't, and we'll email you a coupon for <strong>one month of Pro free</strong> as a thank-you.</p>
+        <p>Your <strong>one-month Pro trial</strong> is active — no card required, and it will not auto-charge. When the trial ends you simply return to Free. Team workspace and saved reports are on too.</p>
         <div class="actions"><a class="btn" href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Send feedback</a><button class="secondary" type="button" id="welcome-dismiss">Maybe later</button></div>
       </section>
 
@@ -562,7 +562,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div class="ws-hero">
         <span class="badge" id="ws-account-badge">Account</span>
         <h2 id="ws-account-title">Sign in to use workspaces</h2>
-        <p id="ws-account-text">Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users who send feedback get a coupon for one month of Pro free.</p>
+        <p id="ws-account-text">Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users get one month of Pro free, no card and no auto-charge.</p>
         <div class="actions" style="margin-bottom:0">
           <div id="google-signin"></div>
         </div>
@@ -2181,14 +2181,31 @@ function wsErr(err){
 function wsRole(){return wsCurrent?wsCurrent.role:'';}
 function wsCanWrite(){return ['owner','admin','member'].indexOf(wsRole())>=0;}
 function wsCanAdmin(){return ['owner','admin'].indexOf(wsRole())>=0;}
+function syncExtensionPlan(){
+  try{
+    if(!window.chrome||!chrome.runtime||!chrome.runtime.sendMessage)return;
+    chrome.runtime.sendMessage('dffjkdcmjoclffaookhpnbmmmndifmhk',{
+      type:'bugpacket:account-plan',
+      plan:wsUser?wsUser.plan:'free',
+      status:wsUser?(wsUser.plan_status||'free'):'free',
+      endsAt:wsUser?(wsUser.trial_ends_at||wsUser.current_period_end||null):null
+    },function(){void chrome.runtime.lastError;});
+  }catch(e){}
+}
+function planLabel(){
+  if(!wsUser)return 'Free';
+  if(wsUser.is_trial&&wsUser.trial_ends_at)return 'Pro trial until '+new Date(wsUser.trial_ends_at).toLocaleDateString();
+  return wsUser.plan==='pro'?'Pro':'Free';
+}
 function renderAccount(){
+  syncExtensionPlan();
   var enabled=acct&&acct.isAccountEnabled();
   var navAcct=$('nav-account'),navSignin=$('nav-signin-wrap');
   if(navAcct&&navSignin){
     navAcct.hidden=!wsUser;navSignin.hidden=Boolean(wsUser);
     if(wsUser){
       $('nav-name').textContent=wsUser.display_name||wsUser.email;
-      $('nav-plan').textContent=(wsUser.plan==='pro'?'Pro':'Free')+' plan';
+      $('nav-plan').textContent=planLabel()+' plan';
       var av=$('nav-avatar');
       if(wsUser.avatar_url){av.src=wsUser.avatar_url;av.hidden=false;}else{av.hidden=true;av.removeAttribute('src');}
     }
@@ -2199,13 +2216,14 @@ function renderAccount(){
     $('ws-account-title').textContent='Google sign-in is not configured yet';
     $('ws-account-text').textContent='The workspace is built, but sign-in turns on once the Google client and account API are connected. Free capture needs no account either way.';
   }else if(wsUser){
-    $('ws-account-badge').textContent=(wsUser.plan==='pro'?'Pro':'Free')+' plan';
+    $('ws-account-badge').textContent=planLabel()+' plan';
     $('ws-account-title').textContent='Signed in as '+(wsUser.display_name||wsUser.email);
     $('ws-account-text').textContent=wsUser.email+' · Each teammate keeps their own plan; workspaces are shared, seats are not billed.';
+    var pc=$('plan-current');if(pc)pc.textContent=wsUser.is_trial?('Pro trial active until '+new Date(wsUser.trial_ends_at).toLocaleDateString()+' — no card, no auto-charge. You return to Free automatically unless you upgrade.'):('Current plan: '+planLabel()+'.');
   }else{
     $('ws-account-badge').textContent='Account';
     $('ws-account-title').textContent='Sign in to use workspaces';
-    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users who send feedback get a coupon for one month of Pro free.';
+    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users get one month of Pro free, no card and no auto-charge.';
   }
   $('ws-main').hidden=!wsUser;
   var sb=$('signup-benefits');if(sb)sb.hidden=Boolean(wsUser)||!enabled;
