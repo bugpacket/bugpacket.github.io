@@ -76,6 +76,24 @@ h2{letter-spacing:-.02em}
 .card p.kicker{margin-bottom:6px}
 .card p.plan{margin-bottom:10px}
 .card ol,.card ul{padding-left:20px;margin:0 0 16px}
+
+.signup-benefits{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:18px;background:linear-gradient(140deg,var(--violet-soft),var(--surface) 55%)}
+.signup-benefits h2{font-size:24px;margin:10px 0 14px}
+.card ul.sb-tiles{display:grid;padding-left:0;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0;margin:0 0 14px}
+.sb-tiles li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sb-tiles strong{font-size:13.5px;line-height:1.25;color:var(--ink)}
+.sb-tiles small{font-size:12px;line-height:1.35;color:var(--muted)}
+.sb-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--violet-soft);color:var(--violet-deep);flex:none}
+.sb-icon svg{width:20px;height:20px}
+html[data-theme="dark"] .sb-icon{color:var(--violet)}
+.sb-coupon{display:flex;align-items:center;gap:10px;margin:0 0 6px!important;padding:9px 12px;border:1.5px dashed #b79cff;border-radius:12px;background:var(--surface);font-size:13.5px}
+.sb-coupon .sb-icon{background:var(--violet-deep);color:#fff}
+.sb-note{font-size:12.5px!important;margin:0!important}
+.sb-visual{margin:0}
+.sb-visual img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sb-visual figcaption{margin-top:8px;font-size:12.5px;color:var(--muted);text-align:center}
+@media(max-width:760px){.signup-benefits{grid-template-columns:1fr}.sb-tiles{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.sb-tiles{grid-template-columns:1fr}.sb-tiles li{flex-direction:row;align-items:center}.sb-tiles small{margin-left:auto;text-align:right}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0;align-items:stretch}
 .stat{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
 .stat strong{display:flex;align-items:flex-end;min-height:49px;font-size:28px;line-height:1.15;letter-spacing:-.03em}
@@ -302,6 +320,30 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <h1 id="dashboard-title" tabindex="-1">Dashboard</h1>
       <p class="sub">Your BugPacket home — reports opened on this device and their inspection results, in one place. The Chrome extension is the companion that captures and inspects in your logged-in tab; nothing is uploaded unless you share it.</p>
 
+      <section class="card signup-benefits" id="signup-benefits" hidden>
+        <div class="sb-copy">
+          <span class="badge">Free account</span>
+          <h2>Free account, more BugPacket</h2>
+          <ul class="sb-tiles">
+          <li><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4.4"/></svg></span><strong>Team workspace</strong><small>Share &amp; triage together</small></li>
+          <li><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8A2 2 0 0 1 21 9.5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg></span><strong>Saved reports</strong><small>Reopen anytime</small></li>
+          <li><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3 20 3.5"/><path d="M16.5 7l3 3"/><path d="M13.8 9.7l2.2 2.2"/></svg></span><strong>License recovery</strong><small>Pro auto-connects</small></li>
+        </ul>
+          <p class="sb-coupon"><span class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2" stroke-dasharray="0.1 3.2"/></svg></span><span>Send feedback after sign-in — we'll email you a coupon for <strong>one month of Pro free</strong>.</span></p>
+          <div class="actions"><button type="button" data-go-view="workspace">Sign in with Google — free</button></div>
+          <p class="sb-note">Capture never needs an account.</p>
+        </div>
+        <figure class="sb-visual">
+          <img src="../assets/hero-packet.webp" alt="BugPacket app dashboard with a captured bug report" loading="lazy" />
+          <figcaption>Your reports, workspace and plan — in one home.</figcaption>
+        </figure>
+      </section>
+      <section class="card" id="welcome-panel" hidden style="margin-bottom:18px" aria-live="polite">
+        <h2>Welcome to BugPacket 🎉</h2>
+        <p>Your free account is ready — team workspace, saved reports and automatic Pro connection are on. Tell us what works and what doesn't, and we'll email you a coupon for <strong>one month of Pro free</strong> as a thank-you.</p>
+        <div class="actions"><a class="btn" href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Send feedback</a><button class="secondary" type="button" id="welcome-dismiss">Maybe later</button></div>
+      </section>
+
       <div class="dash-summary" aria-label="Key metrics">
         <button class="dash-card" type="button" data-go-view="accessibility" aria-label="Issues found — open Accessibility">
           <span class="card-top"><span class="kicker">Issues found</span><span id="dash-issues-badge" hidden></span></span>
@@ -520,7 +562,7 @@ html[data-theme="dark"] .pill.moderate{background:#431407;color:#fed7aa}
       <div class="ws-hero">
         <span class="badge" id="ws-account-badge">Account</span>
         <h2 id="ws-account-title">Sign in to use workspaces</h2>
-        <p id="ws-account-text">Free capture never needs an account. Sign in with Google to connect Pro automatically and use team workspaces.</p>
+        <p id="ws-account-text">Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users who send feedback get a coupon for one month of Pro free.</p>
         <div class="actions" style="margin-bottom:0">
           <div id="google-signin"></div>
         </div>
@@ -2163,9 +2205,10 @@ function renderAccount(){
   }else{
     $('ws-account-badge').textContent='Account';
     $('ws-account-title').textContent='Sign in to use workspaces';
-    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google to connect Pro automatically and use team workspaces.';
+    $('ws-account-text').textContent='Free capture never needs an account. Sign in with Google for a team workspace, saved reports, and automatic Pro connection (license recovery) — new users who send feedback get a coupon for one month of Pro free.';
   }
   $('ws-main').hidden=!wsUser;
+  var sb=$('signup-benefits');if(sb)sb.hidden=Boolean(wsUser)||!enabled;
   $('ws-invite-pending').hidden=!wsPendingInvite;
   if(typeof render==='function'&&document.getElementById('dash-issues-count'))render();
 }
@@ -2177,6 +2220,7 @@ function loadGoogleSignIn(){
       try{
         wsUser=await acct.loginWithIdToken(resp.credential);
         renderAccount();wsStatus('Signed in.');
+        if(wsUser&&wsUser.is_new_user){var wp=$('welcome-panel');if(wp)wp.hidden=false;showView('dashboard',true);}
         await acceptPendingInvite();
         await loadWorkspaces();
       }catch(e){wsStatus(wsErr(e));}
@@ -2357,6 +2401,7 @@ async function loadComments(){
   }catch(e){wsStatus(wsErr(e));}
 }
 $('nav-signin').addEventListener('click',function(){showView('workspace',true);});
+var wd=$('welcome-dismiss');if(wd)wd.addEventListener('click',function(){$('welcome-panel').hidden=true;});
 $('nav-signout').addEventListener('click',async function(){
   try{await acct.logout();}catch(e){}
   wsUser=null;wsList=[];wsCurrent=null;wsMembers=[];wsItems=[];wsSelected=null;
