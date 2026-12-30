@@ -84,6 +84,11 @@ through the read-only tools listed above.
 
 - [Ondalume Blog](https://ondalume.com/blog/): Writing on bug reporting,
   QA evidence, and handing evidence to developers and AI agents.
+- [From evidence to a fix plan: the flow packet](https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html):
+  Problem, evidence, rule-based cause candidates (hypotheses with basis and
+  next check, never a confirmed root cause), improvement plan and
+  verification criteria in one local-first packet; verify_change compares
+  before/after captures read-only.
 - [Check everything, blur, then share to the workspace](https://ondalume.com/blog/check-everything-destructive-blur-team-workspace.html):
   One click runs accessibility, performance, SEO, broken-link and visual-diff
   checks as a single advanced report; destructive blur removes sensitive
