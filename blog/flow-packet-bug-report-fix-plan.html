@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Evidence to a Fix Plan: The BugPacket Flow Packet — Ondalume Blog</title>
+  <meta name="description" content="A bug report usually stops at evidence. A flow packet connects problem, evidence, rule-based cause candidates, an improvement plan and verification criteria — hypotheses labeled as hypotheses, and a before/after check for the fix.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ondalume">
+  <meta property="og:title" content="From Evidence to a Fix Plan: The BugPacket Flow Packet">
+  <meta property="og:description" content="Problem, evidence, cause candidates, improvement plan, verification — how a flow packet turns a captured bug into a fixable, checkable unit of work.">
+  <meta property="og:url" content="https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html">
+  <meta property="og:image" content="https://ondalume.com/blog/assets/thumb-flow-packet-bug-report-fix-plan.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BugPacket flow packet: problem, evidence, cause candidates, improvement plan and verification in one chain">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:section" content="Product">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Evidence to a Fix Plan: The Flow Packet">
+  <meta name="twitter:description" content="Evidence tells a developer what happened. A flow packet adds where to look first, what to change, and how to prove the fix worked.">
+  <meta name="twitter:image" content="https://ondalume.com/blog/assets/thumb-flow-packet-bug-report-fix-plan.png">
+  <link rel="icon" type="image/png" href="/bugpacket/assets/bugpacket-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html#article",
+        "headline": "From evidence to a fix plan: the BugPacket flow packet",
+        "description": "How a flow packet connects problem, evidence, rule-based cause candidates, an improvement plan and verification criteria, with hypotheses labeled as hypotheses and a before/after check for the fix.",
+        "url": "https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html",
+        "image": "https://ondalume.com/blog/assets/thumb-flow-packet-bug-report-fix-plan.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "publisher": { "@type": "Organization", "name": "Ondalume", "url": "https://ondalume.com/" },
+        "isPartOf": { "@type": "Blog", "name": "Ondalume Blog", "url": "https://ondalume.com/blog/" },
+        "about": { "@type": "SoftwareApplication", "name": "BugPacket", "url": "https://ondalume.com/bugpacket/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Chrome" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ondalume", "item": "https://ondalume.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://ondalume.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Flow packet", "item": "https://ondalume.com/blog/flow-packet-bug-report-fix-plan.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the flow packet tell me the root cause?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Cause candidates are rule-based hypotheses derived from the captured signals, each with its basis and a suggested next check. They tell you where to look first; confirming the cause still takes reproduction and reading the code." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does verify_change actually compare?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It compares a before capture with an after capture of the same page and steps: whether the original console errors are absent, whether the originally failed requests now succeed or are explained, and whether any new errors or failed requests appeared. It is a read-only comparison, not a fix." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the flow packet uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. BugPacket is local-first: the packet is assembled in your browser and stays there until you copy, download or explicitly send it. Typed input values are never recorded, and request/response bodies and headers are not captured." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to article</a>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand-lockup">
+      <a class="brand" href="/" aria-label="Ondalume home">
+        <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <circle cx="21" cy="20" r="15" stroke="#0b1220" stroke-width="5" fill="none"/>
+          <circle cx="36" cy="20" r="7.5" fill="#0b1220" stroke="#fbfaf8" stroke-width="2"/>
+        </svg>
+        Ondalume
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="sub-brand" href="/bugpacket/" aria-label="BugPacket home">
+        <img src="/bugpacket/assets/bugpacket-icon.png" alt="" width="28" height="28">
+        <span>BugPacket</span>
+      </a>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="/bugpacket/#how">How it works</a>
+      <a href="/blog/">Blog</a>
+      <a href="/bugpacket/#pricing">Pricing</a>
+      <a class="nav-signin" href="/bugpacket/app/#view=workspace">Sign in</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add to Chrome — free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Ondalume</a><span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Product</span>
+    </nav>
+    <article id="article">
+      <span class="tag">Product</span>
+      <h1>From evidence to a fix plan: the flow packet</h1>
+      <p class="standfirst">A good bug report proves what happened. It rarely says where to look first, what to change, or how anyone will know the fix worked. The flow packet is BugPacket's answer to that gap: problem, evidence, cause candidates, improvement plan and verification criteria in one packet — with every guess labeled as a guess.</p>
+      <div class="byline">
+        <span>By <strong>Ondalume</strong></span><span aria-hidden="true">·</span>
+        <time datetime="2026-12-30">December 30, 2026</time><span aria-hidden="true">·</span>
+        <span>7 min read</span>
+      </div>
+      <figure class="article-hero"><img src="assets/thumb-flow-packet-bug-report-fix-plan.png" alt="BugPacket flow packet: problem, evidence, cause candidates, improvement plan and verification in one chain" width="1200" height="630" fetchpriority="high"></figure>
+
+      <p>We have written before about <a href="why-bug-reports-need-console-logs.html">why bug reports need console logs, failed requests and reproduction steps</a>, and about <a href="check-everything-destructive-blur-team-workspace.html">running the QA checks and blurring sensitive pixels before you file</a>. Both are about capturing evidence well. This post is about the step after capture, where most reports quietly stop being useful: turning evidence into a plan someone can execute and then verify.</p>
+
+      <h2>Where evidence-only reports stall</h2>
+      <p>Hand a developer a screenshot, two console errors and a failed request, and three questions remain. Which signal matters most — the 500 from the API, or the <code>TypeError</code> in the click handler? What is the first change worth making? And when the fix ships, what exactly should be re-checked to call it done?</p>
+      <p>In practice those questions get answered in a thread, days later, by whoever has context. If the person picking up the bug is an AI coding agent, the same gap shows up as a confident guess: the agent sees the symptom, invents a cause, and edits code that may not be the problem. Evidence without structure invites interpretation; interpretation without labels invites error.</p>
+
+      <h2>The five parts of a flow packet</h2>
+      <p>When you capture a bug with BugPacket, the packet is assembled locally in your browser as a chain of five parts:</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">What it contains</th><th scope="col">Question it answers</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Problem</strong></td><td>Summary, expected vs. actual result, severity from the captured signals</td><td>What is broken, and how bad is it?</td></tr>
+          <tr><td><strong>Evidence</strong></td><td>Recorded steps, console errors and warnings, failed requests, environment</td><td>What actually happened?</td></tr>
+          <tr><td><strong>Cause candidates</strong></td><td>Rule-based hypotheses, each with a confidence level, its basis in the evidence, and a suggested next check</td><td>Where should I look first?</td></tr>
+          <tr><td><strong>Improvement plan</strong></td><td>Concrete actions tied to the candidates, each with its own verify-by step</td><td>What should change?</td></tr>
+          <tr><td><strong>Verification</strong></td><td>Criteria for the after-capture: original signals resolved, nothing new broken</td><td>How will we know it is fixed?</td></tr>
+        </tbody>
+      </table></div>
+      <p>The packet also carries a short fingerprint that groups repeat captures of the same issue, so a second report of the same bug is recognizable as the same bug rather than a new mystery.</p>
+
+      <h2>Cause candidates are hypotheses, not answers</h2>
+      <p>This is the part we are most careful about. A tool that reads a stack trace and declares a root cause is overclaiming: it has not seen your code, your deploy history or your server logs. So the flow packet does something narrower and, we think, more honest. It applies rules to the captured signals and produces candidates — for example, “the backend/API may be failing or rejecting this flow server-side” when a request in the flow returned a 500, or “frontend code may be crashing on unexpected data or a missing value” when the console shows a <code>TypeError</code> reading a property of <code>undefined</code>.</p>
+      <p>Each candidate states its confidence, quotes the exact evidence it rests on, and suggests the next check: look at server logs for that endpoint at the capture time, or inspect the data shape the failing code received. A developer can disagree with a candidate in seconds because its basis is printed next to it. That is the point — a labeled hypothesis with receipts is useful; an unlabeled conclusion is a liability.</p>
+      <div class="callout"><p class="callout-title">Illustrative example</p><p>The example below is a sample scenario with sample data, generated with BugPacket's real export format. It is not a report from a real store.</p></div>
+      <pre><code>Problem: Applying a valid coupon breaks the checkout total
+         and blocks payment (severity: high)
+Evidence: 2 console errors, 1 failed request, 4 recorded steps
+
+Cause candidates (hypotheses — not a confirmed cause):
+- [medium] Frontend code may be crashing on unexpected data.
+  Basis: TypeError: Cannot read properties of undefined
+         (reading 'amount') at applyCoupon (checkout.js:482)
+  Check next: inspect the data shape the failing code received.
+- [low] The backend/API may be failing this flow server-side.
+  Basis: POST 500 /api/checkout/quote
+  Check next: server logs for this endpoint at capture time.
+
+Improvement plan:
+1. Fix or roll back the failing endpoint; show a visible
+   error state instead of failing silently.
+2. Guard the failing access; add a regression test with
+   this payload.
+3. Re-capture the same steps and compare packets.</code></pre>
+      <p>Notice what the packet does not do: it does not decide whether the 500 caused the crash or the crash is independent. It ranks the candidates, shows the evidence, and leaves the judgment to whoever owns the code.</p>
+
+      <h2>Verification is part of the report, not an afterthought</h2>
+      <p>Most bug reports end at “please fix.” The flow packet ends at “here is how we will check.” Its verification criteria are written at capture time, while the failing state is still in front of you: the same recorded steps reach the expected result, the original console errors are absent, the originally failed requests succeed or are explained, and no new errors appear.</p>
+      <p>After the fix, you re-capture the same page with the same steps and compare the two packets. Through the local MCP bridge, an AI agent can run that comparison as a read-only <code>verify_change</code> check — the same handoff we described in <a href="give-bug-evidence-to-ai-agent-mcp.html">how to give an AI coding agent real bug evidence</a>. The agent that proposed the fix does not get to grade its own work by assertion; it grades it against the before-capture.</p>
+      <p>This closes a loop that evidence-only reports leave open. “Fixed” stops being a status someone sets and becomes a comparison anyone can re-run.</p>
+
+      <h2>Local-first, because the evidence is sensitive</h2>
+      <p>A packet this detailed is exactly the kind of artifact that should not be uploaded by default. BugPacket assembles it in your browser, from your real logged-in tab, and it stays there until you copy, download or explicitly send it. Typed input values are never recorded. Request and response bodies and headers are not captured; failed requests travel as method, URL, status and timing. Authorization headers, cookies, tokens and passwords are redacted before storage.</p>
+      <p>When you do share, you choose the channel: copy the Markdown into your tracker, download the evidence bundle, hand it to a local MCP server for your coding agent, or create an encrypted share link. The share link carries text only — screenshots are excluded — and anyone with the full link can view it, so treat it like the evidence it is.</p>
+
+      <h2>What it costs, plainly</h2>
+      <p>Captures are free and unlimited, with no account needed. Advanced checks and sharing are free for 15 reports a month — one report counts once, and re-exporting or reopening the same report does not count again. New Google signups get one month of Pro free, with no card and no auto-charge; after the month the account returns to Free. Pro is $9.9/month or $99/year, flat, with no per-seat pricing, and makes advanced reports unlimited.</p>
+      <p>Where is this not the right tool? If you need video or instant replay, or a widget for customers who will never install an extension, BugPacket does not do that — we say so in our <a href="jam-marker-bugherd-alternatives.html">comparison with Jam, Marker.io and BugHerd</a>. The flow packet is for the person who can reproduce the bug in Chrome and wants the report to carry the fix plan with it.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Does the flow packet tell me the root cause?</summary><p>No. Cause candidates are rule-based hypotheses derived from the captured signals, each with its basis and a suggested next check. They tell you where to look first; confirming the cause still takes reproduction and reading the code.</p></details>
+        <details><summary>What does verify_change actually compare?</summary><p>It compares a before capture with an after capture of the same page and steps: whether the original console errors are absent, whether the originally failed requests now succeed or are explained, and whether any new errors or failed requests appeared. It is a read-only comparison, not a fix.</p></details>
+        <details><summary>Is the flow packet uploaded anywhere?</summary><p>No. BugPacket is local-first: the packet is assembled in your browser and stays there until you copy, download or explicitly send it. Typed input values are never recorded, and request/response bodies and headers are not captured.</p></details>
+      </div>
+
+      <div class="cta-box">
+        <h2>Try the flow packet on your next bug</h2>
+        <p>Free unlimited captures, logs included, no account needed. Advanced checks and sharing free 15/month; new signups get one month of Pro free, no card.</p>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dffjkdcmjoclffaookhpnbmmmndifmhk">Add BugPacket to Chrome — free</a>
+        <a class="btn btn-ghost" href="/bugpacket/">How it works</a>
+      </div>
+
+    </article>
+
+    <section class="more-posts" aria-label="More posts">
+      <h2>Keep reading</h2>
+      <div class="post-grid" style="padding:0">
+        <article class="post-card">
+          <a class="post-thumb" href="why-bug-reports-need-console-logs.html" tabindex="-1" aria-hidden="true"><img src="assets/thumb-why-bug-reports-need-console-logs.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <span class="tag">QA practice</span>
+          <h2><a href="why-bug-reports-need-console-logs.html">Why bug reports need console logs, failed requests and reproduction steps</a></h2>
+          <p>A screenshot shows the symptom, not the cause — the anatomy of a reproducible report.</p>
+          <a class="read" href="why-bug-reports-need-console-logs.html">Read the guide →</a>
+        </article>
+        <article class="post-card">
+          <a class="post-thumb" href="give-bug-evidence-to-ai-agent-mcp.html" tabindex="-1" aria-hidden="true"><img src="assets/thumb-give-bug-evidence-to-ai-agent-mcp.png" alt="" width="1200" height="630" loading="lazy"></a>
+          <span class="tag">AI agents</span>
+          <h2><a href="give-bug-evidence-to-ai-agent-mcp.html">How to give an AI coding agent real bug evidence</a></h2>
+          <p>Markdown, a bundle, or a local MCP bridge — plus the security model that keeps evidence on your machine.</p>
+          <a class="read" href="give-bug-evidence-to-ai-agent-mcp.html">Read the walkthrough →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="34" height="28" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+            <circle cx="21" cy="20" r="15" stroke="#fbfaf8" stroke-width="5" fill="none"/>
+            <circle cx="36" cy="20" r="7.5" fill="#fbfaf8" stroke="#0b1220" stroke-width="2"/>
+          </svg>
+          Ondalume
+        </div>
+        <p class="foot-tag">Illuminating the flow of work, one focused tool at a time.</p>
+      </div>
+      <div class="foot-col">
+        <h4>BugPacket</h4>
+        <a href="/bugpacket/">Overview</a>
+        <a href="/bugpacket/#how">How it works</a>
+        <a href="/bugpacket/#pricing">Pricing</a>
+        <a href="/bugpacket/bug-report-template.html">Bug report template</a>
+      </div>
+      <div class="foot-col">
+        <h4>Compare</h4>
+        <a href="/bugpacket/compare/jam">BugPacket vs Jam</a>
+        <a href="/bugpacket/compare/marker-io">BugPacket vs Marker.io</a>
+        <a href="/bugpacket/compare/bugherd">BugPacket vs BugHerd</a>
+      </div>
+      <div class="foot-col">
+        <h4>Blog</h4>
+        <a href="/blog/">All posts</a>
+        <a href="/blog/jam-marker-bugherd-alternatives.html">Tool comparison</a>
+        <a href="/blog/why-bug-reports-need-console-logs.html">Evidence guide</a>
+        <a href="/blog/give-bug-evidence-to-ai-agent-mcp.html">AI agent handoff</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/">About Ondalume</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="https://tally.so/r/BEG6lN" target="_blank" rel="noopener">Feedback</a>
+        <a href="mailto:support@ondalume.com">Support — support@ondalume.com</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Ondalume. All rights reserved.</span>
+      <span>ondalume.com/blog</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ffd06e318f2e4fb7851d1fd37db64b66"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
