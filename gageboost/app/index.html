@@ -462,6 +462,37 @@ input[type=text],input[type=number],input[type=date],input[type=email],input[typ
 .inv-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .loss-bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:6px 0}
 .loss-bar i{display:block;height:100%;background:#f59e0b}
+
+/* ===== 연동 필요 기능: 블러 + 배너 (2026-12-30) =====
+   실제 연동 전 기능은 예시 숫자를 그대로 보여주지 않고 블러로 가린 뒤,
+   왜 연동이 필요한지 설명하는 배너와 [연동하기][둘러보기]를 얹는다.
+   둘러보기를 누르면 블러를 풀고 예시 데이터로 볼 수 있다. */
+.connect-gate{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;min-height:330px}
+.connect-gate.compact{min-height:300px}
+.gate-blur{filter:blur(8px) saturate(.8);pointer-events:none;user-select:none}
+.gate-blur>*:last-child{margin-bottom:0}
+.gate-banner{position:absolute;inset:0;display:grid;place-items:center;padding:20px;
+background:linear-gradient(180deg,#ffffff59,#ffffff8c)}
+.gate-card{display:flex;gap:20px;align-items:center;max-width:600px;width:100%;
+background:var(--surface);border:1px solid var(--line);border-radius:16px;
+padding:22px;box-shadow:var(--shadow-lg)}
+.gate-art{flex:none;width:168px}
+.gate-art svg{display:block;width:100%;height:auto}
+.gate-txt{min-width:0}
+.gate-chip{display:inline-block;font-size:11.5px;font-weight:800;color:#92400e;
+background:#fef3c7;border:1px solid #fde68a;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.gate-txt h2{font-size:19px;margin:0 0 7px;letter-spacing:-.01em}
+.gate-txt p{margin:0;font-size:14px;line-height:1.65;color:#374151}
+.gate-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gate-actions .btn,.gate-actions .ghost{padding:12px 20px;font-size:15px;border-radius:10px}
+.gate-note{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.peek-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8ec;
+border:1px solid #f3e2bb;border-radius:var(--radius);padding:10px 14px;margin-bottom:12px;
+font-size:13.5px}
+.peek-strip .sp{flex:1;min-width:180px}
+.peek-strip .btn,.peek-strip .ghost{padding:8px 14px;font-size:13px}
+@media(max-width:640px){.gate-card{flex-direction:column;text-align:center}
+.gate-art{width:140px}.gate-actions{justify-content:center}}
 </style></head>
 <body>
 <header class="topbar">
@@ -759,7 +790,7 @@ function demoSeed(){
     labels:{channels:DEMO_LABELS,kinds:DEMO_KINDS}};
 }
 let demoState=null;
-const DEMO_KEY="gb-demo-state-v13";
+const DEMO_KEY="gb-demo-state-v14";
 function demoLoad(){
   if(demoState) return demoState;
   try{/* 옛 버전 시드가 남아 있으면 화면 수정이 안 보인 것처럼 느껴져서 강제 초기화 */
@@ -769,6 +800,7 @@ function demoLoad(){
     localStorage.removeItem("gb-demo-state-v4");
     localStorage.removeItem("gb-demo-state-v5");
     localStorage.removeItem("gb-demo-state-v6");
+    localStorage.removeItem("gb-demo-state-v13");
     localStorage.removeItem("gb-demo-state-v12");
     localStorage.removeItem("gb-demo-state-v11");
     localStorage.removeItem("gb-demo-state-v10");
@@ -1192,6 +1224,89 @@ function render(){
   document.querySelectorAll(".order-form").forEach(f=>updateChannelGuide(f));
 }
 function go(v){view=v;const par=parentOf(v);if(par)openNav[par]=true;render();$("#main").scrollTop=0;}
+
+/* ===== 연동 필요 기능 블러+배너 =====
+   연동 전 기능(POS 매출·금융/카드·구글·카카오 채널·인스타그램 등)은
+   예시 화면을 블러로 가리고, 설명 이미지+이유+[연동하기][둘러보기] 배너를 얹는다.
+   둘러보기 선택은 이 브라우저에 기억해서 다시 들어와도 풀린 채로 본다.
+   실제로 연동된 기능은 배너 없이 그대로 보여준다. */
+let gatePeek={};
+try{gatePeek=JSON.parse(localStorage.getItem("gb-gate-peek-v1")||"{}")||{};}catch(e){gatePeek={};}
+function channelConnected(id){
+  const c=(S.channels||[]).find(x=>x.id===id);
+  return !!(c&&c.status==="connected");
+}
+function saveGatePeek(){try{localStorage.setItem("gb-gate-peek-v1",JSON.stringify(gatePeek));}catch(e){}}
+function peekGate(k){gatePeek[k]=true;saveGatePeek();
+  const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+function hideGate(k){delete gatePeek[k];saveGatePeek();
+  const y=$("#main").scrollTop;render();$("#main").scrollTop=y;}
+function gateArt(kind){
+  const P="var(--primary)",A="var(--accent)",N="var(--navy)";
+  const bg=`<rect x="4" y="4" width="192" height="132" rx="16" fill="var(--bg)"/>`;
+  const scenes={
+   pos:`${bg}<rect x="34" y="26" width="92" height="66" rx="8" fill="${N}"/>
+     <rect x="42" y="34" width="76" height="50" rx="4" fill="#fff"/>
+     <rect x="50" y="62" width="12" height="16" rx="2" fill="${A}"/>
+     <rect x="68" y="52" width="12" height="26" rx="2" fill="${P}"/>
+     <rect x="86" y="42" width="12" height="36" rx="2" fill="${N}"/>
+     <path d="M70 92h20l4 14H66z" fill="${N}"/>
+     <path d="M138 30h34v74l-6-5-6 5-6-5-6 5-5-5-5 5z" fill="#fff" stroke="var(--line)"/>
+     <rect x="146" y="42" width="18" height="5" rx="2" fill="${P}"/>
+     <rect x="146" y="54" width="18" height="4" rx="2" fill="#cbd5e1"/>
+     <rect x="146" y="64" width="12" height="4" rx="2" fill="#cbd5e1"/>`,
+   finance:`${bg}<rect x="26" y="38" width="104" height="66" rx="10" fill="${N}"/>
+     <rect x="26" y="54" width="104" height="12" fill="${P}"/>
+     <rect x="38" y="80" width="34" height="7" rx="3" fill="#fff" opacity=".85"/>
+     <rect x="38" y="92" width="20" height="6" rx="3" fill="#fff" opacity=".55"/>
+     <circle cx="152" cy="52" r="19" fill="${A}"/>
+     <path d="M143 58l6-8 5 4 8-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+     <circle cx="158" cy="96" r="15" fill="#f59e0b"/>
+     <path d="M158 87v18M152 91c0-3 12-3 12 1 0 5-12 2-12 7 0 4 12 4 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+   tax:`${bg}<rect x="52" y="18" width="82" height="104" rx="8" fill="#fff" stroke="var(--line)"/>
+     <rect x="66" y="32" width="40" height="8" rx="3" fill="${P}"/>
+     <rect x="66" y="50" width="54" height="5" rx="2" fill="#cbd5e1"/>
+     <rect x="66" y="62" width="54" height="5" rx="2" fill="#cbd5e1"/>
+     <rect x="66" y="74" width="36" height="5" rx="2" fill="#cbd5e1"/>
+     <circle cx="112" cy="102" r="15" fill="none" stroke="#dc2626" stroke-width="3"/>
+     <path d="M104 102l6 6 10-12" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+     <rect x="138" y="66" width="42" height="54" rx="7" fill="${N}"/>
+     <rect x="145" y="74" width="28" height="11" rx="3" fill="#fff"/>
+     ${[0,1,2].map(r=>[0,1,2].map(c=>
+       `<circle cx="${151+c*10}" cy="${95+r*9}" r="3" fill="${A}"/>`).join("")).join("")}`,
+   chat:`${bg}<rect x="66" y="14" width="68" height="112" rx="12" fill="${N}"/>
+     <rect x="73" y="24" width="54" height="84" rx="6" fill="#fff"/>
+     <path d="M80 36h34a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H92l-9 8v-8h-3a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" fill="#fee500"/>
+     <rect x="83" y="43" width="28" height="5" rx="2" fill="#191919" opacity=".7"/>
+     <path d="M88 68h30a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-4v7l-9-7h-17a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6z" fill="${A}"/>
+     <circle cx="100" cy="118" r="3.5" fill="#fff" opacity=".8"/>
+     <circle cx="156" cy="44" r="16" fill="${P}"/>
+     <path d="M156 54s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z" fill="#fff"/>`};
+  return `<svg viewBox="0 0 200 140" role="img" aria-label="연동 설명 그림">${scenes[kind]||scenes.chat}</svg>`;
+}
+function connectGate(key,opts,inner){
+  if(opts.connected) return inner;
+  if(gatePeek[key]) return `<div class="peek-strip">
+    <span class="sp"><b>예시 데이터로 둘러보는 중이에요.</b>
+    실제 숫자는 연동한 뒤에 보여요.</span>
+    <button class="btn" onclick="go('channels')">연동하기</button>
+    <button class="ghost" onclick="hideGate('${key}')">다시 가리기</button></div>${inner}`;
+  return `<div class="connect-gate${opts.compact?" compact":""}">
+    <div class="gate-blur" aria-hidden="true" inert>${inner}</div>
+    <div class="gate-banner"><div class="gate-card">
+      <div class="gate-art">${gateArt(opts.art)}</div>
+      <div class="gate-txt"><span class="gate-chip">연동이 필요한 기능이에요</span>
+        <h2>${esc(opts.title)}</h2><p>${esc(opts.desc)}</p>
+        <div class="gate-actions">
+          <button class="btn" onclick="go('channels')">연동하기</button>
+          <button class="ghost" onclick="peekGate('${key}')">둘러보기</button>
+        </div>
+        <div class="gate-note">둘러보기를 누르면 예시 데이터로 화면을 먼저 볼 수 있어요.</div>
+      </div>
+    </div></div></div>`;
+}
+const MONEY_GATE={art:"pos",title:"POS·카드 연동이 필요해요",
+  desc:"매출과 입금 예정은 POS와 카드 매출을 연결해야 실제 숫자로 보여요. 지금 화면의 숫자는 예시예요."};
 
 const STATUS_KO={pending_approval:"결정 대기",dispatched:"올리는 중",
   published:"올렸어요",rejected:"안 올렸어요",failed:"올리지 못했어요"};
@@ -1670,7 +1785,7 @@ function vDashboard(){
   $("#main").innerHTML=`<div class="dash"><h1>대시보드</h1>
   <div class="sub">${esc(S.store.name)} · 돈 흐름과 매장 숫자를 한눈에 봐요.</div>
 
-  <section class="money-hero">
+  ${connectGate("money",{...MONEY_GATE,connected:channelConnected("pos")&&channelConnected("finance")},`<section class="money-hero">
     <div class="mh-top"><div>
       <div class="mh-label">오늘 매출 ${ex}</div>
       <div class="mh-big">${won(today)}원</div></div>
@@ -1693,8 +1808,7 @@ function vDashboard(){
         ${taxes.map(t=>`<div class="d" style="font-size:14px;opacity:1"><b>${esc(t.name)}</b> ${t.when}<span class="dday">${t.dday===0?"오늘":"D-"+t.dday}</span></div>`).join("")}
         <div class="d">자료는 아래에서 정리해 세무사에게 보낼 수 있어요</div></div>
     </div>
-  </section>
-
+  </section>`)}
   ${pending.length?`<div class="todo-banner"><b>사장님 결정 대기 ${pending.length}개</b>
     <div class="chips">${pending.slice(0,3).map(d=>`<span class="chip">${esc(d.title)} · ${esc(d.channel_label)}${d.meta&&d.meta.is_foreign_review?" · "+esc(d.meta.review_language_label)+" 리뷰":""}</span>`).join("")}
     ${pending.length>3?`<span class="chip">외 ${pending.length-3}개</span>`:""}</div>
@@ -1710,13 +1824,14 @@ function vDashboard(){
   <div class="insight"><span class="ic">!</span><div>${esc(st.weekly_summary||"")}
     <div class="hint" style="margin-top:4px">답글 안 단 리뷰 ${unreplied}개${foreign?` · 해외 리뷰 ${foreign}개(번역해서 보여드려요)`:""} · 매장 컴퓨터 ${S.agent.connected?"연결됨":"연결 대기"}</div></div></div>
 
-  <section class="panel"><div class="chart-head"><h2 style="margin:0">매출 흐름</h2>
+  ${connectGate("money",{...MONEY_GATE,compact:true,connected:channelConnected("pos")&&channelConnected("finance")},
+  `<section class="panel"><div class="chart-head"><h2 style="margin:0">매출 흐름</h2>
     <span class="hint" style="margin:0">최근 7일 ${ex}</span>
     <span style="margin-left:auto" class="big">${won(weekSum)}원</span>
     <span class="delta ${dDay.cls}">오늘 ${dDay.txt}</span></div>
     ${areaChart(sales7,v=>Math.round(v/10000)+"만")}
     <div class="hint">POS를 연결하면 실제 매출로 바뀌어요. 지금은 예시 숫자예요.</div>
-  </section>
+  </section>`)}
 
   <div class="chart-grid">
     <section class="panel"><div class="chart-head"><h2 style="margin:0">손님이 보는 곳</h2>
@@ -1788,7 +1903,8 @@ function vMoney(){
     ${taxes.map(t=>`<div class="row"><span><b>${esc(t.name)}</b> ${t.when}</span><span class="tag">${t.dday===0?"오늘":"D-"+t.dday}</span></div>`).join("")}
     <div class="hint" style="margin-top:8px">신고 자료는 세무 현황 메뉴에서 정리해 보낼 수 있어요.</div>
   </section>
-  <section class="panel"><div class="chart-head"><h2 style="margin:0">매출 흐름</h2>
+  ${connectGate("money",{...MONEY_GATE,connected:channelConnected("pos")&&channelConnected("finance")},
+  `<section class="panel"><div class="chart-head"><h2 style="margin:0">매출 흐름</h2>
     <span class="hint" style="margin:0">최근 7일 ${ex}</span></div>
     ${areaChart(sales7,v=>Math.round(v/10000)+"만")}
   </section>
@@ -1800,7 +1916,7 @@ function vMoney(){
     <div class="row"><span>현금영수증 발행</span><b>${fin.tax_documents?fin.tax_documents.cash_receipt_issued:0}건</b></div>
     <div class="row"><span>사업자 신용·대출</span><b>${esc(fin.credit?fin.credit.status_label:"")}</b></div>
     <div class="hint" style="margin-top:10px">${esc(fin.tax_documents?fin.tax_documents.note:"")} ${esc(fin.credit?fin.credit.note:"")}</div>
-  </section>`;
+  </section>`)}`;
 }
 function pct1(r){return (Math.round((r||0)*1000)/10).toFixed(1)+"%";}
 async function submitInventory(e,action){
@@ -1873,14 +1989,18 @@ function vInventory(){
           <input type="text" name="reason" placeholder="예: 유통기한 지남"></div>
         <button class="btn" type="submit">폐기 등록하기</button>
       </form></section>
-    <section class="panel"><h2>POS 판매 자동 차감 ${ex}</h2>
+    ${connectGate("pos-inventory",{art:"pos",compact:true,
+      title:"POS 연동이 필요해요",
+      desc:"POS를 연결하면 메뉴가 팔릴 때마다 연결된 재료가 자동으로 줄어요. 입고·폐기 등록은 연동 없이도 쓸 수 있어요.",
+      connected:channelConnected("pos")},
+    `<section class="panel"><h2>POS 판매 자동 차감 ${ex}</h2>
       <div class="hint">POS 연동 후에는 판매될 때마다 자동으로 줄어요. 지금은 눌러서 확인해볼 수 있어요.</div>
       <form onsubmit="submitInventory(event,'pos-sale')">
         <div class="field"><label>판매된 메뉴</label><select name="menu">${menuOpts}</select></div>
         <div class="field"><label>판매 수량</label>
           <input type="number" name="qty" min="1" step="1" value="1" required></div>
         <button class="btn" type="submit">판매만큼 차감하기</button>
-      </form></section>
+      </form></section>`)}
   </div>
 
   <section class="panel"><h2>최근 재고 기록</h2>
@@ -1894,7 +2014,10 @@ function vTax(){
   const ex='<span class="example-tag">예시 · 연동 필요</span>';
   $("#main").innerHTML=`<h1>세무 현황</h1>
   <div class="sub">자료 정리와 전달까지만 해요. 신고는 세무사가 진행해요.</div>
-  <section class="panel"><h2>세무사에게 보낼 자료 ${ex}</h2>
+  ${connectGate("tax",{art:"tax",title:"카드·홈택스 연동이 필요해요",
+    desc:"카드 매출, 현금영수증, 세금계산서를 연결하면 세무사에게 보낼 자료가 자동으로 모여요. 지금 숫자는 예시예요.",
+    connected:channelConnected("finance")},
+  `<section class="panel"><h2>세무사에게 보낼 자료 ${ex}</h2>
     <div class="hint">${esc(tax.period||"")} 자료를 정리해뒀어요. ${esc(tax.delivery?tax.delivery.note:"")}</div>
     <div class="row"><span>매출</span><b>${won(tax.summary?tax.summary.sales_krw:0)}원</b></div>
     <div class="row"><span>매입</span><b>${won(tax.summary?tax.summary.purchase_krw:0)}원</b></div>
@@ -1906,7 +2029,7 @@ function vTax(){
       <button class="btn" onclick="toast('연동 후 이메일로 보낼 수 있어요. 지금은 예시예요')">이메일로 보내기</button>
       <button class="ghost" onclick="toast('연동 후 링크를 만들 수 있어요. 지금은 예시예요')">링크 복사해서 전달</button>
     </div>
-  </section>`;
+  </section>`)}`;
 }
 function vNews(){
   const news=pendingDrafts().filter(d=>taskViewOf(d)==="news");
@@ -2033,13 +2156,16 @@ function vBlog(){
 }
 function vSns(){
   const sns=pendingDrafts().filter(d=>taskViewOf(d)==="sns");
-  $("#main").innerHTML=`<h1>SNS·카카오</h1>
-  <div class="sub">카카오 채널은 짧은 소식+쿠폰 버튼, 인스타그램은 사진+짧은 캡션+해시태그로 제각각 만들어요. 인스타그램 발행은 연동이 필요해요.</div>
-  ${ownerOrderForm("kakao",{heading:"SNS·카카오 소식, 사장님이 정해주세요",
+  const inner=`${ownerOrderForm("kakao",{heading:"SNS·카카오 소식, 사장님이 정해주세요",
       hint:"소식 내용·혜택·기간·사진을 정하면 곳마다 모양에 맞춰 글을 만들어드릴게요."})}
   ${decisionHead("결정 대기 중인 SNS·카카오 소식",sns.length)}
   ${sns.length?draftGroup(sns)
     :emptyCard("결정 대기 중인 소식이 없어요","위 폼에서 내용과 기간을 정하고 “글 만들어줘”를 눌러주세요.")}`;
+  $("#main").innerHTML=`<h1>SNS·카카오</h1>
+  <div class="sub">카카오 채널은 짧은 소식+쿠폰 버튼, 인스타그램은 사진+짧은 캡션+해시태그로 제각각 만들어요. 두 곳 다 발행하려면 연동이 필요해요.</div>
+  ${connectGate("sns",{art:"chat",title:"카카오 채널·인스타그램 연동이 필요해요",
+    desc:"카카오 채널은 비즈니스 채널 전환과 딜러사 계약, 인스타그램은 프로페셔널 계정과 Meta 심사가 필요해요. 연동하면 승인한 소식이 그대로 올라가요.",
+    connected:channelConnected("kakao_channel")||channelConnected("instagram")},inner)}`;
 }
 function vChannels(){
   $("#main").innerHTML=`<h1>연동 관리</h1>
